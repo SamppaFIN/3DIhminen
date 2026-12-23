@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-10-20T17:30:00Z",
+    "generated_at": "2026-12-23T12:00:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -400,7 +400,7 @@
       "title": "Koko alaraaja (laajennus, vaihe A)",
       "type": "epic",
       "status": "in_progress",
-      "description": "Lonkka, pakara ja reisi mukaan. Yleistää kehon aluejärjestelmän koko keholle sopivaksi ja mittaa suorituskyvyn ennen muita alueita.",
+      "description": "Lonkka, pakara ja reisi mukaan. Yleistää kehon aluejärjestelmän koko keholle sopivaksi ja mittaa suorituskyvyn ennen muita alueita. S7.3: Pistokokeen pohjatyö 2026-12-23 (Delta): 5 arvottua lihasta storya kohden tarkistettu TeachMeAnatomya vasten, ei ristiriitoja, yksi pieni korjaus (kiertäjälihasten insertio). Tulos ja Samin kuittaus: src/data/spot-checks/2026-12-23.md.",
       "stories": [
         {
           "id": "S7.1",
@@ -492,7 +492,7 @@
       "title": "Yläraaja ja käsi (vaihe B)",
       "type": "epic",
       "status": "in_progress",
-      "description": "Open3D:n yläraaja- ja käsimallit, lihasdata ja kytkökset.",
+      "description": "Open3D:n yläraaja- ja käsimallit, lihasdata ja kytkökset. S8.3: Pistokokeen pohjatyö 2026-12-23 (Delta): 5 arvottua lihasta storya kohden tarkistettu TeachMeAnatomya vasten, ei ristiriitoja, yksi pieni korjaus (kiertäjälihasten insertio). Tulos ja Samin kuittaus: src/data/spot-checks/2026-12-23.md.",
       "stories": [
         {
           "id": "S8.1",
@@ -583,7 +583,7 @@
       "title": "Vartalo (vaihe C)",
       "type": "epic",
       "status": "in_progress",
-      "description": "Rintakehän, vatsan ja selän lihakset Open3D:n vartalomallista.",
+      "description": "Rintakehän, vatsan ja selän lihakset Open3D:n vartalomallista. S9.3: Pistokokeen pohjatyö 2026-12-23 (Delta): 5 arvottua lihasta storya kohden tarkistettu TeachMeAnatomya vasten, ei ristiriitoja, yksi pieni korjaus (kiertäjälihasten insertio). Tulos ja Samin kuittaus: src/data/spot-checks/2026-12-23.md.",
       "stories": [
         {
           "id": "S9.1",
@@ -675,7 +675,7 @@
       "title": "Pää ja kaula (vaihe D)",
       "type": "epic",
       "status": "in_progress",
-      "description": "Z-Anatomyn pää ja kaula. Edellyttää yhteensopivuustestiä Open3D-koordinaatiston kanssa.",
+      "description": "Z-Anatomyn pää ja kaula. Edellyttää yhteensopivuustestiä Open3D-koordinaatiston kanssa. S10.3: Pistokokeen pohjatyö 2026-12-23 (Delta): 5 arvottua lihasta storya kohden tarkistettu TeachMeAnatomya vasten, ei ristiriitoja, yksi pieni korjaus (kiertäjälihasten insertio). Tulos ja Samin kuittaus: src/data/spot-checks/2026-12-23.md.",
       "stories": [
         {
           "id": "S10.1",
@@ -979,6 +979,101 @@
           ],
           "depends_on": [
             "S13.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "title": "Verisuonet",
+      "type": "epic",
+      "status": "todo",
+      "description": "Valtimot ja laskimot anatomiamalliin omana kerroksenaan. Sami pyysi 2026-12-23 verisuonet, kalvot ja jänteet malliin; jänteet ja kalvot ovat jo mallissa (E12), joten uutta on verisuonikerros. Open3D:n raajamalleissa on valmiit Arteries- ja Veins-ryhmät (alaraaja 46 valtimoa ja 42 laskimoa, yläraaja ja käsi ryhmiteltyinä alueittain, mukana myös solisvaltimo, kainalovaltimo ja yhteinen kaulavaltimo), jotka extract-skriptit nyt poistavat. Vartalon Open3D-mallissa ei ole suonia, joten aortta, onttolaskimot ja pään ja kaulan suonet tulevat Z-Anatomysta (riski kuten E10). Lähdemalleista tarkistettu 2026-12-23: alaraajamalli on päivittynyt 2026-10-20 ja vartalomalli 2026-12-11, eivätkä ne vastaa ATTRIBUTION.md:n tarkistussummia. Avoin kysymys Samille: otetaanko samalla hermot, siteet ja limapussit, joille lähdemalleissa on myös valmiit ryhmät.",
+      "stories": [
+        {
+          "id": "S14.1",
+          "title": "Lähdemallien päivitys",
+          "type": "story",
+          "as_a": "kehittäjä",
+          "i_want": "päivittää alaraaja- ja vartalomallin uusimpiin lähdeversioihin",
+          "so_that": "verisuonet poimitaan samasta versiosta kuin muu malli",
+          "effort": "M",
+          "status": "todo",
+          "acceptance_criteria": [
+            "ATTRIBUTION.md:ssä on uusien versioiden Last-Modified-päivät ja tarkistussummat",
+            "Datatestit varmistavat, että lihasdatan ja rakenteiden solmunimet löytyvät uusista malleista; muuttuneet nimet päivitetään"
+          ],
+          "depends_on": []
+        },
+        {
+          "id": "S14.2",
+          "title": "Raajojen verisuonet",
+          "type": "story",
+          "as_a": "kehittäjä",
+          "i_want": "raajamalleihin valtimot ja laskimot lähdemallien Arteries- ja Veins-ryhmistä",
+          "so_that": "verisuonikerroksella on sisältöä",
+          "effort": "L",
+          "status": "todo",
+          "acceptance_criteria": [
+            "extract-lower-limb.mjs ja extract-upper-limb.mjs säilyttävät suonet omassa Vessels-ryhmässään, solmunimet muuttumattomina",
+            "Valtimoilla ja laskimoilla on omat tasaiset materiaalinsa (valtimo punainen, laskimo sininen), jotka erottuvat lihaksista ja korostusväreistä",
+            "Vasen puoli peilautuu kuten muu malli",
+            "ATTRIBUTION.md kertoo muutokset, ja mallien koko ja latausaika mitataan ennen ja jälkeen"
+          ],
+          "depends_on": [
+            "S14.1"
+          ]
+        },
+        {
+          "id": "S14.3",
+          "title": "Verisuonikerros näkymään",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "näyttää ja piilottaa verisuonet kerrosvalitsimesta",
+          "so_that": "näen suonten kulun lihasten ja luiden suhteen",
+          "effort": "M",
+          "status": "todo",
+          "acceptance_criteria": [
+            "Kerrosvalitsimessa on Verisuonet-kerros, joka on oletuksena pois päältä",
+            "Kuorinta zoomaamalla (S12.3) toimii suonten kanssa",
+            "Kipukohdan valinta ei osu suoniin, vaan kipuhaku toimii kuten ennen"
+          ],
+          "depends_on": [
+            "S14.2"
+          ]
+        },
+        {
+          "id": "S14.4",
+          "title": "Vartalon, pään ja kaulan suonet",
+          "type": "story",
+          "as_a": "kehittäjä",
+          "i_want": "aortan, onttolaskimot sekä pään ja kaulan päävaltimot ja -laskimot Z-Anatomysta",
+          "so_that": "suonet jatkuvat raajoista sydämeen asti",
+          "effort": "L",
+          "status": "todo",
+          "acceptance_criteria": [
+            "Suonet ovat samassa koordinaatistossa kuin Open3D-mallit, ja liitoskohdat raajojen suoniin on tarkistettu kuvakaappauksin",
+            "Z-Anatomyn lähde, versio ja tarkistussumma on kirjattu ATTRIBUTION.md:hen"
+          ],
+          "depends_on": [
+            "S14.2"
+          ]
+        },
+        {
+          "id": "S14.5",
+          "title": "Verisuonten tietopaneeli",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "klikata suonta ja nähdä sen nimen ja kulun",
+          "so_that": "ymmärrän, mikä suoni on kyseessä",
+          "effort": "M",
+          "status": "todo",
+          "acceptance_criteria": [
+            "Jokaisella mallin suonisolmulla on tietue (suomenkielinen nimi, TA2:n latinankielinen nimi, lähde), ja datatesti valvoo kattavuutta kuten S12.6:ssa",
+            "Kuvaukset perustuvat lähteisiin (esim. TeachMeAnatomyn verisuonisivut); ilman lähdettä näytetään vain nimi"
+          ],
+          "depends_on": [
+            "S14.3"
           ]
         }
       ]

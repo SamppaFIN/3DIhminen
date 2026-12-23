@@ -1191,7 +1191,7 @@
     "attachmentMeshes": ["Rotatores origin and insertion.r"],
     "name": { "fi": "kiertäjälihakset", "la": "Musculi rotatores" },
     "origin": "Nikamien poikkihaarakkeet.",
-    "insertion": "Yläpuolisen nikaman nikamakaari (lamina) ja okahaarake.",
+    "insertion": "Yläpuolisten nikamien nikamakaaret (lamina) ja okahaarakkeet.",
     "action": "Osallistuu selkärangan ojennukseen ja kiertoon, tukee nikamia ja välittää asentotietoa.",
     "layer": "deep",
     "sources": ["teachme-back-intrinsic", "fipat-ta2"]
