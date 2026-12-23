@@ -26,6 +26,8 @@ const UPPER_LIMB_URL = `${MODELS}/upper-limb.glb`
 const TRUNK_URL = `${MODELS}/trunk.glb`
 const HEAD_NECK_URL = `${MODELS}/head-neck.glb`
 const ATTACHMENTS_URL = `${MODELS}/attachments.glb`
+// The heart and the vessels of the trunk, head and neck; both sides, so not mirrored.
+const VESSELS_URL = `${MODELS}/vessels.glb`
 
 // Default view: from the front, slightly from the outer side of the right leg.
 const DEFAULT_DIRECTION = new Vector3(-0.35, 0.15, 1).normalize()
@@ -140,11 +142,12 @@ function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side
   const { scene: trunk } = useGLTF(TRUNK_URL)
   const { scene: head } = useGLTF(HEAD_NECK_URL)
   const { scene: attachments } = useGLTF(ATTACHMENTS_URL)
+  const { scene: vessels } = useGLTF(VESSELS_URL)
   // The left side of each model, mirrored from the right (mirror.ts).
   const [lowerL, upperL, trunkL, headL] = useMemo(() => [lower, upper, trunk, head].map(mirrorRightSide), [lower, upper, trunk, head])
   const root = useMemo(
-    () => combine(lower, upper, trunk, head, lowerL, upperL, trunkL, headL),
-    [lower, upper, trunk, head, lowerL, upperL, trunkL, headL],
+    () => combine(lower, upper, trunk, head, lowerL, upperL, trunkL, headL, vessels),
+    [lower, upper, trunk, head, lowerL, upperL, trunkL, headL, vessels],
   )
   const bounds = useBounds()
   const camera = useThree((state) => state.camera) as PerspectiveCamera

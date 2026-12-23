@@ -23,7 +23,7 @@ export async function readSource(path) {
 const ENVELOPING_FASCIA =
   /^(Fascia lata|Crural fascia|Brachial fascia|Antebrachial fascia|Gluteal aponeurosis|Clavipectoral fascia|Thoracolumbar fascia|Superficial investing cervical fascia|Superficial layer of temporal fascia|Masseteric fascia)/
 const FASCIA_ALPHA = 0.5
-const VEIN_NAME = /vein|venous/i
+const VEIN_NAME = /vein|venous|sinus/i
 
 // The source textures are CC BY-NC-SA, so all textures are dropped and replaced with flat materials.
 // Colours are linear RGB of the design-brief tokens --muscle and --tendon; bone is a neutral ivory.

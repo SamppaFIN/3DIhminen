@@ -156,6 +156,17 @@ describe('3D model', () => {
     )
     expect(problems).toEqual([])
   })
+
+  it('the vessels model leaves the vessels the limb models have to them', () => {
+    const baseName = (name: string) => name.replace(/\.[rl]$/, '')
+    const vessels = (path: string) => {
+      const json = glbJson(path)
+      const group: GltfNode = json.nodes.find((node: GltfNode) => node.name === 'Vessels')
+      return (group.children ?? []).map((i) => baseName(json.nodes[i].name))
+    }
+    const inLimbs = new Set(['lower-limb', 'upper-limb'].flatMap((m) => vessels(`public/models/${m}.glb`)))
+    expect(vessels('public/models/vessels.glb').filter((name) => inLimbs.has(name))).toEqual([])
+  })
 })
 
 describe('connection schema', () => {

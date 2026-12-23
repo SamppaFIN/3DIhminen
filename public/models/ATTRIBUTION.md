@@ -117,6 +117,24 @@ The same Z-Anatomy file as `head-neck.glb` above (same repository, commit and ch
 
 Object names are unchanged from the source.
 
+## vessels.glb
+
+### Source
+
+The same Z-Anatomy file as `head-neck.glb` above (same repository, commit and checksums; downloaded again 2026-12-23 and checked against them).
+
+### Changes made
+
+`vessels.glb`, the heart and the blood vessels of the trunk, head and neck, was produced in two steps: `scripts/export-vessels.py` (Blender 4.5) exported the arterial and venous systems to glTF without materials, and `scripts/extract-vessels.mjs` built the final file:
+
+1. Drew the vessels, which are curves in the source, with less detail (8 instead of 12 vertices around a vessel, 4 instead of 12 steps per curve segment) and turned them into meshes.
+2. Kept both sides of the heart's chambers, the coronary vessels, the great vessels and the vessels of the trunk, neck and face. Removed the valves and papillary muscles, the vessels inside the skull, the orbit, the spinal canal, the lungs and the kidneys, and the limb vessels: those below the groin or outside the shoulders, and those the limb models above already have (by name, and the subclavian vessels, the brachiocephalic veins and the branches of the thoraco-acromial artery and the transverse cervical artery, which the upper-limb model has under other names).
+3. Merged the objects into one "Vessels" group and aligned it to the Open3D models as for `head-neck.glb`.
+4. Replaced the materials with two flat materials: blue for the veins and venous sinuses, red for the arteries and the heart.
+5. Simplified the geometry with meshoptimizer (error 0.05 % of each mesh's size) and encoded it with meshopt compression.
+
+Object names are unchanged from the source.
+
 ## attachments.glb
 
 ### Source
