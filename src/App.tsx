@@ -3,6 +3,7 @@ import { AREAS } from './areas'
 import { ChainView } from './ChainView'
 import { meshesOf, structures } from './data/connections'
 import { muscles } from './data/muscles'
+import { vesselByMesh, vessels } from './data/vessels'
 import { Disclaimer } from './Disclaimer'
 import { FirstVisitNotice } from './FirstVisitNotice'
 import { refName } from './labels'
@@ -21,6 +22,7 @@ import { SheetHandle, type SheetState } from './SheetHandle'
 import { SourcesDialog } from './SourcesDialog'
 import { StructureInfo } from './StructureInfo'
 import { useReveal } from './useReveal'
+import { VesselInfo } from './VesselInfo'
 import type { Layer, LayerVisibility } from './viewer/layers'
 import type { PainPoint } from './viewer/PainPicker'
 import type { BodyArea, BodySide } from './viewer/body'
@@ -39,13 +41,16 @@ const LAYER_LABELS: Record<Layer, [string, string]> = {
 // The vessels are shown only when asked for.
 const DEFAULT_LAYERS: LayerVisibility = { superficial: true, deep: true, connective: true, vessels: false }
 
+const vesselName = (id: string) => vessels.find((v) => v.id === id)?.name.fi ?? id
+
 // pain: results for a pain point. chain: one distant source's chain for that pain point.
-// muscle: a muscle's info. structure: a tendon's or fascia's info.
+// muscle: a muscle's info. structure: a tendon's or fascia's info. vessel: a blood vessel's info.
 type Selection =
   | { kind: 'pain'; pain: PainPoint }
   | { kind: 'chain'; pain: PainPoint; muscleId: string }
   | { kind: 'muscle'; id: string }
   | { kind: 'structure'; id: string }
+  | { kind: 'vessel'; id: string }
   | null
 
 // One short line for screen readers when the panel changes, instead of reading the whole panel.
@@ -53,6 +58,7 @@ function statusText(selection: Selection, sources: PainSources | null): string {
   if (!selection) return ''
   if (selection.kind === 'muscle') return `Lihas: ${refName(`muscle:${selection.id}`)}`
   if (selection.kind === 'structure') return `Jänne tai kalvo: ${refName(`structure:${selection.id}`)}`
+  if (selection.kind === 'vessel') return `Verisuoni: ${vesselName(selection.id)}`
   if (selection.kind === 'chain') return `Kytkösketju: ${refName(`muscle:${selection.muscleId}`)}`
   const region = REGION_NAMES[selection.pain.region]
   if (!sources) return region
@@ -64,6 +70,7 @@ function statusText(selection: Selection, sources: PainSources | null): string {
 function backLabel(previous: NonNullable<Selection>): string {
   if (previous.kind === 'muscle') return refName(`muscle:${previous.id}`)
   if (previous.kind === 'structure') return refName(`structure:${previous.id}`)
+  if (previous.kind === 'vessel') return vesselName(previous.id)
   if (previous.kind === 'chain') return 'Takaisin kytkösketjuun'
   return 'Takaisin tuloksiin'
 }
@@ -97,6 +104,7 @@ function App() {
   const muscleStructures = useMemo(() => (selectedMuscle ? linkedStructures(selectedMuscle.id) : []), [selectedMuscle])
   const selectedStructure = selection?.kind === 'structure' ? structures.find((s) => s.id === selection.id) : undefined
   const links = useMemo(() => (selectedStructure ? structureLinks(selectedStructure.id) : null), [selectedStructure])
+  const selectedVessel = selection?.kind === 'vessel' ? vessels.find((v) => v.id === selection.id) : undefined
   const chain = useMemo(() => {
     if (selection?.kind !== 'chain' || !painSources) return null
     const source = painSources.distant.find((d) => d.muscle.id === selection.muscleId)
@@ -109,9 +117,10 @@ function App() {
   const emphasis = useMemo<Emphasis | null>(() => {
     if (selectedMuscle) return { kind: 'muscle', muscle: selectedMuscle, connected }
     if (selectedStructure && links) return { kind: 'structure', structure: selectedStructure, connected: links.muscles }
+    if (selectedVessel) return { kind: 'vessel', vessel: selectedVessel }
     if (chain) return { kind: 'chain', steps: chain.steps, lit }
     return painSources ? { kind: 'sources', sources: painSources } : null
-  }, [selectedMuscle, connected, selectedStructure, links, chain, lit, painSources])
+  }, [selectedMuscle, connected, selectedStructure, links, selectedVessel, chain, lit, painSources])
 
   // Depends on the selection itself, so choosing the same muscle again refocuses the camera.
   const selectionFocus = useMemo<Focus | null>(() => {
@@ -123,9 +132,13 @@ function App() {
       const { meshes } = selectedStructure
       return { meshes, attachmentMeshes: [], aim: meshes, side }
     }
+    if (selection?.kind === 'vessel' && selectedVessel) {
+      const { meshes } = selectedVessel
+      return { meshes, attachmentMeshes: [], aim: meshes, side }
+    }
     if (chain) return { meshes: chain.steps.flatMap(meshesOf), attachmentMeshes: [], aim: meshesOf(chain.steps.at(-1)!), side }
     return null
-  }, [selection, selectedMuscle, selectedStructure, chain, side])
+  }, [selection, selectedMuscle, selectedStructure, selectedVessel, chain, side])
   const focus = areaJump && areaJump.selection === selection ? areaJump.focus : selectionFocus
 
   const jumpToArea = (id: string, areaSide: Side) => {
@@ -190,6 +203,16 @@ function App() {
     select({ kind: 'structure', id })
   }
 
+  // Shows the vessel layer, like selectMuscle shows the muscle's.
+  const selectVessel = (id: string) => {
+    if (!vessels.some((v) => v.id === id)) return
+    setLayers({ ...layers, vessels: true })
+    setShowAnatomy(true)
+    setDancing(false)
+    if (selection && !(selection.kind === 'vessel' && selection.id === id)) setHistory([...history, selection])
+    select({ kind: 'vessel', id })
+  }
+
   const goBack = () => {
     const previous = history.at(-1)
     if (!previous) return
@@ -198,6 +221,7 @@ function App() {
       if (muscle) setLayers({ ...layers, [muscle.layer]: true })
     }
     if (previous.kind === 'structure') setLayers({ ...layers, connective: true })
+    if (previous.kind === 'vessel') setLayers({ ...layers, vessels: true })
     setHistory(history.slice(0, -1))
     select(previous)
   }
@@ -219,13 +243,21 @@ function App() {
     select({ kind: 'pain', pain: picked })
   }, [select])
 
+  // A tap on a shown vessel in the model starts afresh, like a pain pick. Stable, like handlePick.
+  const handlePickVessel = useCallback((mesh: string) => {
+    const vessel = vesselByMesh.get(mesh)
+    if (!vessel) return
+    setHistory([])
+    select({ kind: 'vessel', id: vessel.id })
+  }, [select])
+
   return (
     <main>
       <h1 className="visually-hidden">Lihastohtori</h1>
       <div className="viewer">
         <p className="visually-hidden">
           3D-malli koko kehosta. Kehon osan valinta ja kipukohdan valinta mallista vaativat hiiren tai
-          kosketuksen. Lihaksia, jänteitä ja kalvoja voi hakea hakukentästä. Zoomaamalla aivan lähelle päällimmäinen kerros
+          kosketuksen. Lihaksia, jänteitä, kalvoja ja verisuonia voi hakea hakukentästä. Zoomaamalla aivan lähelle päällimmäinen kerros
           kuoriutuu pois; kerrosvalitsin näyttää tilan.
         </p>
         <ViewerErrorBoundary>
@@ -241,10 +273,11 @@ function App() {
             focus={focus}
             side={side}
             onPick={handlePick}
+            onPickVessel={handlePickVessel}
           />
         </ViewerErrorBoundary>
         <div className="toolbar" hidden={toolsHidden}>
-          <MuscleSearch onSelectMuscle={selectMuscle} onSelectStructure={selectStructure} />
+          <MuscleSearch onSelectMuscle={selectMuscle} onSelectStructure={selectStructure} onSelectVessel={selectVessel} />
           <select
             className="area-select"
             aria-label="Siirry alueelle"
@@ -335,7 +368,7 @@ function App() {
             <Disclaimer />
           </>
         )}
-        {(selectedMuscle || selectedStructure) && history.length > 0 && (
+        {(selectedMuscle || selectedStructure || selectedVessel) && history.length > 0 && (
           <button type="button" onClick={goBack}>
             ← {backLabel(history.at(-1)!)}
           </button>
@@ -357,6 +390,7 @@ function App() {
             onSelectStructure={selectStructure}
           />
         )}
+        {selectedVessel && <VesselInfo vessel={selectedVessel} />}
         {!selection && (
           <p className="empty-state">
             {showAnatomy ? 'Klikkaa kohtaa, johon sattuu.' : 'Valitse kehon osa, jota haluat tutkia.'}

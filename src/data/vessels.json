@@ -1,0 +1,2000 @@
+[
+  {
+    "id": "perforating_branches_of_the_deep_femoral_artery",
+    "meshes": ["1th to 4th perforating branches of the deep femoral artery.r"],
+    "name": { "fi": "reiden lävistävät valtimot", "la": "Arteriae perforantes femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_lateral_malleolar_artery",
+    "meshes": ["Anterior lateral malleolar artery.r"],
+    "name": { "fi": "etummainen ulkokehräsvaltimo", "la": "Arteria malleolaris anterior lateralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_medial_malleolar_artery",
+    "meshes": ["Anterior medial malleolar artery.r"],
+    "name": { "fi": "etummainen sisäkehräsvaltimo", "la": "Arteria malleolaris anterior medialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_tibial_artery",
+    "meshes": ["Anterior tibial artery.r"],
+    "name": { "fi": "etummainen säärivaltimo", "la": "Arteria tibialis anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_tibial_recurrent_artery",
+    "meshes": ["Anterior tibial recurrent artery.r"],
+    "name": { "fi": "etummainen sääriluun takaisinkääntyvä valtimo", "la": "Arteria recurrens tibialis anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "arcuate_artery",
+    "meshes": ["Arcuate artery.r"],
+    "name": { "fi": "jalkaselän kaarivaltimo", "la": "Arteria arcuata" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ascending_branch_of_lateral_circumflex_femoral_artery",
+    "meshes": ["Ascending branch of lateral circumflex femoral artery.r"],
+    "name": { "fi": "ulomman reisiluun ympärysvaltimon nouseva haara", "la": "Ramus ascendens arteriae circumflexae lateralis femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "communicating_br_of_posterior_tibial_a_and_femoral_a",
+    "meshes": ["Communicating br.of Posterior tibial a. and Femoral a..r"],
+    "name": { "fi": "takimmaisen säärivaltimon ja reisivaltimon yhdyshaara" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "deep_artery_of_the_thigh",
+    "meshes": ["Deep artery of the thigh.r"],
+    "name": { "fi": "syvä reisivaltimo", "la": "Arteria profunda femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_branch_of_medial_plantar_artery",
+    "meshes": ["Deep branch of Medial plantar artery.r"],
+    "name": { "fi": "sisemmän jalkapohjavaltimon syvä haara", "la": "Ramus profundus arteriae plantaris medialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_plantar_arch",
+    "meshes": ["Deep plantar arch.r"],
+    "name": { "fi": "jalkapohjan valtimokaari", "la": "Arcus plantaris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_plantar_artery",
+    "meshes": ["Deep plantar artery.r"],
+    "name": { "fi": "syvä jalkapohjavaltimo", "la": "Arteria plantaris profunda" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "descending_branch_of_lateral_circumflex_femoral_artery",
+    "meshes": ["Descending branch of lateral circumflex femoral artery.r"],
+    "name": { "fi": "ulomman reisiluun ympärysvaltimon laskeva haara", "la": "Ramus descendens arteriae circumflexae lateralis femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "descending_genicular_artery",
+    "meshes": ["Descending genicular artery.r"],
+    "name": { "fi": "laskeva polvivaltimo", "la": "Arteria descendens genus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_digital_arteries_of_foot",
+    "meshes": ["Dorsal digital arteries of foot.r"],
+    "name": { "fi": "varpaiden selkäpuoliset valtimot", "la": "Arteriae digitales dorsales pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_metatarsal_arteries",
+    "meshes": ["Dorsal metatarsal arteries.r"],
+    "name": { "fi": "jalkapöydän selkäpuoliset valtimot", "la": "Arteriae metatarseae dorsales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_pedis_artery",
+    "meshes": ["Dorsal pedis artery.r"],
+    "name": { "fi": "jalkaselän valtimo", "la": "Arteria dorsalis pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "femoral_artery",
+    "meshes": ["Femoral artery.r"],
+    "name": { "fi": "reisivaltimo", "la": "Arteria femoralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "femoral_neck_vessels",
+    "meshes": ["Femoral neck vessels.r"],
+    "name": { "fi": "reisiluun kaulan suonet" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "fibular_artery",
+    "meshes": ["Fibular artery.r"],
+    "name": { "fi": "pohjeluuvaltimo", "la": "Arteria fibularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_lateral_genicular_artery",
+    "meshes": ["Inferior lateral genicular artery.r"],
+    "name": { "fi": "alempi ulompi polvivaltimo", "la": "Arteria inferior lateralis genus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_medial_genicular_artery",
+    "meshes": ["Inferior medial genicular artery.r"],
+    "name": { "fi": "alempi sisempi polvivaltimo", "la": "Arteria inferior medialis genus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_calcaneal_branch_of_fibular_artery",
+    "meshes": ["Lateral calcaneal branch of fibular artery.r"],
+    "name": { "fi": "pohjeluuvaltimon kantaluuhaarat", "la": "Rami calcanei arteriae fibularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_circumflex_femoral_artery",
+    "meshes": ["Lateral circumflex femoral artery.r"],
+    "name": { "fi": "ulompi reisiluun ympärysvaltimo", "la": "Arteria circumflexa lateralis femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_malleolar_branches_of_fibular_artery",
+    "meshes": ["Lateral malleolar branches of Fibular artery.r"],
+    "name": { "fi": "pohjeluuvaltimon ulkokehräshaarat", "la": "Rami malleolares laterales arteriae fibularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_plantar_artery",
+    "meshes": ["Lateral plantar artery.r"],
+    "name": { "fi": "ulompi jalkapohjavaltimo", "la": "Arteria plantaris lateralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_tarsal_artery",
+    "meshes": ["Lateral tarsal artery.r"],
+    "name": { "fi": "ulompi jalkajuuren valtimo", "la": "Arteria tarsea lateralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_calcaneal_artery",
+    "meshes": ["Medial calcaneal artery.r"],
+    "name": { "fi": "takimmaisen säärivaltimon kantaluuhaarat", "la": "Rami calcanei arteriae tibialis posterioris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_circumflex_femoral_artery",
+    "meshes": ["Medial circumflex femoral artery.r"],
+    "name": { "fi": "sisempi reisiluun ympärysvaltimo", "la": "Arteria circumflexa medialis femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_malleolar_artery_of_posterior_tibial_artery",
+    "meshes": ["Medial malleolar artery of Posterior tibial artery.r"],
+    "name": { "fi": "takimmaisen säärivaltimon sisäkehräshaarat", "la": "Rami malleolares mediales arteriae tibialis posterioris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_plantar_artery",
+    "meshes": ["Medial plantar artery.r"],
+    "name": { "fi": "sisempi jalkapohjavaltimo", "la": "Arteria plantaris medialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_tarsal_arteries",
+    "meshes": ["Medial tarsal arteries.r"],
+    "name": { "fi": "sisemmät jalkajuuren valtimot", "la": "Arteriae tarseae mediales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "middle_genicular_artery",
+    "meshes": ["Middle genicular artery.r"],
+    "name": { "fi": "keskimmäinen polvivaltimo", "la": "Arteria media genus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "perforating_br_between_arcuate_a_and_deep_plantar_arch",
+    "meshes": ["Perforating br. between Arcuate a. and Deep plantar arch.r"],
+    "name": { "fi": "kaarivaltimon ja jalkapohjan valtimokaaren lävistävä haara" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "perforating_branches_of_fibular_artery",
+    "meshes": ["Perforating branches of fibular artery.r"],
+    "name": { "fi": "pohjeluuvaltimon lävistävä haara", "la": "Ramus perforans arteriae fibularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "plantar_metatarsal_arteries",
+    "meshes": ["Plantar metatarsal arteries.r"],
+    "name": { "fi": "jalkapöydän jalkapohjanpuoliset valtimot", "la": "Arteriae metatarseae plantares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "popliteal_artery",
+    "meshes": ["Popliteal artery.r"],
+    "name": { "fi": "polvitaivevaltimo", "la": "Arteria poplitea" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_tibial_artery",
+    "meshes": ["Posterior tibial artery.r"],
+    "name": { "fi": "takimmainen säärivaltimo", "la": "Arteria tibialis posterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_tibial_recurrent_artery",
+    "meshes": ["Posterior tibial recurrent artery.r"],
+    "name": { "fi": "takimmainen sääriluun takaisinkääntyvä valtimo", "la": "Arteria recurrens tibialis posterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_branch_of_medial_plantar_artery",
+    "meshes": ["Superficial branch of Medial planter artery.r"],
+    "name": { "fi": "sisemmän jalkapohjavaltimon pinnallinen haara", "la": "Ramus superficialis arteriae plantaris medialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_circumflex_iliac_artery",
+    "meshes": ["Superficial circumflex iliac artery.r"],
+    "name": { "fi": "pinnallinen suoliluun ympärysvaltimo", "la": "Arteria circumflexa iliaca superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_epigastric_artery",
+    "meshes": ["Superficial epigastric artery.r"],
+    "name": { "fi": "pinnallinen vatsanpeitteiden valtimo", "la": "Arteria epigastrica superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_external_pudendal_artery",
+    "meshes": ["Superficial external pudendal artery.r"],
+    "name": { "fi": "pinnallinen ulompi häpyvaltimo", "la": "Arteria pudendalis externa superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_lateral_genicular_artery",
+    "meshes": ["Superior lateral genicular artery.r"],
+    "name": { "fi": "ylempi ulompi polvivaltimo", "la": "Arteria superior lateralis genus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_medial_genicular_artery",
+    "meshes": ["Superior medial genicular artery.r"],
+    "name": { "fi": "ylempi sisempi polvivaltimo", "la": "Arteria superior medialis genus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "sural_artery",
+    "meshes": ["Sural artery.r"],
+    "name": { "fi": "pohjevaltimot", "la": "Arteriae surales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "perforating_branches_of_the_deep_femoral_vein",
+    "meshes": ["1th to 4th perforating branches of the deep femoral vein.r"],
+    "name": { "fi": "syvän reisilaskimon lävistävät haarat" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "accessory_saphenous_vein",
+    "meshes": ["Accessory saphenous vein.r"],
+    "name": { "fi": "lisänilkkalaskimo", "la": "Vena saphena accessoria" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "accompanying_veins_of_arcuate_and_dorsal_arteries",
+    "meshes": ["Accompanying veins of arcuate and dorsal arteries.r"],
+    "name": { "fi": "kaarivaltimon ja jalkaselän valtimon kumppanilaskimot" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "accompanying_veins_of_dorsal_digital_metatarsal_arteries",
+    "meshes": ["Accompanying veins of dorsal digital metatarsal arteries.r"],
+    "name": { "fi": "jalkapöydän ja varpaiden selkäpuolisten valtimoiden kumppanilaskimot" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "anterior_femoral_cutaneous_vein",
+    "meshes": ["Anterior femoral cutaneous vein.r"],
+    "name": { "fi": "reiden etupuolen ihonalainen laskimo" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "anterior_tibial_vein",
+    "meshes": ["Anterior tibial vein.r"],
+    "name": { "fi": "etummaiset säärilaskimot", "la": "Venae tibiales anteriores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_femoral_vein",
+    "meshes": ["Deep femoral vein.r"],
+    "name": { "fi": "syvä reisilaskimo", "la": "Vena profunda femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_digital_vein_of_medial_side_of_great_toe",
+    "meshes": ["Dorsal digital vein of medial side of great toe.r"],
+    "name": { "fi": "isovarpaan sisäsivun selkäpuolinen laskimo", "la": "Venae digitales dorsales pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_digital_veins",
+    "meshes": ["Dorsal digital veins.r", "Dorsal digital veins"],
+    "name": { "fi": "varpaiden selkäpuoliset laskimot", "la": "Venae digitales dorsales pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_metatarsal_veins",
+    "meshes": ["Dorsal metatarsal veins.r", "Dorsal metatarsal veins"],
+    "name": { "fi": "jalkapöydän selkäpuoliset laskimot", "la": "Venae metatarseae dorsales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_venous_arch_of_foot",
+    "meshes": ["Dorsal venous arch of foot.r"],
+    "name": { "fi": "jalkaselän laskimokaari", "la": "Arcus venosus dorsalis pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_venous_network_of_foot",
+    "meshes": ["Dorsal venous network of foot.r"],
+    "name": { "fi": "jalkaselän laskimoverkosto", "la": "Rete venosum dorsale pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "femoral_vein",
+    "meshes": ["Femoral vein.r"],
+    "name": { "fi": "reisilaskimo", "la": "Vena femoralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "fibular_vein",
+    "meshes": ["Fibular vein.r"],
+    "name": { "fi": "pohjeluulaskimot", "la": "Venae fibulares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "great_saphenous_vein",
+    "meshes": ["Great saphenous vein.r"],
+    "name": { "fi": "iso nilkkalaskimo", "la": "Vena saphena magna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_lateral_genicular_vein",
+    "meshes": ["Inferior lateral genicular vein.r"],
+    "name": { "fi": "alempi ulompi polvilaskimo", "la": "Venae geniculares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_medial_genicular_vein",
+    "meshes": ["Inferior medial genicular vein.r"],
+    "name": { "fi": "alempi sisempi polvilaskimo", "la": "Venae geniculares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "intercapitular_veins_of_foot",
+    "meshes": ["Intercapitular veins of foot.r"],
+    "name": { "fi": "jalkaterän nivelnastojen väliset laskimot", "la": "Venae intercapitulares pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_circumflex_femoral_vein",
+    "meshes": ["Lateral circumflex femoral vein.r"],
+    "name": { "fi": "ulommat reisiluun ympäryslaskimot", "la": "Venae circumflexae laterales femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_marginal_vein",
+    "meshes": ["Lateral marginal vein.r"],
+    "name": { "fi": "jalkaterän ulompi reunalaskimo", "la": "Vena marginalis lateralis pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_plantar_vein",
+    "meshes": ["Lateral plantar vein.r"],
+    "name": { "fi": "ulommat jalkapohjalaskimot", "la": "Venae plantares laterales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_circumflex_femoral_vein",
+    "meshes": ["Medial circumflex femoral vein.r"],
+    "name": { "fi": "sisemmät reisiluun ympäryslaskimot", "la": "Venae circumflexae mediales femoris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_marginal_vein",
+    "meshes": ["Medial marginal vein.r"],
+    "name": { "fi": "jalkaterän sisempi reunalaskimo", "la": "Vena marginalis medialis pedis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_plantar_vein",
+    "meshes": ["Medial plantar vein.r"],
+    "name": { "fi": "sisemmät jalkapohjalaskimot", "la": "Venae plantares mediales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "middle_genicular_vein",
+    "meshes": ["Middle genicular vein.r"],
+    "name": { "fi": "keskimmäinen polvilaskimo", "la": "Venae geniculares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "perforating_branches_boyd_s_veins",
+    "meshes": ["Perforating branches (Boyd's veins).r"],
+    "name": { "fi": "yhdyslaskimot (Boydin laskimot)", "la": "Venae perforantes" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "perforating_branches_cockett_s_veins",
+    "meshes": ["Perforating branches (Cockett's veins).r"],
+    "name": { "fi": "yhdyslaskimot (Cockettin laskimot)", "la": "Venae perforantes" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "perforating_branches_dodd_s_veins",
+    "meshes": ["Perforating branches (Dodd's veins).r"],
+    "name": { "fi": "yhdyslaskimot (Doddin laskimot)", "la": "Venae perforantes" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "plantar_digital_veins",
+    "meshes": ["Plantar digital veins.r"],
+    "name": { "fi": "varpaiden jalkapohjanpuoliset laskimot", "la": "Venae digitales plantares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "plantar_metatarsal_veins",
+    "meshes": ["Plantar metatarsal veins.r"],
+    "name": { "fi": "jalkapöydän jalkapohjanpuoliset laskimot", "la": "Venae metatarseae plantares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "plantar_venous_arch",
+    "meshes": ["Plantar venous arch.r"],
+    "name": { "fi": "jalkapohjan laskimokaari", "la": "Arcus venosus plantaris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "popliteal_vein",
+    "meshes": ["Popliteal vein.r"],
+    "name": { "fi": "polvitaivelaskimo", "la": "Vena poplitea" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_arch_veins",
+    "meshes": ["Posterior arch veins.r"],
+    "name": { "fi": "säären takimmaiset kaarilaskimot" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "posterior_tibial_vein",
+    "meshes": ["Posterior tibial vein.r"],
+    "name": { "fi": "takimmaiset säärilaskimot", "la": "Venae tibiales posteriores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "small_saphenous_vein",
+    "meshes": ["Small saphenous vein.r"],
+    "name": { "fi": "pieni nilkkalaskimo", "la": "Vena saphena parva" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_circumflex_iliac_vein",
+    "meshes": ["Superficial circumflex iliac vein.r"],
+    "name": { "fi": "pinnallinen suoliluun ympäryslaskimo", "la": "Vena circumflexa iliaca superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_epigastric_vein",
+    "meshes": ["Superficial epigastric vein.r"],
+    "name": { "fi": "pinnallinen vatsanpeitteiden laskimo", "la": "Vena epigastrica superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_external_pudendal_vein",
+    "meshes": ["Superficial external pudendal vein.r"],
+    "name": { "fi": "pinnallinen ulompi häpylaskimo", "la": "Vena pudendalis externa superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_lateral_genicular_vein",
+    "meshes": ["Superior lateral genicular vein.r"],
+    "name": { "fi": "ylempi ulompi polvilaskimo", "la": "Venae geniculares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_medial_genicular_vein",
+    "meshes": ["Superior medial genicular vein.r"],
+    "name": { "fi": "ylempi sisempi polvilaskimo", "la": "Venae geniculares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "sural_vein",
+    "meshes": ["Sural vein.r"],
+    "name": { "fi": "pohjelaskimot", "la": "Venae surales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "tributary_veins_of_great_and_small_saphenous_veins",
+    "meshes": ["Tributary veins of Great and small saphenous veins.r"],
+    "name": { "fi": "ison ja pienen nilkkalaskimon sivuhaarat" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "anterior_circumflex_humeral_artery",
+    "meshes": ["Anterior circumflex humeral artery.r"],
+    "name": { "fi": "etummainen olkaluun ympärysvaltimo", "la": "Arteria circumflexa anterior humeri" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "axillary_artery",
+    "meshes": ["Axillary artery.r"],
+    "name": { "fi": "kainalovaltimo", "la": "Arteria axillaris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "brachial_artery",
+    "meshes": ["Brachial artery.r"],
+    "name": { "fi": "olkavaltimo", "la": "Arteria brachialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_artery_of_arm",
+    "meshes": ["Deep artery of arm.r"],
+    "name": { "fi": "syvä olkavaltimo", "la": "Arteria profunda brachii" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_ulnar_collateral_artery",
+    "meshes": ["Inferior ulnar collateral artery.r"],
+    "name": { "fi": "alempi kyynärpuolen sivuvaltimo", "la": "Arteria collateralis ulnaris inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "medial_collateral_artery",
+    "meshes": ["Medial collateral artery.r"],
+    "name": { "fi": "sisempi sivuvaltimo" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "middle_collateral_artery",
+    "meshes": ["Middle collateral artery.r"],
+    "name": { "fi": "keskimmäinen sivuvaltimo", "la": "Arteria collateralis media" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_circumflex_humeral_artery",
+    "meshes": ["Posterior circumflex humeral artery.r"],
+    "name": { "fi": "takimmainen olkaluun ympärysvaltimo", "la": "Arteria circumflexa posterior humeri" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_ulnar_recurrent_artery",
+    "meshes": ["Posterior ulnar recurrent artery.r"],
+    "name": { "fi": "takimmainen kyynärvaltimon takaisinkääntyvä valtimo", "la": "Arteria recurrens ulnaris posterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "radial_collateral_artery",
+    "meshes": ["Radial collateral artery.r"],
+    "name": { "fi": "värttinäpuolen sivuvaltimo", "la": "Arteria collateralis radialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_ulnar_collateral_artery",
+    "meshes": ["Superior ulnar collateral artery.r"],
+    "name": { "fi": "ylempi kyynärpuolen sivuvaltimo", "la": "Arteria collateralis ulnaris superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "arm_superficial_vein_basilic_vein",
+    "meshes": ["Arm superficial vein-Basilic vein.r"],
+    "name": { "fi": "kyynärpuolen ihonalainen laskimo", "la": "Vena basilica" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "arm_superficial_vein_cephalic_vein",
+    "meshes": ["Arm superficial vein-Cephalic vein.r"],
+    "name": { "fi": "värttinäpuolen ihonalainen laskimo", "la": "Vena cephalica" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "arm_superficial_vein_median_antebrachial_vein",
+    "meshes": ["Arm superficial vein-Median antebrachial vein.r"],
+    "name": { "fi": "kyynärvarren keskilaskimo", "la": "Vena mediana antebrachii" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "arm_superficial_vein_median_cubital_vein",
+    "meshes": ["Arm superficial vein-Median cubital vein.r"],
+    "name": { "fi": "kyynärtaipeen keskilaskimo", "la": "Vena mediana cubiti" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "axillary_vein",
+    "meshes": ["Axillary vein.r"],
+    "name": { "fi": "kainalolaskimo", "la": "Vena axillaris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_veins_of_the_arm",
+    "meshes": ["Deep veins of the arm.r"],
+    "name": { "fi": "olkavarren syvät laskimot" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "superficial_veins_of_upper_limb",
+    "meshes": ["Superficial veins of upper limb.r"],
+    "name": { "fi": "yläraajan pinnalliset laskimot" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "anterior_interosseous_artery",
+    "meshes": ["Anterior interosseous artery.r"],
+    "name": { "fi": "etummainen luidenvälinen valtimo", "la": "Arteria interossea anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_ulnar_recurrent_artery",
+    "meshes": ["Anterior ulnar recurrent artery.r"],
+    "name": { "fi": "etummainen kyynärvaltimon takaisinkääntyvä valtimo", "la": "Arteria recurrens ulnaris anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "common_interosseous_artery",
+    "meshes": ["Common interosseous artery.r"],
+    "name": { "fi": "yhteinen luidenvälinen valtimo", "la": "Arteria interossea communis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "interosseous_recurrent_artery",
+    "meshes": ["Interosseous recurrent artery.r"],
+    "name": { "fi": "takaisinkääntyvä luidenvälinen valtimo", "la": "Arteria interossea recurrens" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_interosseous_artery",
+    "meshes": ["Posterior interosseous artery.r"],
+    "name": { "fi": "takimmainen luidenvälinen valtimo", "la": "Arteria interossea posterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "radial_artery",
+    "meshes": ["Radial artery.r"],
+    "name": { "fi": "värttinävaltimo", "la": "Arteria radialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "radial_recurrent_artery",
+    "meshes": ["Radial recrurrent artery.r"],
+    "name": { "fi": "värttinävaltimon takaisinkääntyvä valtimo", "la": "Arteria recurrens radialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ulnar_artery_dorsal_carpal_br",
+    "meshes": ["Ulnar artery (dorsal carpal br).r"],
+    "name": { "fi": "kyynärvaltimon rannekämmenselän haara", "la": "Ramus carpeus dorsalis arteriae ulnaris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ulnar_artery",
+    "meshes": ["Ulnar artery.r"],
+    "name": { "fi": "kyynärvaltimo", "la": "Arteria ulnaris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_interosseous_veins",
+    "meshes": ["Anterior interosseous veins.r"],
+    "name": { "fi": "etummaiset luidenväliset laskimot", "la": "Venae interosseae anteriores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_interosseous_veins",
+    "meshes": ["Posterior interosseous veins.r"],
+    "name": { "fi": "takimmaiset luidenväliset laskimot", "la": "Venae interosseae posteriores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "radial_veins",
+    "meshes": ["Radial veins.r"],
+    "name": { "fi": "värttinälaskimot", "la": "Venae radiales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ulnar_veins",
+    "meshes": ["Ulnar veins.r"],
+    "name": { "fi": "kyynärlaskimot", "la": "Venae ulnares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "common_palmar_digital_arteries",
+    "meshes": ["Common palmar digital arteries.r"],
+    "name": { "fi": "yhteiset kämmenpuoliset sormivaltimot", "la": "Arteriae digitales palmares communes" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_palmar_arch",
+    "meshes": ["Deep palmar arch.r"],
+    "name": { "fi": "kämmenen syvä valtimokaari", "la": "Arcus palmaris profundus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_carpal_arch",
+    "meshes": ["Dorsal carpal arch.r", "Dorsal carpal network.r"],
+    "name": { "fi": "rannekämmenselän valtimoverkosto", "la": "Rete dorsale carpi" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_digital_arteries",
+    "meshes": ["Dorsal digital arteries.r"],
+    "name": { "fi": "sormien selkäpuoliset valtimot", "la": "Arteriae digitales dorsales manus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_metacarpal_arteries",
+    "meshes": ["Dorsal metacarpal arteries.r"],
+    "name": { "fi": "kämmenselän valtimot", "la": "Arteriae metacarpeae dorsales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsalis_indicis",
+    "meshes": ["Dorsalis indicis.r"],
+    "name": { "fi": "etusormen selkäpuolinen valtimo" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "dorsalis_pollicis",
+    "meshes": ["Dorsalis pollicis.r"],
+    "name": { "fi": "peukalon selkäpuolinen valtimo" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "palmar_carpal_branches",
+    "meshes": ["Palmar carpal branches.r"],
+    "name": { "fi": "ranteen kämmenpuoliset haarat" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "palmar_metacarpal_arteries",
+    "meshes": ["Palmar metacarpal arteries.r"],
+    "name": { "fi": "kämmenen valtimot", "la": "Arteriae metacarpeae palmares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "perforating_arteries",
+    "meshes": ["Perforating arteries.r"],
+    "name": { "fi": "kämmenen valtimoiden lävistävät haarat", "la": "Rami perforantes arteriarum metacarpearum palmarium" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "princeps_pollicis_arteries",
+    "meshes": ["Princeps pollicis arteries.r"],
+    "name": { "fi": "peukalon päävaltimo", "la": "Arteria princeps pollicis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "proper_palmar_digital_arteries",
+    "meshes": ["Proper palmar digital arteries.r"],
+    "name": { "fi": "omat kämmenpuoliset sormivaltimot", "la": "Arteriae digitales palmares propriae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "radialis_indicis",
+    "meshes": ["Radialis indicis.r"],
+    "name": { "fi": "etusormen värttinäpuolen valtimo", "la": "Arteria radialis indicis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_palmar_arch",
+    "meshes": ["Superficial palmar arch.r"],
+    "name": { "fi": "kämmenen pinnallinen valtimokaari", "la": "Arcus palmaris superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_venous_palmar_arch",
+    "meshes": ["Deep venous palmar arch"],
+    "name": { "fi": "kämmenen syvä laskimokaari", "la": "Arcus venosus palmaris profundus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_venous_network",
+    "meshes": ["Dorsal venous network"],
+    "name": { "fi": "kämmenselän laskimoverkosto", "la": "Rete venosum dorsale manus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "intercapitular_veins",
+    "meshes": ["Intercapitular veins"],
+    "name": { "fi": "kämmenen nivelnastojen väliset laskimot", "la": "Venae intercapitulares manus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "palmar_digital_veins",
+    "meshes": ["Palmal digital veins"],
+    "name": { "fi": "sormien kämmenpuoliset laskimot", "la": "Venae digitales palmares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "palmar_metacarpal_veins",
+    "meshes": ["Palmar metacarpal veins"],
+    "name": { "fi": "kämmenen laskimot", "la": "Venae metacarpeae palmares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "palmar_venous_network",
+    "meshes": ["Palmar venous network"],
+    "name": { "fi": "kämmenen laskimoverkosto" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "superficial_palmar_venous_arch",
+    "meshes": ["Superficial palmar venous arch"],
+    "name": { "fi": "kämmenen pinnallinen laskimokaari", "la": "Arcus venosus palmaris superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "common_carotid_artery",
+    "meshes": ["Common carotid artery.r"],
+    "name": { "fi": "yhteinen kaulavaltimo", "la": "Carotis communis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "circumflex_scapular_artery",
+    "meshes": ["Circumflex scapular artery.r"],
+    "name": { "fi": "lapaluun ympärysvaltimo", "la": "Arteria circumflexa scapulae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "dorsal_scapular_artery_deep_br_of_transverse_cervical_a",
+    "meshes": ["Dorsal scapular artery (Deep br of transverse cervical a.).r"],
+    "name": { "fi": "lapaluun selkäpuolinen valtimo", "la": "Arteria dorsalis scapulae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "subclavian_artery",
+    "meshes": ["Subclavian artery.r"],
+    "name": { "fi": "solisluunalusvaltimo", "la": "Arteria subclavia" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "subscapular_artery",
+    "meshes": ["Subscapular artery.r"],
+    "name": { "fi": "lapaluunalusvaltimo", "la": "Arteria subscapularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_branch_of_transverse_cervical_artery",
+    "meshes": ["Superficial branch of Transverse cervical artery.r"],
+    "name": { "fi": "poikittaisen kaulavaltimon pinnallinen haara", "la": "Ramus superficialis arteriae transversae colli" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "suprascapular_artery",
+    "meshes": ["Suprascapular artery.r"],
+    "name": { "fi": "lapaluunpäällysvaltimo", "la": "Arteria suprascapularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "thoracoacromial_artery_acromial_br",
+    "meshes": ["Thoracoacromial artery Acromial br.r"],
+    "name": { "fi": "rinta-olkalisäkevaltimon olkalisäkehaara", "la": "Ramus acromialis arteriae thoracoacromialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "thoracoacromial_artery_deltoid_br",
+    "meshes": ["Thoracoacromial artery Deltoid br.r"],
+    "name": { "fi": "rinta-olkalisäkevaltimon hartiahaara", "la": "Ramus deltoideus arteriae thoracoacromialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "thoracoacromial_artery_pectoral_br",
+    "meshes": ["Thoracoacromial artery Pectoral br.r"],
+    "name": { "fi": "rinta-olkalisäkevaltimon rintahaarat", "la": "Rami pectorales arteriae thoracoacromialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "thyrocervical_trunk",
+    "meshes": ["Thyrocervical trunk.r"],
+    "name": { "fi": "kilpirauhas-kaularunko", "la": "Truncus thyreocervicalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "transverse_cervical_artery",
+    "meshes": ["Transverse cervical artery.r"],
+    "name": { "fi": "poikittainen kaulavaltimo", "la": "Arteria transversa colli" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "vertebral_artery",
+    "meshes": ["Vertebral artery.r"],
+    "name": { "fi": "nikamavaltimo", "la": "Arteria vertebralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "external_jugular_vein",
+    "meshes": ["External jugular vein.r"],
+    "name": { "fi": "ulompi kaulalaskimo", "la": "Vena jugularis externa" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "costocervical_trunk",
+    "meshes": ["Costocervical trunk.r"],
+    "name": { "fi": "kylki-kaularunko", "la": "Truncus costocervicalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_thoracic_artery",
+    "meshes": ["Internal thoracic artery.r"],
+    "name": { "fi": "sisempi rintakehävaltimo", "la": "Arteria thoracica interna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_thoracic_artery",
+    "meshes": ["Lateral thoracic artery.r"],
+    "name": { "fi": "ulompi rintakehävaltimo", "la": "Arteria thoracica lateralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_thoracic_artery",
+    "meshes": ["Superior thoracic artery.r"],
+    "name": { "fi": "ylempi rintakehävaltimo", "la": "Arteria thoracica superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "thoracodorsal_artery",
+    "meshes": ["Thoracodorsal artery.r"],
+    "name": { "fi": "rintakehän selkävaltimo", "la": "Arteria thoracodorsalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_thoracic_vein",
+    "meshes": ["Lateral thoracic vein.r"],
+    "name": { "fi": "ulompi rintakehälaskimo", "la": "Vena thoracica lateralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "subclavian_vein",
+    "meshes": ["Subclavian vein.r"],
+    "name": { "fi": "solisluunalus- ja olkapäälaskimot", "la": "Vena subclavia" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "septal_branches_of_anterior_interventricular_artery",
+    "meshes": ["Septal branches of anterior interventricular artery"],
+    "name": { "fi": "etummaisen kammioidenvälisen valtimon väliseinähaarat", "la": "Rami septales arteriae interventricularis anterioris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_interventricular_artery",
+    "meshes": ["Anterior interventricular artery"],
+    "name": { "fi": "etummainen kammioidenvälinen valtimo", "la": "Arteria interventricularis anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "circumflex_artery_of_heart",
+    "meshes": ["Circumflex artery of heart"],
+    "name": { "fi": "sydämen kiertävä valtimo", "la": "Arteria circumflexa cordis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_coronary_artery",
+    "meshes": ["Left coronary artery"],
+    "name": { "fi": "vasen sepelvaltimo", "la": "Arteria coronaria sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_inferolateral_branch_of_right_coronary_artery",
+    "meshes": ["Right inferolateral branch of right coronary artery"],
+    "name": { "fi": "oikean sepelvaltimon oikea alasivuhaara", "la": "Ramus inferolateralis dexter arteriae coronariae dextrae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_coronary_artery",
+    "meshes": ["Right coronary artery"],
+    "name": { "fi": "oikea sepelvaltimo", "la": "Arteria coronaria dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_atrium",
+    "meshes": ["Left atrium"],
+    "name": { "fi": "vasen eteinen", "la": "Atrium sinistrum" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_ventricle",
+    "meshes": ["Left ventricle"],
+    "name": { "fi": "vasen kammio", "la": "Ventriculus sinister" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_atrium",
+    "meshes": ["Right atrium"],
+    "name": { "fi": "oikea eteinen", "la": "Atrium dextrum" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_ventricle",
+    "meshes": ["Right ventricle"],
+    "name": { "fi": "oikea kammio", "la": "Ventriculus dexter" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_pulmonary_artery",
+    "meshes": ["Left pulmonary artery"],
+    "name": { "fi": "vasen keuhkovaltimo", "la": "Arteria pulmonalis sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "bifurcation_of_pulmonary_trunk",
+    "meshes": ["Bifurcation of pulmonary trunk"],
+    "name": { "fi": "keuhkovaltimorungon haarautumiskohta", "la": "Bifurcatio trunci pulmonalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "pulmonary_trunk",
+    "meshes": ["Pulmonary trunk"],
+    "name": { "fi": "keuhkovaltimorunko", "la": "Truncus pulmonalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_pulmonary_artery",
+    "meshes": ["Right pulmonary artery"],
+    "name": { "fi": "oikea keuhkovaltimo", "la": "Arteria pulmonalis dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "gastroduodenal_artery",
+    "meshes": ["Gastroduodenal artery"],
+    "name": { "fi": "maha-pohjukaissuolivaltimo", "la": "Arteria gastroduodenalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "proper_hepatic_artery",
+    "meshes": ["Proper hepatic artery"],
+    "name": { "fi": "varsinainen maksavaltimo", "la": "Arteria hepatica propria" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "common_hepatic_artery",
+    "meshes": ["Common hepatic artery"],
+    "name": { "fi": "yhteinen maksavaltimo", "la": "Arteria hepatica communis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_gastric_artery",
+    "meshes": ["Left gastric artery"],
+    "name": { "fi": "vasen mahavaltimo", "la": "Arteria gastrica sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "splenic_artery",
+    "meshes": ["Splenic artery"],
+    "name": { "fi": "pernavaltimo", "la": "Arteria splenica" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "coeliac_trunk",
+    "meshes": ["Coeliac trunk"],
+    "name": { "fi": "keliakarunko", "la": "Truncus coeliacus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ascending_branch_of_left_colic_artery",
+    "meshes": ["Ascending branch of left colic artery"],
+    "name": { "fi": "vasemman koolonvaltimon nouseva haara", "la": "Ramus ascendens arteriae colicae sinistrae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "descending_branch_of_left_colic_artery",
+    "meshes": ["Descending branch of left colic artery"],
+    "name": { "fi": "vasemman koolonvaltimon laskeva haara", "la": "Ramus descendens arteriae colicae sinistrae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_colic_artery",
+    "meshes": ["Left colic artery"],
+    "name": { "fi": "vasen koolonvaltimo", "la": "Arteria colica sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "sigmoid_arteries",
+    "meshes": ["Sigmoid arteries"],
+    "name": { "fi": "sigmasuolen valtimot", "la": "Arteriae sigmoideae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_anorectal_artery",
+    "meshes": ["Superior anorectal artery"],
+    "name": { "fi": "ylempi peräsuolivaltimo", "la": "Arteria anorectalis superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_mesenteric_artery",
+    "meshes": ["Inferior mesenteric artery"],
+    "name": { "fi": "alempi suoliliepeen valtimo", "la": "Arteria mesenterica inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_phrenic_artery",
+    "meshes": ["Inferior phrenic artery"],
+    "name": { "fi": "alempi pallealihasvaltimo", "la": "Arteria phrenica inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_branch_of_renal_artery",
+    "meshes": ["Anterior branch of renal artery.l", "Anterior branch of renal artery.r"],
+    "name": { "fi": "munuaisvaltimon etummainen haara", "la": "Ramus anterior arteriae renalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_suprarenal_artery",
+    "meshes": ["Inferior suprarenal artery.l", "Inferior suprarenal artery.r"],
+    "name": { "fi": "alempi lisämunuaisvaltimo", "la": "Arteria suprarenalis inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_branch_of_renal_artery",
+    "meshes": ["Posterior branch of renal artery.l", "Posterior branch of renal artery.r"],
+    "name": { "fi": "munuaisvaltimon takimmainen haara", "la": "Ramus posterior arteriae renalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_renal_artery",
+    "meshes": ["Left renal artery"],
+    "name": { "fi": "vasen munuaisvaltimo", "la": "Arteria renalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_testicular_artery",
+    "meshes": ["Left testicular artery"],
+    "name": { "fi": "vasen kivesvaltimo", "la": "Arteria testicularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lumbar_arteries",
+    "meshes": ["Lumbar arteries.r", "Lumbar arteries.l"],
+    "name": { "fi": "lannevaltimot", "la": "Arteriae lumbales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_renal_artery",
+    "meshes": ["Right renal artery"],
+    "name": { "fi": "oikea munuaisvaltimo", "la": "Arteria renalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_testicular_artery",
+    "meshes": ["Right testicular artery.r"],
+    "name": { "fi": "oikea kivesvaltimo", "la": "Arteria testicularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "appendicular_artery",
+    "meshes": ["Appendicular artery"],
+    "name": { "fi": "umpilisäkevaltimo", "la": "Arteria appendicularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "colic_branch_of_ileocolic_artery",
+    "meshes": ["Colic branch of ileocolic artery"],
+    "name": { "fi": "sykkyräsuoli-koolonvaltimon koolonhaara", "la": "Ramus colicus arteriae ileocolicae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ileal_branch_of_ileocolic_artery",
+    "meshes": ["Ileal branch of ileocolic artery"],
+    "name": { "fi": "sykkyräsuoli-koolonvaltimon sykkyräsuolihaara", "la": "Ramus ilealis arteriae ileocolicae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ileocolic_artery",
+    "meshes": ["Ileocolic artery"],
+    "name": { "fi": "sykkyräsuoli-koolonvaltimo", "la": "Arteria ileocolica" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_inferior_pancreaticoduodenal_artery",
+    "meshes": ["Anterior inferior pancreaticoduodenal artery"],
+    "name": { "fi": "etummainen alempi haima-pohjukaissuolivaltimo", "la": "Arteria pancreaticoduodenalis inferior anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_pancreaticoduodenal_artery",
+    "meshes": ["Inferior pancreaticoduodenal artery"],
+    "name": { "fi": "alempi haima-pohjukaissuolivaltimo", "la": "Arteria pancreaticoduodenalis inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "marginal_artery",
+    "meshes": ["Marginal artery"],
+    "name": { "fi": "koolonin reunavaltimo", "la": "Arteria marginalis coli" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "middle_colic_artery",
+    "meshes": ["Middle colic artery"],
+    "name": { "fi": "keskimmäinen koolonvaltimo", "la": "Arteria colica media" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_colic_artery",
+    "meshes": ["Right colic artery"],
+    "name": { "fi": "oikea koolonvaltimo", "la": "Arteria colica dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_mesenteric_artery",
+    "meshes": ["Superior mesenteric artery"],
+    "name": { "fi": "ylempi suoliliepeen valtimo", "la": "Arteria mesenterica superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "abdominal_aorta",
+    "meshes": ["Abdominal aorta"],
+    "name": { "fi": "vatsa-aortta", "la": "Aorta abdominalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "brachiocephalic_trunk",
+    "meshes": ["Brachiocephalic trunk"],
+    "name": { "fi": "olkapäävaltimorunko", "la": "Truncus brachiocephalicus" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "aortic_arch",
+    "meshes": ["Aortic arch"],
+    "name": { "fi": "aortankaari", "la": "Arcus aortae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_epigastric_artery",
+    "meshes": ["Inferior epigastric artery.l", "Inferior epigastric artery.r"],
+    "name": { "fi": "alempi vatsanpeitteiden valtimo", "la": "Arteria epigastrica inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "external_iliac_artery",
+    "meshes": ["External iliac artery.l", "External iliac artery.r"],
+    "name": { "fi": "ulompi suoliluuvaltimo", "la": "Arteria iliaca externa" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_gluteal_artery",
+    "meshes": ["Inferior gluteal artery.l", "Inferior gluteal artery.r"],
+    "name": { "fi": "alempi pakaravaltimo", "la": "Arteria glutea inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_pudendal_artery",
+    "meshes": ["Internal pudendal artery.l", "Internal pudendal artery.r"],
+    "name": { "fi": "sisempi häpyvaltimo", "la": "Arteria pudendalis interna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_division_of_internal_iliac_artery",
+    "meshes": ["Anterior division of internal iliac artery.l", "Anterior division of internal iliac artery.r"],
+    "name": { "fi": "sisemmän suoliluuvaltimon etuosa", "la": "Divisio anterior arteriae iliacae internae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "iliacus_branch_of_iliolumbar_artery",
+    "meshes": ["Iliacus branch of iliolumbar artery.l", "Iliacus branch of iliolumbar artery.r"],
+    "name": { "fi": "suoliluu-lannevaltimon suoliluuhaara", "la": "Ramus iliacus arteriae iliolumbalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lumbar_branch_of_iliolumbar_artery",
+    "meshes": ["Lumbar branch of iliolumbar artery.l", "Lumbar branch of iliolumbar artery.r"],
+    "name": { "fi": "suoliluu-lannevaltimon lannehaara", "la": "Ramus lumbalis arteriae iliolumbalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "spinal_branch_of_iliolumbar_artery",
+    "meshes": ["Spinal branch of iliolumbar artery.l", "Spinal branch of iliolumbar artery.r"],
+    "name": { "fi": "suoliluu-lannevaltimon selkäydinhaara", "la": "Ramus spinalis arteriae iliolumbalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "iliolumbar_artery",
+    "meshes": ["Iliolumbar artery.l", "Iliolumbar artery.r"],
+    "name": { "fi": "suoliluu-lannevaltimo", "la": "Arteria iliolumbalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_gluteal_artery",
+    "meshes": ["Superior gluteal artery.l", "Superior gluteal artery.r"],
+    "name": { "fi": "ylempi pakaravaltimo", "la": "Arteria glutea superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_division_of_internal_iliac_artery",
+    "meshes": ["Posterior division of internal iliac artery.l", "Posterior division of internal iliac artery.r"],
+    "name": { "fi": "sisemmän suoliluuvaltimon takaosa", "la": "Divisio posterior arteriae iliacae internae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_iliac_artery",
+    "meshes": ["Internal iliac artery.l", "Internal iliac artery.r"],
+    "name": { "fi": "sisempi suoliluuvaltimo", "la": "Arteria iliaca interna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "common_iliac_artery",
+    "meshes": ["Common iliac artery.l", "Common iliac artery.r"],
+    "name": { "fi": "yhteinen suoliluuvaltimo", "la": "Arteria iliaca communis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "obturator_artery",
+    "meshes": ["Obturator artery.l", "Obturator artery.r"],
+    "name": { "fi": "umpiaukon valtimo", "la": "Arteria obturatoria" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "median_sacral_artery",
+    "meshes": ["Median sacral artery"],
+    "name": { "fi": "keskimmäinen ristiluuvaltimo", "la": "Arteria sacralis mediana" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ascending_aorta",
+    "meshes": ["Ascending aorta"],
+    "name": { "fi": "nouseva aortta", "la": "Aorta ascendens" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_intercostal_arteries",
+    "meshes": ["Posterior intercostal arteries.l", "Posterior intercostal arteries.r"],
+    "name": { "fi": "takimmaiset kylkivälivaltimot", "la": "Arteriae intercostales posteriores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "subcostal_artery",
+    "meshes": ["Subcostal artery.l", "Subcostal artery.r"],
+    "name": { "fi": "kylkiluunalainen valtimo", "la": "Arteria subcostalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_phrenic_arteries",
+    "meshes": ["Superior phrenic arteries"],
+    "name": { "fi": "ylemmät pallealihasvaltimot", "la": "Arteriae phrenicae superiores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "thoracic_aorta",
+    "meshes": ["Thoracic aorta"],
+    "name": { "fi": "rinta-aortta", "la": "Aorta thoracica" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "ascending_pharyngeal_artery",
+    "meshes": ["Ascending pharyngeal artery.l", "Ascending pharyngeal artery.r"],
+    "name": { "fi": "nouseva nieluvaltimo", "la": "Arteria pharyngea ascendens" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "angular_artery",
+    "meshes": ["Angular artery.l", "Angular artery.r"],
+    "name": { "fi": "silmäkulmavaltimo", "la": "Arteria angularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_labial_artery",
+    "meshes": ["Inferior labial artery.l", "Inferior labial artery.r"],
+    "name": { "fi": "alahuulivaltimo", "la": "Arteria labialis inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "submental_artery",
+    "meshes": ["Submental artery.l", "Submental artery.r"],
+    "name": { "fi": "leuanalusvaltimo", "la": "Arteria submentalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_labial_artery",
+    "meshes": ["Superior labial artery.l", "Superior labial artery.r"],
+    "name": { "fi": "ylähuulivaltimo", "la": "Arteria labialis superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "facial_artery",
+    "meshes": ["Facial artery.l", "Facial artery.r"],
+    "name": { "fi": "kasvovaltimo", "la": "Arteria facialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_deep_temporal_artery",
+    "meshes": ["Anterior deep temporal artery.l", "Anterior deep temporal artery.r"],
+    "name": { "fi": "etummainen syvä ohimovaltimo", "la": "Arteria temporalis profunda anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "artery_of_pterygoid_canal",
+    "meshes": ["Artery of pterygoid canal.l", "Artery of pterygoid canal.r"],
+    "name": { "fi": "siipikanavan valtimo", "la": "Arteria canalis pterygoidei" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "buccal_artery",
+    "meshes": ["Buccal artery.l", "Buccal artery.r"],
+    "name": { "fi": "poskivaltimo", "la": "Arteria buccalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "greater_palatine_artery",
+    "meshes": ["Greater palatine artery.l", "Greater palatine artery.r"],
+    "name": { "fi": "iso kitalakivaltimo", "la": "Arteria palatina major" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "descending_palatine_artery",
+    "meshes": ["Descending palatine artery.l", "Descending palatine artery.r"],
+    "name": { "fi": "laskeva kitalakivaltimo", "la": "Arteria palatina descendens" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "mental_branch_of_inferior_alveolar_artery",
+    "meshes": ["Mental branch of inferior alveolar artery.l", "Mental branch of inferior alveolar artery.r"],
+    "name": { "fi": "alemman hammasvaltimon leukahaara", "la": "Ramus mentalis arteriae alveolaris inferioris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "mylohyoid_branch_of_inferior_alveolar_artery",
+    "meshes": ["Mylohyoid branch of inferior alveolar artery.l", "Mylohyoid branch of inferior alveolar artery.r"],
+    "name": { "fi": "alemman hammasvaltimon leukakieliluulihaksen haara", "la": "Ramus mylohyoideus arteriae alveolaris inferioris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_alveolar_artery",
+    "meshes": ["Inferior alveolar artery.l", "Inferior alveolar artery.r"],
+    "name": { "fi": "alempi hammasvaltimo", "la": "Arteria alveolaris inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "infra_orbital_artery",
+    "meshes": ["Infra-orbital artery.l", "Infra-orbital artery.r"],
+    "name": { "fi": "silmäkuopanalusvaltimo", "la": "Arteria infraorbitalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "accessory_branch_of_middle_meningeal_artery",
+    "meshes": ["Accessory branch of middle meningeal artery.l", "Accessory branch of middle meningeal artery.r"],
+    "name": { "fi": "keskimmäisen aivokalvovaltimon lisähaara", "la": "Ramus accessorius arteriae meningeae mediae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "middle_meningeal_artery",
+    "meshes": ["Middle meningeal artery.l", "Middle meningeal artery.r"],
+    "name": { "fi": "keskimmäinen aivokalvovaltimo", "la": "Arteria meningea media" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_deep_temporal_artery",
+    "meshes": ["Posterior deep temporal artery.l", "Posterior deep temporal artery.r"],
+    "name": { "fi": "takimmainen syvä ohimovaltimo", "la": "Arteria temporalis profunda posterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_septal_branches_of_sphenopalatine_artery",
+    "meshes": ["Posterior septal branches of sphenopalatine artery.l", "Posterior septal branches of sphenopalatine artery.r"],
+    "name": { "fi": "kitalaki-kiilaluuvaltimon takimmaiset väliseinähaarat", "la": "Rami septales posteriores arteriae sphenopalatinae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_superior_alveolar_artery",
+    "meshes": ["Posterior superior alveolar artery.l", "Posterior superior alveolar artery.r"],
+    "name": { "fi": "takimmainen ylempi hammasvaltimo", "la": "Arteria alveolaris superior posterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_lateral_nasal_branches_of_sphenopalatine_artery",
+    "meshes": ["Posterior lateral nasal branches of sphenopalatine artery..l", "Posterior lateral nasal branches of sphenopalatine artery..r"],
+    "name": { "fi": "kitalaki-kiilaluuvaltimon takimmaiset ulommat nenähaarat", "la": "Rami nasales laterales posteriores arteriae sphenopalatinae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "maxillary_artery",
+    "meshes": ["Maxillary artery.l", "Maxillary artery.r"],
+    "name": { "fi": "yläleukavaltimo", "la": "Arteria maxillaris" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "occipital_artery",
+    "meshes": ["Occipital artery.l", "Occipital artery.r"],
+    "name": { "fi": "takaraivovaltimo", "la": "Arteria occipitalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "frontal_branch_of_superficial_temporal_artery",
+    "meshes": ["Frontal branch of superficial temporal artery.l", "Frontal branch of superficial temporal artery.r"],
+    "name": { "fi": "pinnallisen ohimovaltimon otsahaara", "la": "Ramus frontalis arteriae temporalis superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "transverse_facial_artery",
+    "meshes": ["Transverse facial artery.l", "Transverse facial artery.r"],
+    "name": { "fi": "poikittainen kasvovaltimo", "la": "Arteria transversa faciei" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_temporal_artery",
+    "meshes": ["Superficial temporal artery.l", "Superficial temporal artery.r"],
+    "name": { "fi": "pinnallinen ohimovaltimo", "la": "Arteria temporalis superficialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "external_carotid_artery",
+    "meshes": ["External carotid artery.l", "External carotid artery.r"],
+    "name": { "fi": "ulompi kaulavaltimo", "la": "Carotis externa" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_carotid_artery",
+    "meshes": ["Internal carotid artery.l", "Internal carotid artery.r"],
+    "name": { "fi": "sisempi kaulavaltimo", "la": "Carotis interna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_common_carotid_artery",
+    "meshes": ["Left common carotid artery"],
+    "name": { "fi": "vasen yhteinen kaulavaltimo", "la": "Carotis communis sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "deep_cervical_artery",
+    "meshes": ["Deep cervical artery.l", "Deep cervical artery.r"],
+    "name": { "fi": "syvä kaulavaltimo", "la": "Arteria cervicalis profunda" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "first_posterior_intercostal_artery",
+    "meshes": ["First posterior intercostal artery.l", "First posterior intercostal artery.r"],
+    "name": { "fi": "ensimmäinen takimmainen kylkivälivaltimo", "la": "Arteria intercostalis posterior prima" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "second_posterior_intercostal_artery",
+    "meshes": ["Second posterior intercostal artery.l", "Second posterior intercostal artery.r"],
+    "name": { "fi": "toinen takimmainen kylkivälivaltimo", "la": "Arteria intercostalis posterior secunda" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "supreme_intercostal_artery",
+    "meshes": ["Supreme intercostal artery.l", "Supreme intercostal artery.r"],
+    "name": { "fi": "ylin kylkivälivaltimo", "la": "Arteria intercostalis suprema" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "musculophrenic_artery",
+    "meshes": ["Musculophrenic artery.l", "Musculophrenic artery.r"],
+    "name": { "fi": "lihas-pallealihasvaltimo", "la": "Arteria musculophrenica" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_epigastric_artery",
+    "meshes": ["Superior epigastric artery.l", "Superior epigastric artery.r"],
+    "name": { "fi": "ylempi vatsanpeitteiden valtimo", "la": "Arteria epigastrica superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_thyroid_artery",
+    "meshes": ["Inferior thyroid artery.l", "Inferior thyroid artery.r"],
+    "name": { "fi": "alempi kilpirauhasvaltimo", "la": "Arteria thyreoidea inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_common_carotid_artery",
+    "meshes": ["Right common carotid artery"],
+    "name": { "fi": "oikea yhteinen kaulavaltimo", "la": "Carotis communis dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "great_cardiac_vein",
+    "meshes": ["Great cardiac vein"],
+    "name": { "fi": "sydämen iso laskimo", "la": "Vena magna cordis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_vein_of_left_ventricle",
+    "meshes": ["Inferior vein of left ventricle", "Inferior vein of left ventricle (//Posterior '')"],
+    "name": { "fi": "vasemman kammion alempi laskimo", "la": "Vena inferior ventriculi sinistri" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "middle_cardiac_vein",
+    "meshes": ["Middle cardiac vein"],
+    "name": { "fi": "sydämen keskimmäinen laskimo", "la": "Vena media cordis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "coronary_sinus",
+    "meshes": ["Coronary sinus"],
+    "name": { "fi": "sepelpoukama", "la": "Sinus coronarius" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_inferior_pulmonary_vein",
+    "meshes": ["Left inferior pulmonary vein"],
+    "name": { "fi": "vasen alempi keuhkolaskimo", "la": "Vena pulmonalis sinistra inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_superior_pulmonary_vein",
+    "meshes": ["Left superior pulmonary vein"],
+    "name": { "fi": "vasen ylempi keuhkolaskimo", "la": "Vena pulmonalis sinistra superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_inferior_pulmonary_vein",
+    "meshes": ["Right inferior pulmonary vein"],
+    "name": { "fi": "oikea alempi keuhkolaskimo", "la": "Vena pulmonalis dextra inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_superior_pulmonary_vein",
+    "meshes": ["Right superior pulmonary vein"],
+    "name": { "fi": "oikea ylempi keuhkolaskimo", "la": "Vena pulmonalis dextra superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "hepatic_portal_vein",
+    "meshes": ["Hepatic portal vein"],
+    "name": { "fi": "porttilaskimo", "la": "Vena portae hepatis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "sigmoid_veins",
+    "meshes": ["Sigmoid veins"],
+    "name": { "fi": "sigmasuolen laskimot", "la": "Venae sigmoideae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_mesenteric_vein",
+    "meshes": ["Inferior mesenteric vein"],
+    "name": { "fi": "alempi suoliliepeen laskimo", "la": "Vena mesenterica inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_gastro_omental_vein",
+    "meshes": ["Left gastro-omental vein"],
+    "name": { "fi": "vasen maha-vatsapaitalaskimo", "la": "Vena gastroomentalis sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "splenic_vein",
+    "meshes": ["Splenic vein"],
+    "name": { "fi": "pernalaskimo", "la": "Vena splenica" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "middle_colic_vein",
+    "meshes": ["Middle colic vein"],
+    "name": { "fi": "keskimmäinen koolonlaskimo", "la": "Vena colica media" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_colic_vein",
+    "meshes": ["Right colic vein"],
+    "name": { "fi": "oikea koolonlaskimo", "la": "Vena colica dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_gastro_omental_vein",
+    "meshes": ["Right gastro-omental vein"],
+    "name": { "fi": "oikea maha-vatsapaitalaskimo", "la": "Vena gastroomentalis dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_mesenteric_vein",
+    "meshes": ["Superior mesenteric vein"],
+    "name": { "fi": "ylempi suoliliepeen laskimo", "la": "Vena mesenterica superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "hepatic_veins",
+    "meshes": ["Hepatic veins"],
+    "name": { "fi": "maksalaskimot", "la": "Venae hepaticae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_epigastric_vein",
+    "meshes": ["Inferior epigastric vein.l", "Inferior epigastric vein.r"],
+    "name": { "fi": "alempi vatsanpeitteiden laskimo", "la": "Vena epigastrica inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "external_iliac_vein",
+    "meshes": ["External iliac vein.l", "External iliac vein.r"],
+    "name": { "fi": "ulompi suoliluulaskimo", "la": "Vena iliaca externa" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "iliolumbar_vein",
+    "meshes": ["Iliolumbar vein.l", "Iliolumbar vein.r"],
+    "name": { "fi": "suoliluu-lannelaskimo", "la": "Vena iliolumbalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_gluteal_veins",
+    "meshes": ["Inferior gluteal veins.l", "Inferior gluteal veins.r"],
+    "name": { "fi": "alemmat pakaralaskimot", "la": "Venae gluteae inferiores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_pudendal_vein",
+    "meshes": ["Internal pudendal vein.l", "Internal pudendal vein.r"],
+    "name": { "fi": "sisempi häpylaskimo", "la": "Vena pudendalis interna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lateral_sacral_veins",
+    "meshes": ["Lateral sacral veins.l", "Lateral sacral veins.r"],
+    "name": { "fi": "ulommat ristiluulaskimot", "la": "Venae sacrales laterales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_gluteal_veins",
+    "meshes": ["Superior gluteal veins.l", "Superior gluteal veins.r"],
+    "name": { "fi": "ylemmät pakaralaskimot", "la": "Venae gluteae superiores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_iliac_vein",
+    "meshes": ["Internal iliac vein.l", "Internal iliac vein.r"],
+    "name": { "fi": "sisempi suoliluulaskimo", "la": "Vena iliaca interna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "common_iliac_vein",
+    "meshes": ["Common iliac vein.l", "Common iliac vein.r"],
+    "name": { "fi": "yhteinen suoliluulaskimo", "la": "Vena iliaca communis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_testicular_vein",
+    "meshes": ["Left testicular vein"],
+    "name": { "fi": "vasen kiveslaskimo", "la": "Vena testicularis sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_renal_vein",
+    "meshes": ["Left renal vein"],
+    "name": { "fi": "vasen munuaislaskimo", "la": "Vena renalis sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lumbar_veins",
+    "meshes": ["Lumbar veins.l", "Lumbar veins.r"],
+    "name": { "fi": "lannelaskimot", "la": "Venae lumbales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_renal_vein",
+    "meshes": ["Right renal vein"],
+    "name": { "fi": "oikea munuaislaskimo", "la": "Vena renalis dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_testicular_vein",
+    "meshes": ["Right testicular vein"],
+    "name": { "fi": "oikea kiveslaskimo", "la": "Vena testicularis dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_vena_cava_abdominal_part",
+    "meshes": ["Inferior vena cava (abdominal part)"],
+    "name": { "fi": "alaonttolaskimo (vatsaontelon osa)", "la": "Vena cava inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_vena_cava_thoracic_part",
+    "meshes": ["Inferior vena cava (thoracic part)"],
+    "name": { "fi": "alaonttolaskimo (rintaontelon osa)", "la": "Vena cava inferior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "maxillary_veins",
+    "meshes": ["Maxillary veins.l", "Maxillary veins.r"],
+    "name": { "fi": "yläleukalaskimot", "la": "Venae maxillares" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superficial_temporal_veins",
+    "meshes": ["Superficial temporal veins.l", "Superficial temporal veins.r"],
+    "name": { "fi": "pinnalliset ohimolaskimot", "la": "Venae temporales superficiales" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "retromandibular_vein",
+    "meshes": ["Retromandibular vein.l", "Retromandibular vein.r"],
+    "name": { "fi": "alaleuantakainen laskimo", "la": "Vena retromandibularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_division_of_retromandibular_vein",
+    "meshes": ["Anterior division of retromandibular vein.l", "Anterior division of retromandibular vein.r"],
+    "name": { "fi": "alaleuantakaisen laskimon etuosa", "la": "Divisio anterior venae retromandibularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "angular_vein",
+    "meshes": ["Angular vein.l", "Angular vein.r"],
+    "name": { "fi": "silmäkulmalaskimo", "la": "Vena angularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "inferior_labial_veins",
+    "meshes": ["Inferior labial veins.l", "Inferior labial veins.r"],
+    "name": { "fi": "alahuulilaskimot", "la": "Venae labiales inferiores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "submental_vein",
+    "meshes": ["Submental vein.l", "Submental vein.r"],
+    "name": { "fi": "leuanaluslaskimo", "la": "Vena submentalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_labial_vein",
+    "meshes": ["Superior labial vein.l", "Superior labial vein.r"],
+    "name": { "fi": "ylähuulilaskimo", "la": "Vena labialis superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "facial_vein",
+    "meshes": ["Facial vein.l", "Facial vein.r"],
+    "name": { "fi": "kasvolaskimo", "la": "Vena facialis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "common_facial_vein",
+    "meshes": ["Common facial vein.l", "Common facial vein.r"],
+    "name": { "fi": "yhteinen kasvolaskimo", "la": "Vena facialis communis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "lingual_vein",
+    "meshes": ["Lingual vein.l", "Lingual vein.r"],
+    "name": { "fi": "kielilaskimo", "la": "Vena lingualis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_thyroid_vein",
+    "meshes": ["Superior thyroid vein.l", "Superior thyroid vein.r"],
+    "name": { "fi": "ylempi kilpirauhaslaskimo", "la": "Vena thyreoidea superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_jugular_vein",
+    "meshes": ["Internal jugular vein.l", "Internal jugular vein.r"],
+    "name": { "fi": "sisempi kaulalaskimo", "la": "Vena jugularis interna" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "anterior_jugular_vein",
+    "meshes": ["Anterior jugular vein.l", "Anterior jugular vein.r"],
+    "name": { "fi": "etummainen kaulalaskimo", "la": "Vena jugularis anterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_auricular_vein",
+    "meshes": ["Posterior auricular vein.l", "Posterior auricular vein.r"],
+    "name": { "fi": "korvantakainen laskimo", "la": "Vena auricularis posterior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "posterior_division_of_retromandibular_vein",
+    "meshes": ["Posterior division of retromandibular vein.l", "Posterior division of retromandibular vein.r"],
+    "name": { "fi": "alaleuantakaisen laskimon takaosa", "la": "Divisio posterior venae retromandibularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "suprascapular_vein",
+    "meshes": ["Suprascapular vein.l", "Suprascapular vein.r"],
+    "name": { "fi": "lapaluunpäällyslaskimo", "la": "Vena suprascapularis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "accessory_hemi_azygos_vein",
+    "meshes": ["Accessory hemi-azygos vein"],
+    "name": { "fi": "lisäpuolipariton laskimo", "la": "Vena hemiazyga accessoria" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_ascending_lumbar_vein",
+    "meshes": ["Left ascending lumbar vein"],
+    "name": { "fi": "vasen nouseva lannelaskimo", "la": "Vena lumbalis ascendens sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_subcostal_vein",
+    "meshes": ["Left subcostal vein"],
+    "name": { "fi": "vasen kylkiluunalainen laskimo", "la": "Vena subcostalis sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "hemi_azygos_vein",
+    "meshes": ["Hemi-azygos vein"],
+    "name": { "fi": "puolipariton laskimo", "la": "Vena hemiazyga" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_ascending_lumbar_vein",
+    "meshes": ["Right ascending lumbar vein"],
+    "name": { "fi": "oikea nouseva lannelaskimo", "la": "Vena lumbalis ascendens dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_subcostal_vein",
+    "meshes": ["Right subcostal vein"],
+    "name": { "fi": "oikea kylkiluunalainen laskimo", "la": "Vena subcostalis dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_superior_intercostal_vein",
+    "meshes": ["Right superior intercostal vein"],
+    "name": { "fi": "oikea ylempi kylkivälilaskimo", "la": "Vena intercostalis superior dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "right_superior_phrenic_vein",
+    "meshes": ["Right superior phrenic vein"],
+    "name": { "fi": "oikea ylempi pallealihaslaskimo", "la": "Vena phrenica superior dextra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "azygos_vein",
+    "meshes": ["Azygos vein"],
+    "name": { "fi": "pariton laskimo", "la": "Vena azyga" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "musculophrenic_veins",
+    "meshes": ["Musculophrenic veins.l", "Musculophrenic veins.r"],
+    "name": { "fi": "lihas-pallealihaslaskimot", "la": "Venae musculophrenicae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_epigastric_veins",
+    "meshes": ["Superior epigastric veins.l", "Superior epigastric veins.r"],
+    "name": { "fi": "ylemmät vatsanpeitteiden laskimot", "la": "Venae epigastricae superiores" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "internal_thoracic_veins",
+    "meshes": ["Internal thoracic veins.l", "Internal thoracic veins.r"],
+    "name": { "fi": "sisemmät rintakehälaskimot", "la": "Venae thoracicae internae" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "left_superior_intercostal_vein",
+    "meshes": ["Left superior intercostal vein"],
+    "name": { "fi": "vasen ylempi kylkivälilaskimo", "la": "Vena intercostalis superior sinistra" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "occipital_vein",
+    "meshes": ["Occipital vein.l", "Occipital vein.r"],
+    "name": { "fi": "takaraivolaskimo", "la": "Vena occipitalis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "vertebral_vein",
+    "meshes": ["Vertebral vein.l", "Vertebral vein.r"],
+    "name": { "fi": "nikamalaskimo", "la": "Vena vertebralis" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  },
+  {
+    "id": "superior_vena_cava",
+    "meshes": ["Superior vena cava"],
+    "name": { "fi": "yläonttolaskimo", "la": "Vena cava superior" },
+    "sources": ["fipat-ta2-cardiovascular"]
+  }
+]

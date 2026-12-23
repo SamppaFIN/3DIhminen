@@ -2,7 +2,7 @@ import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import { DoubleSide, type Object3D, Quaternion, Vector3 } from 'three'
 import { nearbyNodes, nearbyRadius } from './nearby'
-import { pickSurface } from './picking'
+import { pickSurface, pickVessel } from './picking'
 import type { Region } from './regions'
 
 // nearby: names of the model nodes (muscles, tendons, bones) within nearbyRadius(region) of the point,
@@ -18,9 +18,15 @@ const RING_FACING = new Vector3(0, 0, 1)
 
 export type Classify = (point: Vector3, normal: Vector3, object: Object3D) => Region
 
-type PainPickerProps = { root: Object3D; classify: Classify; onPick: (pain: PainPoint) => void }
+type PainPickerProps = {
+  root: Object3D
+  classify: Classify
+  onPick: (pain: PainPoint) => void
+  // A tap on a shown vessel opens the vessel (its part's name) instead of picking pain.
+  onPickVessel: (name: string) => void
+}
 
-export function PainPicker({ root, classify, onPick }: PainPickerProps) {
+export function PainPicker({ root, classify, onPick, onPickVessel }: PainPickerProps) {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
 
@@ -44,6 +50,11 @@ export function PainPicker({ root, classify, onPick }: PainPickerProps) {
       const start = release(event)
       if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_TOLERANCE_PX) return
       const rect = canvas.getBoundingClientRect()
+      const vessel = pickVessel(camera, root, { x: event.clientX - rect.left, y: event.clientY - rect.top }, rect)
+      if (vessel) {
+        onPickVessel(vessel)
+        return
+      }
       const hit = pickSurface(camera, root, { x: event.clientX - rect.left, y: event.clientY - rect.top }, rect)
       if (!hit?.face) return
       const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld)
@@ -59,7 +70,7 @@ export function PainPicker({ root, classify, onPick }: PainPickerProps) {
       canvas.removeEventListener('pointerup', up)
       canvas.removeEventListener('pointercancel', release)
     }
-  }, [camera, canvas, root, classify, onPick])
+  }, [camera, canvas, root, classify, onPick, onPickVessel])
 
   return null
 }

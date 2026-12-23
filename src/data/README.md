@@ -67,6 +67,16 @@ Jänne, kalvo, väliseinämä tai pidäke, joka ei ole lihas (esim. akillesjänn
 
 Jos lähde nimeää rakenteen mutta ei kuvaa sitä, kuvaus jätetään pois ja `sources` sisältää vain nimistölähteen.
 
+## Verisuoni (`vessels.json`)
+
+Mallien `Vessels`-ryhmien suonet ja sydämen lokerot, jotta suonen voi valita hausta tai napauttamalla sitä mallissa, kun verisuonikerros on näkyvissä (S14.5). Jokaisella suonisolmulla on tietue (datatesti valvoo). Kentät `id`, `meshes`, `name.fi` ja `sources` ovat pakollisia:
+
+- **`id`:** mallin englanninkielinen nimi `snake_case`-muodossa (mallin kirjoitusvirheet korjattuina), koska kaikilla suonilla ei ole TA2-termiä.
+- **`name.la`:** TA2:n (Part IV, Caput XII) latinankielinen termi, haettu virallisesta PDF:stä TA2-numeron perusteella. Sulkeet (TA2:n merkintä vaihtelevasta rakenteesta) on poistettu. Puuttuu, jos TA2:ssa ei ole mallin suonelle termiä; silloin lähde on malli itse (`open3d-lower-limb` tai `open3d-upper-limb`).
+- **`name.fi`:** Deltan käännös TA2:n ja mallin englanninkielisistä nimistä, kuten lihaksilla.
+
+Kuvauksia ei vielä ole: TA2 nimeää suonet mutta ei kuvaa niiden kulkua.
+
 ## Kytkös (`connections.json`)
 
 | Kenttä | Tyyppi | Kuvaus |

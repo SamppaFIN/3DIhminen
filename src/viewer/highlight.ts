@@ -8,9 +8,9 @@ const dimmed = new WeakMap<Material, Material>()
 const recoloured = new Map<string, Material>()
 const lit = new WeakMap<Material, Material>()
 // Groups whose parts are emphasised or dimmed; bones are left as they are.
-const HIGHLIGHT_GROUPS = new Set(['Muscles', 'Fascia'])
+const HIGHLIGHT_GROUPS = new Set(['Muscles', 'Fascia', 'Vessels'])
 
-// Muscles turn --muscle-dim; tendons and fascia keep their colour and only become see-through.
+// Muscles turn --muscle-dim; tendons, fascia and vessels keep their colour and only become see-through.
 function dimOf(base: Material): Material {
   let dim = dimmed.get(base)
   if (!dim) {
@@ -53,7 +53,7 @@ function recolourOf(base: Material, color: string): Material {
 
 // nodeColors: the nodes to emphasise, each with a colour, or null to keep its own material (drawn
 // solid if it is see-through).
-// Every other structure in the model's Muscles and Fascia groups is dimmed; bones are left as they are.
+// Every other structure in the model's Muscles, Fascia and Vessels groups is dimmed; bones are left as they are.
 // null shows everything normally. Parts on both sides (mirror.ts) are emphasised on `side` only.
 export function highlightNodes(root: Object3D, nodeColors: Map<string, string | null> | null, side = 'right'): void {
   root.traverse((group) => {

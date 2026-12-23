@@ -7,12 +7,14 @@ import connectionSchema from './schema/connection.schema.json'
 import muscleSchema from './schema/muscle.schema.json'
 import sourceSchema from './schema/source.schema.json'
 import structureSchema from './schema/structure.schema.json'
+import vesselSchema from './schema/vessel.schema.json'
 
 const schemas: Record<string, AnySchema> = {
   './connections.json': connectionSchema,
   './muscles.json': muscleSchema,
   './sources.json': sourceSchema,
   './structures.json': structureSchema,
+  './vessels.json': vesselSchema,
 }
 
 const dataFiles = import.meta.glob<unknown>('./*.json', { eager: true, import: 'default' })
@@ -25,6 +27,7 @@ const muscles = dataFiles['./muscles.json'] as (Cited & { meshes?: string[]; att
 const structures = dataFiles['./structures.json'] as (Cited & { meshes: string[] })[]
 const connections = dataFiles['./connections.json'] as (Cited & { from: string; to: string })[]
 const sources = dataFiles['./sources.json'] as Ref[]
+const vessels = dataFiles['./vessels.json'] as (Cited & { meshes: string[] })[]
 
 function duplicates(ids: string[]): string[] {
   return ids.filter((id, i) => ids.indexOf(id) !== i)
@@ -46,6 +49,13 @@ function glbNodeNames(path: string): Set<string> {
 }
 
 type GltfNode = { name: string; mesh?: number; children?: number[] }
+
+// Names of the parts in a model's Vessels group.
+function vesselNodeNames(model: string): string[] {
+  const json = glbJson(`public/models/${model}.glb`)
+  const group: GltfNode | undefined = json.nodes.find((node: GltfNode) => node.name === 'Vessels')
+  return (group?.children ?? []).map((i) => json.nodes[i].name)
+}
 
 // Nodes of the tendon-and-fascia layer (src/viewer/layers.ts): everything in a Fascia group, and
 // the parts of a Muscles group with the tendon or fascia material.
@@ -76,14 +86,14 @@ describe('data files', () => {
   })
 
   it('ids are unique', () => {
-    for (const records of [muscles, structures, connections, sources]) {
+    for (const records of [muscles, structures, connections, sources, vessels]) {
       expect(duplicates(records.map((r) => r.id))).toEqual([])
     }
   })
 
   it('records cite only existing sources', () => {
     const sourceIds = new Set(sources.map((s) => s.id))
-    const missing = [...muscles, ...structures, ...connections].flatMap((r) =>
+    const missing = [...muscles, ...structures, ...connections, ...vessels].flatMap((r) =>
       r.sources.filter((id) => !sourceIds.has(id)).map((id) => `${r.id} -> ${id}`),
     )
     expect(missing).toEqual([])
@@ -159,13 +169,15 @@ describe('3D model', () => {
 
   it('the vessels model leaves the vessels the limb models have to them', () => {
     const baseName = (name: string) => name.replace(/\.[rl]$/, '')
-    const vessels = (path: string) => {
-      const json = glbJson(path)
-      const group: GltfNode = json.nodes.find((node: GltfNode) => node.name === 'Vessels')
-      return (group.children ?? []).map((i) => baseName(json.nodes[i].name))
-    }
-    const inLimbs = new Set(['lower-limb', 'upper-limb'].flatMap((m) => vessels(`public/models/${m}.glb`)))
-    expect(vessels('public/models/vessels.glb').filter((name) => inLimbs.has(name))).toEqual([])
+    const inLimbs = new Set(['lower-limb', 'upper-limb'].flatMap((m) => vesselNodeNames(m).map(baseName)))
+    expect(vesselNodeNames('vessels').filter((name) => inLimbs.has(baseName(name)))).toEqual([])
+  })
+
+  it('every vessel in the models has a record, so it can be opened', () => {
+    const recorded = new Set(vessels.flatMap((v) => v.meshes))
+    const nodes = ['lower-limb', 'upper-limb', 'vessels'].flatMap(vesselNodeNames)
+    expect(nodes.filter((name) => !recorded.has(name))).toEqual([])
+    expect([...recorded].filter((name) => !nodes.includes(name))).toEqual([])
   })
 })
 
