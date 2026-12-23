@@ -1,6 +1,6 @@
 import { BoxGeometry, Group, Mesh, PerspectiveCamera } from 'three'
 import { describe, expect, it } from 'vitest'
-import { pickSurface, pickVessel } from './picking'
+import { pickLayerPart, pickSurface } from './picking'
 
 // A unit box straight ahead of the camera. On a 400 × 400 px canvas its front face
 // spans about 48 px either side of the centre (200, 200).
@@ -55,23 +55,23 @@ describe('pickSurface', () => {
   })
 })
 
-describe('pickVessel', () => {
+describe('pickLayerPart', () => {
   it('names the vessel part under the pointer', () => {
     const { camera, root, size } = setup()
     addVessel(root)
-    expect(pickVessel(camera, root, { x: 200, y: 200 }, size)).toBe('Femoral artery.r')
+    expect(pickLayerPart(camera, root, { x: 200, y: 200 }, size)).toBe('Femoral artery.r')
   })
 
   it('returns nothing when something else is in front', () => {
     const { camera, root, size } = setup()
     addVessel(root).position.z = -1
     root.updateMatrixWorld(true)
-    expect(pickVessel(camera, root, { x: 200, y: 200 }, size)).toBeUndefined()
+    expect(pickLayerPart(camera, root, { x: 200, y: 200 }, size)).toBeUndefined()
   })
 
   it('ignores hidden vessels (three.js layer 1)', () => {
     const { camera, root, size } = setup()
     addVessel(root).traverse((object) => object.layers.set(1))
-    expect(pickVessel(camera, root, { x: 200, y: 200 }, size)).toBeUndefined()
+    expect(pickLayerPart(camera, root, { x: 200, y: 200 }, size)).toBeUndefined()
   })
 })

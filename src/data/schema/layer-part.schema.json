@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Vessels",
-  "description": "Contents of vessels.json: the blood vessels (and the heart's chambers) in the models' Vessels groups, so they can be opened. Free-text fields are in Finnish.",
+  "title": "Layer parts",
+  "description": "Contents of vessels.json, nerves.json and ligaments.json: the parts of the models' Vessels, Nerves and Ligaments groups (blood vessels and the heart's chambers; nerves; ligaments, joint capsules, menisci, bursae and tendon sheaths), so they can be opened. Free-text fields are in Finnish.",
   "type": "array",
   "items": {
     "type": "object",
@@ -26,7 +26,7 @@
         "required": ["fi"],
         "properties": {
           "fi": { "description": "Finnish name.", "type": "string", "minLength": 1 },
-          "la": { "description": "Latin name (Terminologia Anatomica 2). Missing when TA2 has no term for the model's vessel.", "type": "string", "minLength": 1 }
+          "la": { "description": "Latin name (Terminologia Anatomica 2). Missing when TA2 has no term for the model's part.", "type": "string", "minLength": 1 }
         }
       },
       "sources": {

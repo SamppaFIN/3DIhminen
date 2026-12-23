@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-23T15:16:10Z",
+    "generated_at": "2026-12-23T15:32:45Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -1102,7 +1102,7 @@
       "title": "Hermot, nivelsiteet ja limapussit",
       "type": "epic",
       "status": "in_progress",
-      "description": "Sami 2026-12-23: hermot, nivelsiteet ja limapussit anatomiamalliin verisuonten tapaan. Raajojen Open3D-lähdemalleissa ne ovat valmiina (alaraaja: 67 hermoa, 72 nivelsidettä, 38 limapussia tai jännetuppea; yläraaja: hermot hartiapunoksesta sormiin, nivelsiteet ja limapussit alueittain). Vartalon Open3D-mallissa on nivelsiteet (Articular system) mutta ei hermoja. S15.1–S15.2 (2026-12-23): alaraajassa 65 hermoa ja 109 nivelside-, kapseli-, kierukka-, limapussi- ja jännetuppisolmua, yläraajassa 50 ja 120. Hermot yksinkertaistetaan kuten suonet (0,05 %), nivelsiteet karkeammin (0,5 %; 0,2 % näytti samalta). Mallikoot kasvoivat: alaraaja 3,09 → 4,23 Mt, yläraaja 2,66 → 3,57 Mt, vaikka kerrokset ovat oletuksena piilossa. Jos lataus hidastuu, kerrokset voi siirtää erillisiin, vasta pyydettäessä ladattaviin tiedostoihin. Puhelimessa kerrosvalitsin vie nyt kolme riviä.",
+      "description": "Sami 2026-12-23: hermot, nivelsiteet ja limapussit anatomiamalliin verisuonten tapaan. Raajojen Open3D-lähdemalleissa ne ovat valmiina (alaraaja: 67 hermoa, 72 nivelsidettä, 38 limapussia tai jännetuppea; yläraaja: hermot hartiapunoksesta sormiin, nivelsiteet ja limapussit alueittain). Vartalon Open3D-mallissa on nivelsiteet (Articular system) mutta ei hermoja. S15.1–S15.2 (2026-12-23): alaraajassa 65 hermoa ja 109 nivelside-, kapseli-, kierukka-, limapussi- ja jännetuppisolmua, yläraajassa 50 ja 120. Hermot yksinkertaistetaan kuten suonet (0,05 %), nivelsiteet karkeammin (0,5 %; 0,2 % näytti samalta). Mallikoot kasvoivat: alaraaja 3,09 → 4,23 Mt, yläraaja 2,66 → 3,57 Mt, vaikka kerrokset ovat oletuksena piilossa. Jos lataus hidastuu, kerrokset voi siirtää erillisiin, vasta pyydettäessä ladattaviin tiedostoihin. Puhelimessa kerrosvalitsin vie nyt kolme riviä. S15.3 (2026-12-23): nerves.json 114 ja ligaments.json 227 tietuetta, joista 23 ja 30 ilman TA2-termiä (hermojuuret, nivelkapselit, kierukoiden sarvet ja mallin osat, jotka kattavat useamman TA2-termin). Suomenkieliset nimet ovat Deltan käännöksiä, kuten suonilla, eikä niitä ole tarkistettu. Suonten koodi yleistettiin kaikille kolmelle kerrokselle (layerParts.ts, LayerPartInfo.tsx).",
       "stories": [
         {
           "id": "S15.1",
@@ -1148,7 +1148,7 @@
           "i_want": "napauttaa tai hakea hermoa, nivelsidettä tai limapussia ja nähdä sen nimen",
           "so_that": "tiedän, mikä rakenne on kyseessä",
           "effort": "M",
-          "status": "todo",
+          "status": "done",
           "acceptance_criteria": [
             "Jokaisella solmulla on tietue (suomenkielinen nimi, TA2:n latina, lähde) ja datatesti valvoo kattavuutta, kuten S14.5:ssä",
             "Napautus avaa paneelin, kun kerros näkyy; rakenteet löytyvät hausta"

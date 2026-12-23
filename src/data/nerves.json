@@ -1,0 +1,686 @@
+[
+  {
+    "id": "coccygeal_nerve",
+    "meshes": ["Coccygeal nerve.r"],
+    "name": { "fi": "häntäluuhermo", "la": "Nervus coccygeus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "common_fibular_nerve",
+    "meshes": ["Common fibular nerve.r"],
+    "name": { "fi": "yhteinen pohjeluuhermo", "la": "Nervus fibularis communis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "common_plantar_digital_nerves",
+    "meshes": ["Common plantar digital nerves.r"],
+    "name": { "fi": "jalkapohjan yhteiset varvashermot" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "deep_branch_of_lateral_plantar_nerve",
+    "meshes": ["Deep branch of Lateral plantar nerve.r"],
+    "name": { "fi": "ulomman jalkapohjahermon syvä haara", "la": "Ramus profundus nervi plantaris lateralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "deep_fibular_nerve",
+    "meshes": ["Deep fibular nerve.r"],
+    "name": { "fi": "syvä pohjeluuhermo", "la": "Nervus fibularis profundus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "dorsal_digital_branches_of_deep_fibular_nerve",
+    "meshes": ["Dorsal digital branches of deep fibular nerve.r"],
+    "name": { "fi": "syvän pohjeluuhermon varpaiden selkäpuoliset haarat", "la": "Rami digitales dorsales nervi fibularis profundi" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "dorsal_digital_branches_of_superficial_fibular_nerve",
+    "meshes": ["Dorsal digital branches of superficial fibular nerve.r"],
+    "name": { "fi": "pinnallisen pohjeluuhermon varpaiden selkäpuoliset haarat", "la": "Rami digitales dorsales nervi fibularis superficialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "femoral_nerve_anterior_cutaneous_branches",
+    "meshes": ["Femoral nerve, anterior cutaneous branches.r "],
+    "name": { "fi": "reisihermon etummaiset ihohaarat", "la": "Rami cutanei anteriores nervi femoralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "femoral_nerve_muscular_branches",
+    "meshes": ["Femoral nerve, muscular branches.r"],
+    "name": { "fi": "reisihermon lihashaarat", "la": "Rami musculares nervi femoralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "femoral_nerve",
+    "meshes": ["Femoral nerve.r"],
+    "name": { "fi": "reisihermo", "la": "Nervus femoralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "genitofemoral_nerve_femoral_branch",
+    "meshes": ["Genitofemoral nerve, femoral branch.r "],
+    "name": { "fi": "sukupuoli-reisihermon reisihaara", "la": "Ramus femoralis nervi genitofemoralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "genitofemoral_nerve_genital_branch",
+    "meshes": ["Genitofemoral nerve, genital branch.r "],
+    "name": { "fi": "sukupuoli-reisihermon sukupuolielinhaara", "la": "Ramus genitalis nervi genitofemoralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "iliohypogastric_nerve_anterior_branch",
+    "meshes": ["Iliohypogastric nerve, anterior branch.r"],
+    "name": { "fi": "suoliluu-alavatsahermon etummainen ihohaara", "la": "Ramus cutaneus anterior nervi iliohypogastrici" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "iliohypogastric_nerve_lateral_cutaneous_branch",
+    "meshes": ["Iliohypogastric nerve, lateral cutaneous branch.r "],
+    "name": { "fi": "suoliluu-alavatsahermon ulompi ihohaara", "la": "Ramus cutaneus lateralis nervi iliohypogastrici" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ilioinguinal_nerve",
+    "meshes": ["Ilioinguinal nerve.r"],
+    "name": { "fi": "suoliluu-nivushermo", "la": "Nervus ilioinguinalis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "inferior_clunial_br_of_post_cutaneous_nerve_of_the_thigh",
+    "meshes": ["Inferior clunial br. of Post. cutaneous nerve of the thigh."],
+    "name": { "fi": "alemmat pakaran ihohermot", "la": "Nervi cutanei glutei inferiores" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "inferior_gluteal_nerve",
+    "meshes": ["Inferior gluteal nerve.r"],
+    "name": { "fi": "alempi pakarahermo", "la": "Nervus gluteus inferior" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "infrapatellar_branch_of_saphenous_nerve",
+    "meshes": ["Infrapatellar branch of Saphenous nerve.r"],
+    "name": { "fi": "piilohermon polvilumpion alainen haara", "la": "Ramus infrapatellaris nervi sapheni" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "l1_root",
+    "meshes": ["L1 root.r"],
+    "name": { "fi": "L1-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "l2_root",
+    "meshes": ["L2 root.r"],
+    "name": { "fi": "L2-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "l3_root",
+    "meshes": ["L3 root.r"],
+    "name": { "fi": "L3-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "l4_root",
+    "meshes": ["L4 root.r"],
+    "name": { "fi": "L4-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "l5_root",
+    "meshes": ["L5 root.r"],
+    "name": { "fi": "L5-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "lateral_branch_of_deep_fibular_nerve",
+    "meshes": ["Lateral branch of deep fibular nerve.r"],
+    "name": { "fi": "syvän pohjeluuhermon ulompi haara" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "lateral_calcaneal_nerves",
+    "meshes": ["Lateral calcaneal nerves.r"],
+    "name": { "fi": "pohjehermon ulommat kantaluuhaarat", "la": "Rami calcanei laterales nervi suralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lateral_dorsal_cutaneous_nerve",
+    "meshes": ["Lateral dorsal cutaneous nerve.r", "Sural nerve, Lateral dorsal cutaneous nerve.r"],
+    "name": { "fi": "jalkaselän ulompi ihohermo", "la": "Nervus cutaneus lateralis dorsalis pedis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lateral_femoral_cutaneous_nerve",
+    "meshes": ["Lateral femoral cuteneous nerve.r"],
+    "name": { "fi": "reiden ulompi ihohermo", "la": "Nervus cutaneus lateralis femoris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lateral_plantar_nerve",
+    "meshes": ["Lateral plantar nerve.r"],
+    "name": { "fi": "ulompi jalkapohjahermo", "la": "Nervus plantaris lateralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lateral_sural_cutaneous_nerve",
+    "meshes": ["Lateral sural cutaneous nerve.r"],
+    "name": { "fi": "pohkeen ulompi ihohermo", "la": "Nervus cutaneus lateralis surae" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lumbar_plexus",
+    "meshes": ["Lumbar plexus.r"],
+    "name": { "fi": "lannepunos", "la": "Plexus lumbalis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lumbosacral_trunk",
+    "meshes": ["Lumbosacral Trunk.r"],
+    "name": { "fi": "lanne-ristirunko", "la": "Truncus lumbosacralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_branch_of_deep_fibular_nerve",
+    "meshes": ["Medial branch of deep fibular nerve.r"],
+    "name": { "fi": "syvän pohjeluuhermon sisempi haara" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "medial_calcaneal_branches_of_tibial_nerve",
+    "meshes": ["Medial calcaneal branches of Tibial nerve.r"],
+    "name": { "fi": "säärihermon sisemmät kantaluuhaarat", "la": "Rami calcanei mediales nervi tibialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_dorsal_cutaneous_nerve",
+    "meshes": ["Medial dorsal cutaneous nerve.r"],
+    "name": { "fi": "jalkaselän sisempi ihohermo", "la": "Nervus cutaneus medialis dorsalis pedis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_plantar_nerve",
+    "meshes": ["Medial plantar nerve.r"],
+    "name": { "fi": "sisempi jalkapohjahermo", "la": "Nervus plantaris medialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_sural_cutaneous_nerve",
+    "meshes": ["Medial sural cutaneous nerve.r"],
+    "name": { "fi": "pohkeen sisempi ihohermo", "la": "Nervus cutaneus medialis surae" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "nerve_to_levator_ani_and_coccygeus",
+    "meshes": ["Nerve to Levator ani and coccygeus.r"],
+    "name": { "fi": "peräaukon kohottajalihaksen ja häntäluulihaksen hermo" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "nerve_to_obturator_internus_and_superior_gemellus",
+    "meshes": ["Nerve to obturator internus (and superior gemellus).r"],
+    "name": { "fi": "sisemmän umpilihaksen hermo", "la": "Nervus obturatoris interni" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "nerve_to_psoas_major_and_iliacus",
+    "meshes": ["Nerve to psoas major and iliacus.r"],
+    "name": { "fi": "ison lannelihaksen ja suoliluulihaksen hermo" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "nerve_to_quadratus_femoris",
+    "meshes": ["Nerve to quadratus femoris.r"],
+    "name": { "fi": "nelikulmaisen reisilihaksen hermo", "la": "Nervus musculi quadrati femoris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "obturator_nerve_anterior_br_cutaneous_br",
+    "meshes": ["Obturator nerve, anterior br, cutaneous br.r"],
+    "name": { "fi": "umpihermon ihohaara", "la": "Ramus cutaneus nervi obturatorii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "obturator_nerve_anterior_branch",
+    "meshes": ["Obturator nerve, anterior branch.r"],
+    "name": { "fi": "umpihermon etummainen haara", "la": "Ramus anterior nervi obturatorii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "obturator_nerve_posterior_branch",
+    "meshes": ["Obturator nerve, posterior branch.r"],
+    "name": { "fi": "umpihermon takimmainen haara", "la": "Ramus posterior nervi obturatorii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "obturator_nerve",
+    "meshes": ["Obturator nerve.r"],
+    "name": { "fi": "umpihermo", "la": "Nervus obturatorius" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "posterior_cutaneous_nerve_of_the_thigh",
+    "meshes": ["Posterior cutaneous nerve of the thigh.r"],
+    "name": { "fi": "reiden takimmainen ihohermo", "la": "Nervus cutaneus posterior femoris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "proper_plantar_digital_branches_lateral_plantar_nerve",
+    "meshes": ["Proper plantar digital branches (Lateral plantar nerve).r"],
+    "name": { "fi": "ulomman jalkapohjahermon varpaiden omat haarat", "la": "Rami digitales plantares proprii nervi plantaris lateralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "proper_plantar_digital_branches_medial_plantar_nerve",
+    "meshes": ["Proper plantar digital branches (Medial plantar nerve).r"],
+    "name": { "fi": "sisemmän jalkapohjahermon varpaiden omat haarat", "la": "Rami digitales plantares proprii nervi plantaris medialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "pudendal_nerve",
+    "meshes": ["Pudendal nerve.r"],
+    "name": { "fi": "häpyhermo", "la": "Nervus pudendalis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "s1_root",
+    "meshes": ["S1 root.r"],
+    "name": { "fi": "S1-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "s2_root",
+    "meshes": ["S2 root.r"],
+    "name": { "fi": "S2-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "s3_root",
+    "meshes": ["S3 root.r"],
+    "name": { "fi": "S3-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "s4_root",
+    "meshes": ["S4 root.r"],
+    "name": { "fi": "S4-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "s5_root",
+    "meshes": ["S5 root.r"],
+    "name": { "fi": "S5-hermojuuri" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "sacral_plexus",
+    "meshes": ["Sacral plexus.r"],
+    "name": { "fi": "ristipunos", "la": "Plexus sacralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "saphenous_branch_of_femoralis_nerve",
+    "meshes": ["Saphenous branch of Femoralis nerve.r"],
+    "name": { "fi": "piilohermo", "la": "Nervus saphenus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "saphenous_nerve_medial_crural_cutaneous_branches",
+    "meshes": ["Saphenous nerve (Medial crural cutaneous branches).r"],
+    "name": { "fi": "piilohermon säären sisemmät ihohaarat", "la": "Rami cutanei mediales cruris nervi sapheni" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "sciatic_nerve",
+    "meshes": ["Sciatic nerve.r"],
+    "name": { "fi": "iskiashermo", "la": "Nervus ischiadicus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "superficial_branch_of_lateral_plantar_nerve",
+    "meshes": ["Superficial branch of Lateral plantar nerve.r"],
+    "name": { "fi": "ulomman jalkapohjahermon pinnallinen haara", "la": "Ramus superficialis nervi plantaris lateralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "superficial_fibular_nerve",
+    "meshes": ["Superficial fibular nerve.r"],
+    "name": { "fi": "pinnallinen pohjeluuhermo", "la": "Nervus fibularis superficialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "superior_clunial_nerve_posterior_rami",
+    "meshes": ["Superior clunial nerve (posterior rami).r"],
+    "name": { "fi": "ylemmät pakaran ihohermot", "la": "Nervi cutanei glutei superiores" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "superior_gluteal_nerve",
+    "meshes": ["Superior gluteal nerve.r"],
+    "name": { "fi": "ylempi pakarahermo", "la": "Nervus gluteus superior" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "sural_nerve",
+    "meshes": ["Sural nerve.r"],
+    "name": { "fi": "pohjehermo", "la": "Nervus suralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "sympathetic_trunk",
+    "meshes": ["Sympathic trunk.r"],
+    "name": { "fi": "sympaattinen hermorunko", "la": "Truncus sympathicus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "tibial_nerve",
+    "meshes": ["Tibial nerve.r"],
+    "name": { "fi": "säärihermo", "la": "Nervus tibialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "axillary_nerve_superior_lateral_br_cutaneous_nerve",
+    "meshes": ["Axillary nerve - superior lateral br cutaneous nerve.r"],
+    "name": { "fi": "olkavarren ylempi ulompi ihohermo", "la": "Nervus cutaneus lateralis superior brachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lateral_root_of_median_nerve",
+    "meshes": ["Lateral root of median nerve.r"],
+    "name": { "fi": "keskihermon ulompi juuri", "la": "Radix lateralis nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_brachial_cutaneous_nerve",
+    "meshes": ["Medial brachial cutaneous nerve.r"],
+    "name": { "fi": "olkavarren sisempi ihohermo", "la": "Nervus cutaneus medialis brachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_root_of_median_nerve",
+    "meshes": ["Medial root of median nerve.r"],
+    "name": { "fi": "keskihermon sisempi juuri", "la": "Radix medialis nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "median_nerve",
+    "meshes": ["Median nerve.r"],
+    "name": { "fi": "keskihermo", "la": "Nervus medianus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "musculocutaneus_nerve",
+    "meshes": ["Musculocutaneus nerve.r"],
+    "name": { "fi": "lihasihohermo", "la": "Nervus musculocutaneus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve_deep_branch",
+    "meshes": ["Radial nerve (deep branch).r"],
+    "name": { "fi": "värttinähermon syvä haara", "la": "Ramus profundus nervi radialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve_inferior_lateral_brachial_cutaneous_n",
+    "meshes": ["Radial nerve (inferior lateral brachial cutaneous n).r"],
+    "name": { "fi": "olkavarren alempi ulompi ihohermo", "la": "Nervus cutaneus lateralis inferior brachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve_posterior_antebrachial_cutaneous_n",
+    "meshes": ["Radial nerve (posterior antebrachial cutaneous n).r"],
+    "name": { "fi": "kyynärvarren takimmainen ihohermo", "la": "Nervus cutaneus posterior antebrachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve_posterior_brachial_cutaneous_n",
+    "meshes": ["Radial nerve (posterior brachial cutaneous n).r"],
+    "name": { "fi": "olkavarren takimmainen ihohermo", "la": "Nervus cutaneus posterior brachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve_posterior_interosseus_n",
+    "meshes": ["Radial nerve (posterior interosseus n).r"],
+    "name": { "fi": "kyynärvarren takimmainen luuvälihermo", "la": "Nervus interosseus posterior antebrachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve_superficial_br",
+    "meshes": ["Radial nerve (superficial br).r"],
+    "name": { "fi": "värttinähermon pinnallinen haara", "la": "Ramus superficialis nervi radialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve",
+    "meshes": ["Radial nerve.r"],
+    "name": { "fi": "värttinähermo", "la": "Nervus radialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ulnar_nerve",
+    "meshes": ["Ulnar nerve.r"],
+    "name": { "fi": "kyynärhermo", "la": "Nervus ulnaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_antebrachial_cutaneous_nerve",
+    "meshes": ["Medial antebrachial cutaneous nerve.r"],
+    "name": { "fi": "kyynärvarren sisempi ihohermo", "la": "Nervus cutaneus medialis antebrachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "musculocutaneus_nerve_lateral_antebrachial_cutaneous_nerve",
+    "meshes": ["Musculocutaneus nerve  - lateral antebrachial cutaneous nerve.r"],
+    "name": { "fi": "kyynärvarren ulompi ihohermo", "la": "Nervus cutaneus lateralis antebrachii" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "median_nerve_common_palmar_digital_nerve_of_the_thumb",
+    "meshes": ["Median nerve Common palmar digital nerve of the thumb"],
+    "name": { "fi": "keskihermon peukalon yhteinen kämmenpuolinen sormihaara", "la": "Rami digitales palmares communes nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "median_nerve_common_palmar_digital_nerves",
+    "meshes": ["Median nerve Common palmar digital nerves"],
+    "name": { "fi": "keskihermon yhteiset kämmenpuoliset sormihaarat", "la": "Rami digitales palmares communes nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "median_nerve_palmar_br",
+    "meshes": ["Median nerve Palmar br"],
+    "name": { "fi": "keskihermon kämmenhaara", "la": "Ramus palmaris nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "median_nerve_proper_palmar_digital_nerves",
+    "meshes": ["Median nerve Proper palmar digital nerves"],
+    "name": { "fi": "keskihermon omat kämmenpuoliset sormihaarat", "la": "Rami digitales palmares proprii nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "median_nerve_proper_palmar_digital_nerves_of_the_thumb",
+    "meshes": ["Median nerve Proper palmar digital nerves of the thumb"],
+    "name": { "fi": "keskihermon peukalon omat kämmenpuoliset sormihaarat", "la": "Rami digitales palmares proprii nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "median_nerve_recurrent_br",
+    "meshes": ["Median nerve Recurrent br"],
+    "name": { "fi": "keskihermon takaisin kääntyvä haara", "la": "Ramus recurrens nervi mediani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "radial_nerve_dorsal_digital_nn",
+    "meshes": ["Radial nerve (dorsal digital nn).r"],
+    "name": { "fi": "värttinähermon selkäpuoliset sormihaarat", "la": "Rami digitales dorsales nervi radialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ulnar_nerve_communicating_br",
+    "meshes": ["Ulnar nerve Communicating br"],
+    "name": { "fi": "kyynärhermon yhdyshaara" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "ulnar_nerve_deep_br",
+    "meshes": ["Ulnar nerve Deep br"],
+    "name": { "fi": "kyynärhermon syvä haara", "la": "Ramus profundus nervi ulnaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ulnar_nerve_dorsal_cutaneous_br",
+    "meshes": ["Ulnar nerve Dorsal cutaneous br"],
+    "name": { "fi": "kyynärhermon selkähaara", "la": "Ramus dorsalis nervi ulnaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ulnar_nerve_palmar_cutaneous_br",
+    "meshes": ["Ulnar nerve Palmar cutaneous br"],
+    "name": { "fi": "kyynärhermon kämmenhaara", "la": "Ramus palmaris nervi ulnaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ulnar_nerve_superficial_br_common_palmar_digital_n",
+    "meshes": ["Ulnar nerve Superficial br Common palmar digital n"],
+    "name": { "fi": "kyynärhermon yhteiset kämmenpuoliset sormihaarat", "la": "Rami digitales palmares communes nervi ulnaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ulnar_nerve_superficial_br_proper_palmar_digital_nn",
+    "meshes": ["Ulnar nerve Superficial br Proper palmar digital nn"],
+    "name": { "fi": "kyynärhermon omat kämmenpuoliset sormihaarat", "la": "Rami digitales palmares proprii nervi ulnaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "c5_root",
+    "meshes": ["C5 root.r"],
+    "name": { "fi": "C5-hermojuuri" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "c6_root",
+    "meshes": ["C6 root.r"],
+    "name": { "fi": "C6-hermojuuri" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "c7_root",
+    "meshes": ["C7 root.r"],
+    "name": { "fi": "C7-hermojuuri" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "c8_root",
+    "meshes": ["C8 root.r"],
+    "name": { "fi": "C8-hermojuuri" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "dorsal_scapular_nerve",
+    "meshes": ["Dorsal scapular nerve.r"],
+    "name": { "fi": "lapaluun selkähermo", "la": "Nervus dorsalis scapulae" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lower_subscapular_nerve",
+    "meshes": ["Lower subscapular nerve.r"],
+    "name": { "fi": "alempi lavanaluslihaksen hermo", "la": "Nervus subscapularis inferior" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "suprascapular_nerve",
+    "meshes": ["Suprascapular nerve.r"],
+    "name": { "fi": "lapaluun yläpuolinen hermo", "la": "Nervus suprascapularis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "upper_subscapular_nerve",
+    "meshes": ["Upper subscapular nerve.r"],
+    "name": { "fi": "ylempi lavanaluslihaksen hermo", "la": "Nervus subscapularis superior" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "anterior_divisions_of_brachial_plexus",
+    "meshes": ["Anterior divisions of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen etummaiset haarautumat" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "inferior_trunk_of_brachial_plexus",
+    "meshes": ["Inferior trunk of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen alempi runko", "la": "Truncus inferior plexus brachialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lateral_cord_of_brachial_plexus",
+    "meshes": ["Lateral cord of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen ulompi juoste", "la": "Fasciculus lateralis plexus brachialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lateral_pectoral_nerve",
+    "meshes": ["Lateral pectoral nerve.r"],
+    "name": { "fi": "ulompi rintalihashermo", "la": "Nervus pectoralis lateralis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "long_thoracic_nerve",
+    "meshes": ["Long thoracic nerve.r"],
+    "name": { "fi": "pitkä rintahermo", "la": "Nervus thoracicus longus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_cord_of_brachial_plexus",
+    "meshes": ["Medial cord of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen sisempi juoste", "la": "Fasciculus medialis plexus brachialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "medial_pectoral_nerve",
+    "meshes": ["Medial pectoral nerve.r"],
+    "name": { "fi": "sisempi rintalihashermo", "la": "Nervus pectoralis medialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "middle_trunk_of_brachial_plexus",
+    "meshes": ["Middle trunk of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen keskimmäinen runko", "la": "Truncus medius plexus brachialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "posterior_cord_of_brachial_plexus",
+    "meshes": ["Posterior cord of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen takimmainen juoste", "la": "Fasciculus posterior plexus brachialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "posterior_divisions_of_brachial_plexus",
+    "meshes": ["Posterior divisions of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen takimmaiset haarautumat" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "subclavian_nerve",
+    "meshes": ["Subclavian nerve.r"],
+    "name": { "fi": "solislihaksen hermo", "la": "Nervus subclavius" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "superior_trunk_of_brachial_plexus",
+    "meshes": ["Superior trunk of brachial plexus.r"],
+    "name": { "fi": "olkapunoksen ylempi runko", "la": "Truncus superior plexus brachialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "t1_root",
+    "meshes": ["T1 root.r"],
+    "name": { "fi": "T1-hermojuuri" },
+    "sources": ["open3d-upper-limb"]
+  }
+]

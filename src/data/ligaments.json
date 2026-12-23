@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "bursa_of_piriformis",
+    "meshes": ["Bursa of piriformis.r"],
+    "name": { "fi": "päärynälihaksen limapussi", "la": "Bursa musculi piriformis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "common_tendon_sheath_of_fibularis_muscles",
+    "meshes": ["Common tendon sheath of fibularis muscles.r"],
+    "name": { "fi": "pohjeluulihasten yhteinen jännetuppi", "la": "Vagina communis tendinum musculorum fibularium" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "deep_infrapatellar_bursa",
+    "meshes": ["Deep Infrapatellar bursa.r"],
+    "name": { "fi": "syvä polvilumpion alainen limapussi", "la": "Bursa infrapatellaris profunda" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_digitorum_longus_fibularis_tertius_vaginae_tendinum",
+    "meshes": ["Extensor digitorum longus-fibularis tertius vaginae tendinum.r"],
+    "name": { "fi": "varpaiden pitkän ojentajan jännetuppi", "la": "Vagina tendinum extensoris longi digitorum" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_hallucis_longus_tendon_sheath",
+    "meshes": ["Extensor hallucis longus tendon sheath.r"],
+    "name": { "fi": "isovarpaan pitkän ojentajan jännetuppi", "la": "Vagina tendinis extensoris longi hallucis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "flexor_digitorum_longus_tendon_sheath",
+    "meshes": ["Flexor digitorum longus tendon sheath.r"],
+    "name": { "fi": "varpaiden pitkän koukistajan jännetuppi", "la": "Vagina tendinum flexoris longi digitorum" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "flexor_hallucis_longus_tendon_sheath",
+    "meshes": ["Flexor hallucis longus tendon sheath.r"],
+    "name": { "fi": "isovarpaan pitkän koukistajan jännetuppi", "la": "Vagina tendinis flexoris longi hallucis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "iliopectineal_bursa",
+    "meshes": ["Iliopectineal bursa.r"],
+    "name": { "fi": "suoliluu-häpyluun limapussi", "la": "Bursa iliopectinea" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "inferior_subtendinous_bursa_of_biceps_femoris",
+    "meshes": ["Inferior subtendinous bursa of biceps femoris.r"],
+    "name": { "fi": "kaksipäisen reisilihaksen alempi jänteenalainen limapussi", "la": "Bursa subtendinea inferior musculi bicipitis femoris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "intermuscular_gluteal_bursae",
+    "meshes": ["Intermuscular gluteal bursae.r"],
+    "name": { "fi": "pakaralihasten väliset limapussit", "la": "Bursae intermusculares gluteae" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "lateral_subtendinous_bursa_of_gastrocnemius_muscle",
+    "meshes": ["Lateral subtendinous bursa of gastrocnemius muscle.r"],
+    "name": { "fi": "kaksoiskantalihaksen ulompi jänteenalainen limapussi", "la": "Bursa subtendinea lateralis musculi gastrocnemii" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "medial_subtendinous_bursa_of_gastrocnemius_muscle",
+    "meshes": ["Medial subtendinous bursa of gastrocnemius muscle.r"],
+    "name": { "fi": "kaksoiskantalihaksen sisempi jänteenalainen limapussi", "la": "Bursa subtendinea medialis musculi gastrocnemii" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "pes_anserine_bursa",
+    "meshes": ["Pes anserine bursa.r"],
+    "name": { "fi": "hanhenjalan limapussi", "la": "Bursa anserina" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "plantar_tendinous_sheath_of_fibularis_longus",
+    "meshes": ["Plantar tendinous sheath of fibularis longus.r"],
+    "name": { "fi": "pitkän pohjeluulihaksen jalkapohjan jännetuppi", "la": "Vagina plantaris tendinis musculi fibularis longi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "sciatic_bursa_of_gluteus_maximus_ischiogluteal_bursa",
+    "meshes": ["Sciatic bursa of gluteus maximus (Ischiogluteal bursa).r"],
+    "name": { "fi": "ison pakaralihaksen istuinkyhmyn limapussi", "la": "Bursa ischiadica musculi glutei maximi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "sciatic_bursa_of_obturator_internus",
+    "meshes": ["Sciatic bursa of obturator internus.r"],
+    "name": { "fi": "sisemmän umpilihaksen istuinluun limapussi", "la": "Bursa ischiadica obturatoris interni" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "semimembranosus_bursa_deep_to_tendon",
+    "meshes": ["Semimembranosus bursa deep to tendon.r"],
+    "name": { "fi": "puolikalvoisen lihaksen limapussi", "la": "Bursa musculi semimembranosi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_bursa_of_medial_malleolus",
+    "meshes": ["Subcutaneous bursa of  medial malleolus.r"],
+    "name": { "fi": "sisäkehräksen ihonalainen limapussi", "la": "Bursa subcutanea malleoli medialis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_bursa_of_lateral_malleolus",
+    "meshes": ["Subcutaneous bursa of lateral malleolus.r"],
+    "name": { "fi": "ulkokehräksen ihonalainen limapussi", "la": "Bursa subcutanea malleoli lateralis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_bursa_of_tuberosity_of_tibia",
+    "meshes": ["Subcutaneous bursa of tuberosity of tibia.r"],
+    "name": { "fi": "sääriluun kyhmyn ihonalainen limapussi", "la": "Bursa subcutanea tuberositatis tibiae" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_calcaneal_bursa",
+    "meshes": ["Subcutaneous calcaneal bursa.r"],
+    "name": { "fi": "kantapään ihonalainen limapussi", "la": "Bursa subcutanea calcanea" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_infrapatellar_bursa",
+    "meshes": ["Subcutaneous Infrapatellar bursa.r"],
+    "name": { "fi": "polvilumpion alainen ihonalainen limapussi", "la": "Bursa subcutanea infrapatellaris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_prepatellar_bursa",
+    "meshes": ["Subcutaneous prepatellar bursa.r"],
+    "name": { "fi": "polvilumpion edustan ihonalainen limapussi", "la": "Bursa subcutanea prepatellaris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_trochanteric_bursa",
+    "meshes": ["Subcutaneous trochanteric bursa.r"],
+    "name": { "fi": "ison sarvennoisen ihonalainen limapussi", "la": "Bursa subcutanea trochanterica" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subfascial_prepatellar_bursa",
+    "meshes": ["Subfascial prepatellar bursa.r"],
+    "name": { "fi": "polvilumpion edustan kalvonalainen limapussi", "la": "Bursa subfascialis prepatellaris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subpopliteal_recess",
+    "meshes": ["Subpopliteal recess.r"],
+    "name": { "fi": "polvitaivelihaksen alainen poukama", "la": "Recessus subpopliteus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_iliacus",
+    "meshes": ["Subtendinous bursa of iliacus.r"],
+    "name": { "fi": "suoliluulihaksen jänteenalainen limapussi", "la": "Bursa subtendinea iliaca" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_obturator_internus",
+    "meshes": ["Subtendinous bursa of obturator internus.r"],
+    "name": { "fi": "sisemmän umpilihaksen jänteenalainen limapussi", "la": "Bursa subtendinea obturatoris interni" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_sartorius",
+    "meshes": ["Subtendinous bursa of sartorius.r"],
+    "name": { "fi": "räätälinlihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi sartorii" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_tibialis_anterior",
+    "meshes": ["Subtendinous bursa of tibialis anterior.r"],
+    "name": { "fi": "etummaisen säärilihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi tibialis anterioris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_calcaneal_bursa",
+    "meshes": ["Subtendinous calcaneal bursa.r"],
+    "name": { "fi": "kantajänteen alainen limapussi", "la": "Bursa subtendinea calcanea" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_prepatellar_bursa",
+    "meshes": ["Subtendinous prepatellar bursa.r"],
+    "name": { "fi": "polvilumpion edustan jänteenalainen limapussi", "la": "Bursa subtendinea prepatellaris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "superior_bursa_of_biceps_femoris",
+    "meshes": ["Superior bursa of biceps femoris.r"],
+    "name": { "fi": "kaksipäisen reisilihaksen ylempi limapussi", "la": "Bursa superior musculi bicipitis femoris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "tibialis_anterior_tendon_sheath",
+    "meshes": ["Tibialis anterior tendon sheath.r"],
+    "name": { "fi": "etummaisen säärilihaksen jännetuppi", "la": "Vagina tendinis musculi tibialis anterioris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "tibialis_posterior_tendon_sheath",
+    "meshes": ["Tibialis posterior tendon sheath.r"],
+    "name": { "fi": "takimmaisen säärilihaksen jännetuppi", "la": "Vagina tendinis musculi tibialis posterioris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "trochanteric_bursa_of_gluteus_maximus",
+    "meshes": ["Trochanteric bursa of gluteus maximus.r"],
+    "name": { "fi": "ison pakaralihaksen sarvennoisen limapussi", "la": "Bursa trochanterica musculi glutei maximi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "trochanteric_bursa_of_gluteus_minimus",
+    "meshes": ["Trochanteric bursa of gluteus minimus.r"],
+    "name": { "fi": "pienen pakaralihaksen sarvennoisen limapussi", "la": "Bursa trochanterica musculi glutei minimi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "trochanteric_bursae_of_gluteus_medius",
+    "meshes": ["Trochanteric bursae of gluteus medius.r"],
+    "name": { "fi": "keskimmäisen pakaralihaksen sarvennoisen limapussit", "la": "Bursae trochantericae musculi glutei medii" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "anterior_cruciate_ligament",
+    "meshes": ["Anterior cruciate ligament.r"],
+    "name": { "fi": "eturistiside", "la": "Ligamentum cruciatum anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "anterior_horn_of_lateral_meniscus",
+    "meshes": ["Anterior horn of Lateral meniscus.r"],
+    "name": { "fi": "ulomman nivelkierukan etusarvi" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "anterior_horn_of_medial_meniscus",
+    "meshes": ["Anterior horn of Medial meniscus.r"],
+    "name": { "fi": "sisemmän nivelkierukan etusarvi" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "anterior_sacro_iliac_ligament",
+    "meshes": ["Anterior sacro-iliac ligament.r"],
+    "name": { "fi": "etummainen risti-suoliluuside", "la": "Ligamentum sacroiliacum anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "anterior_talocalcaneal_ligament",
+    "meshes": ["Anterior talocalcaneal ligament.r", "Cervical ligament (anterior talocalcaneal ligament).r"],
+    "name": { "fi": "etummainen tela-kantaluuside", "la": "Ligamentum talocalcaneum anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "anterior_talofibular_ligament",
+    "meshes": ["Anterior talofibular ligament.r"],
+    "name": { "fi": "etummainen tela-pohjeluuside", "la": "Ligamentum talofibulare anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "anterior_tibiofibular_ligament",
+    "meshes": ["Anterior tibiofibular ligament.r"],
+    "name": { "fi": "etummainen sääri-pohjeluuside", "la": "Ligamentum tibiofibulare anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "anterior_tibiotalar_ligament_tibiospring_lig",
+    "meshes": ["Anterior tibiotalar ligament (Tibiospring lig.).r"],
+    "name": { "fi": "etummainen sääri-telaluuside", "la": "Ligamentum talotibiale anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "articular_capsule_of_knee_joint",
+    "meshes": ["Articular capsule of knee joint.r"],
+    "name": { "fi": "polvinivelen nivelkapseli" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "articular_capsules_of_distal_interphalangeal_joints",
+    "meshes": ["Articular capsules of distal interphalangeal joints"],
+    "name": { "fi": "kärkinivelten nivelkapselit" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "articular_capsules_of_metatarsophalangeal_joints",
+    "meshes": ["Articular capsules of metatarsophalangeal joints.r"],
+    "name": { "fi": "varpaiden tyvinivelten nivelkapselit" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "articular_capsules_of_proximal_interphalangeal",
+    "meshes": ["Articular capsules of proximal interphalangeal.r"],
+    "name": { "fi": "varpaiden keskinivelten nivelkapselit" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "bifurcatum_ligament",
+    "meshes": ["Bifurcatum ligament"],
+    "name": { "fi": "kaksihaarainen side", "la": "Ligamentum bifurcatum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "calcaneofibular_ligament",
+    "meshes": ["Calcaneofibular ligament.r"],
+    "name": { "fi": "kanta-pohjeluuside", "la": "Ligamentum calcaneofibulare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "capsule_of_talocrural_joint",
+    "meshes": ["Capsule of talocrural joint.r"],
+    "name": { "fi": "ylemmän nilkkanivelen nivelkapseli" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "cuneometatarsal_interosseus_ligaments",
+    "meshes": ["Cuneometatarsal interosseus ligaments.r"],
+    "name": { "fi": "nastaluiden ja jalkapöytäluiden luuvälisiteet", "la": "Ligamenta cuneometatarsea interossea" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "deep_transverse_metatarsal_ligament",
+    "meshes": ["Deep transverse metatarsal ligament.r"],
+    "name": { "fi": "syvä poikittainen jalkapöytäside", "la": "Ligamentum metatarseum transversum profundum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_calcaneocuboid_ligament",
+    "meshes": ["Dorsal calcaneocuboid ligament.r"],
+    "name": { "fi": "selkäpuolinen kanta-kuutioluuside", "la": "Ligamentum calcaneocuboideum dorsale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_cuboidonavicular_ligament",
+    "meshes": ["Dorsal cuboidonavicular ligament.r"],
+    "name": { "fi": "selkäpuolinen kuutio-veneluuside", "la": "Ligamentum cuboideonaviculare dorsale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_cuneocuboid_ligament",
+    "meshes": ["Dorsal cuneocuboid ligament.r"],
+    "name": { "fi": "selkäpuolinen nasta-kuutioluuside", "la": "Ligamentum cuneocuboideum dorsale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_cuneonavicular_ligaments",
+    "meshes": ["Dorsal cuneonavicular ligaments.r"],
+    "name": { "fi": "selkäpuoliset nasta-veneluusiteet", "la": "Ligamenta cuneonavicularia dorsalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_intercuneiform_ligaments",
+    "meshes": ["Dorsal intercuneiform ligaments.r"],
+    "name": { "fi": "selkäpuoliset nastaluiden väliset siteet", "la": "Ligamenta intercuneiformia dorsalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_metatarsal_ligaments",
+    "meshes": ["Dorsal metatarsal ligaments.r"],
+    "name": { "fi": "selkäpuoliset jalkapöytäsiteet", "la": "Ligamenta metatarsea dorsalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_tarsometatarsal_ligaments",
+    "meshes": ["Dorsal tarsometatarsal ligaments.r"],
+    "name": { "fi": "selkäpuoliset jalkajuuri-jalkapöytäsiteet", "la": "Ligamenta tarsometatarsea dorsalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "extensor_apparatus_of_1st_toe",
+    "meshes": ["Extensor apparatus of 1st toe.r"],
+    "name": { "fi": "isovarpaan ojentajakalvo", "la": "Aponeurosis extensoria pedis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_apparatus_of_2nd_toe",
+    "meshes": ["Extensor apparatus of 2nd toe.r"],
+    "name": { "fi": "2. varpaan ojentajakalvo", "la": "Aponeurosis extensoria pedis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_apparatus_of_3rd_toe",
+    "meshes": ["Extensor apparatus of 3rd toe.r"],
+    "name": { "fi": "3. varpaan ojentajakalvo", "la": "Aponeurosis extensoria pedis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_apparatus_of_4th_toe",
+    "meshes": ["Extensor apparatus of 4th toe.r"],
+    "name": { "fi": "4. varpaan ojentajakalvo", "la": "Aponeurosis extensoria pedis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_apparatus_of_5th_toe",
+    "meshes": ["Extensor apparatus of 5th toe.r"],
+    "name": { "fi": "pikkuvarpaan ojentajakalvo", "la": "Aponeurosis extensoria pedis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "fibular_collateral_ligament",
+    "meshes": ["Fibular collateral ligament.r"],
+    "name": { "fi": "polven ulompi sivuside", "la": "Ligamentum collaterale fibulare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "hip_joint_capsule",
+    "meshes": ["Hip joint capsule.r"],
+    "name": { "fi": "lonkkanivelen nivelkapseli" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "iliolumbar_ligament",
+    "meshes": ["Iliolumbar ligament .r"],
+    "name": { "fi": "suoliluu-lanneside", "la": "Ligamentum iliolumbale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intercornual_ligament",
+    "meshes": ["Intercornual ligament.r"],
+    "name": { "fi": "risti- ja häntäluun sarvien välinen side", "la": "Ligamentum intercornuale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intercuneiform_interosseus_ligaments",
+    "meshes": ["Intercuneiform interosseus ligaments.r"],
+    "name": { "fi": "nastaluiden luuvälisiteet", "la": "Ligamenta intercuneiformia interossea" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "interossea_posterior_sacro_iliac_ligament",
+    "meshes": ["Interossea / Posterior sacro-iliac ligament.r"],
+    "name": { "fi": "luuväliset ja takimmaiset risti-suoliluusiteet" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "interosseous_membrane_of_leg",
+    "meshes": ["Interosseous membrane of leg.r"],
+    "name": { "fi": "säären luuvälikalvo", "la": "Membrana interossea cruris" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "interosseus_talocalcaneal_ligament",
+    "meshes": ["Interosseus talocalcaneal ligament.r"],
+    "name": { "fi": "tela-kantaluun luuvälinen side", "la": "Ligamentum talocalcaneum interosseum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "interpubic_disc",
+    "meshes": ["Interpubic disc"],
+    "name": { "fi": "häpyluiden välilevy", "la": "Discus interpubicus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intersesamoid_ligament",
+    "meshes": ["Intersesamoid ligament.r"],
+    "name": { "fi": "seesamluiden välinen side", "la": "Ligamentum intersesamoideum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "ligament_of_head_of_femur",
+    "meshes": ["Ligament of head of femur.r"],
+    "name": { "fi": "reisiluun pään side", "la": "Ligamentum capitis femoris" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "ligaments_of_fibular_head",
+    "meshes": ["Ligaments of fibular head.r"],
+    "name": { "fi": "pohjeluun pään siteet" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "long_plantar_ligament",
+    "meshes": ["Long plantar ligament.r"],
+    "name": { "fi": "pitkä jalkapohjaside", "la": "Ligamentum plantare longum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "medial_talocalcaneal_ligament",
+    "meshes": ["Medial talocalcaneal ligament.r"],
+    "name": { "fi": "sisempi tela-kantaluuside", "la": "Ligamentum talocalcaneum mediale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "metatarsal_interosseous_ligaments",
+    "meshes": ["Metatarsal interosseous ligaments.r"],
+    "name": { "fi": "jalkapöydän luuvälisiteet", "la": "Ligamenta metatarsea interossea" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "obturator_membrane",
+    "meshes": ["Obturator membrane.r"],
+    "name": { "fi": "umpikalvo", "la": "Membrana obturatoria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_calcaneocuboid_ligament",
+    "meshes": ["Plantar calcaneocuboid ligament.r"],
+    "name": { "fi": "jalkapohjan puoleinen kanta-kuutioluuside", "la": "Ligamentum calcaneocuboideum plantare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_calcaneonavicular_ligament",
+    "meshes": ["Plantar calcaneonavicular ligament.r"],
+    "name": { "fi": "jalkapohjan puoleinen kanta-veneluuside", "la": "Ligamentum calcaneonaviculare plantare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_cuboideonavicular_ligament",
+    "meshes": ["Plantar cuboideonavicular ligament.r"],
+    "name": { "fi": "jalkapohjan puoleinen kuutio-veneluuside", "la": "Ligamentum cuboideonaviculare plantare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_cuneocuboid_ligament",
+    "meshes": ["Plantar cuneocuboid ligament.r"],
+    "name": { "fi": "jalkapohjan puoleinen nasta-kuutioluuside", "la": "Ligamentum cuneocuboideum plantare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_cuneonavicular_ligaments",
+    "meshes": ["Plantar cuneonavicular ligaments.r"],
+    "name": { "fi": "jalkapohjan puoleiset nasta-veneluusiteet", "la": "Ligamenta cuneonavicularia plantaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_intercuneiform_ligaments",
+    "meshes": ["Plantar intercuneiform ligaments.r"],
+    "name": { "fi": "jalkapohjan puoleiset nastaluiden väliset siteet", "la": "Ligamenta intercuneiformia plantaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_metatarsal_ligaments",
+    "meshes": ["Plantar metatarsal ligaments.r"],
+    "name": { "fi": "jalkapohjan puoleiset jalkapöytäsiteet", "la": "Ligamenta metatarsea plantaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "plantar_tarsometatarsal_ligaments",
+    "meshes": ["Plantar tarsometatarsal ligaments.r"],
+    "name": { "fi": "jalkapohjan puoleiset jalkajuuri-jalkapöytäsiteet", "la": "Ligamenta tarsometatarsea plantaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "posterior_cruciate_ligament",
+    "meshes": ["Posterior cruciate ligament.r"],
+    "name": { "fi": "takaristiside", "la": "Ligamentum cruciatum posterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "posterior_horn_of_lateral_meniscus",
+    "meshes": ["Posterior horn of Lateral meniscus.r"],
+    "name": { "fi": "ulomman nivelkierukan takasarvi" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "posterior_horn_of_medial_meniscus",
+    "meshes": ["Posterior horn of Medial meniscus.r"],
+    "name": { "fi": "sisemmän nivelkierukan takasarvi" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "posterior_meniscofemoral_ligament",
+    "meshes": ["Posterior meniscofemoral ligament.r"],
+    "name": { "fi": "takimmainen kierukka-reisiluuside", "la": "Ligamentum meniscofemorale posterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "posterior_talocalcaneal_ligament",
+    "meshes": ["Posterior talocalcaneal ligament.r"],
+    "name": { "fi": "takimmainen tela-kantaluuside", "la": "Ligamentum talocalcaneum posterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "posterior_tibiofibular_ligament",
+    "meshes": ["Posterior tibiofibular ligament.r"],
+    "name": { "fi": "takimmainen sääri-pohjeluuside", "la": "Ligamentum tibiofibulare posterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "posterior_tibiotalar_ligament",
+    "meshes": ["Posterior tibiotalar ligament.r"],
+    "name": { "fi": "takimmainen sääri-telaluuside", "la": "Ligamentum talotibiale posterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "sacrospinous_ligament",
+    "meshes": ["Sacrospinous ligament.r"],
+    "name": { "fi": "risti-istuinkärkiside", "la": "Ligamentum sacrospinale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "sacrotuberal_ligament",
+    "meshes": ["Sacrotuberal ligament.r"],
+    "name": { "fi": "risti-istuinkyhmyside", "la": "Ligamentum sacrotuberale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "sup_inf_ant_post_pubic_ligaments",
+    "meshes": ["Sup, Inf, Ant, Post, Pubic ligaments"],
+    "name": { "fi": "häpyliitoksen siteet" },
+    "sources": ["open3d-lower-limb"]
+  },
+  {
+    "id": "superficial_transverse_metatarsal_ligament",
+    "meshes": ["Superficial transverse metatarsal ligament.r"],
+    "name": { "fi": "pinnallinen poikittainen jalkapöytäside", "la": "Ligamentum metatarseum transversum superficiale" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "talonavicular_ligament",
+    "meshes": ["Talonavicular ligament.r"],
+    "name": { "fi": "tela-veneluuside", "la": "Ligamentum talonaviculare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "tibiocalcaneal_ligament",
+    "meshes": ["Tibiocalcaneal ligament.r"],
+    "name": { "fi": "sääri-kantaluuside", "la": "Ligamentum calcaneotibiale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "tibionavicular_ligament",
+    "meshes": ["Tibionavicular ligament.r"],
+    "name": { "fi": "sääri-veneluuside", "la": "Ligamentum tibionaviculare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "transverse_acetabular_ligament",
+    "meshes": ["Transverse acetabular ligament.r"],
+    "name": { "fi": "lonkkamaljan poikittainen side", "la": "Ligamentum transversum acetabuli" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "transverse_ligament_of_knee",
+    "meshes": ["Transverse ligament of knee.r"],
+    "name": { "fi": "polven poikittainen side", "la": "Ligamentum transversum genus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "transverse_tibiofibular_ligament",
+    "meshes": ["Transverse tibiofibular ligament.r"],
+    "name": { "fi": "poikittainen sääri-pohjeluuside", "la": "Ligamentum tibiofibulare transversum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "articular_capsule_of_glenohumeral_joint",
+    "meshes": ["Articular capsule of glenohumeral joint.r"],
+    "name": { "fi": "olkanivelen nivelkapseli" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "coracohumeral_ligament",
+    "meshes": ["Coracohumeral ligament.r"],
+    "name": { "fi": "korppi-olkaluuside", "la": "Ligamentum coracohumerale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "glenoid_labrum",
+    "meshes": ["Glenoid labrum.r"],
+    "name": { "fi": "olkanivelen reunarusto", "la": "Labrum glenoideum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "inferior_glenohumeral_ligament",
+    "meshes": ["Inferior glenohumeral ligament.r"],
+    "name": { "fi": "alempi olkanivelside", "la": "Ligamentum glenohumerale inferius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "middle_glenohumeral_ligament",
+    "meshes": ["Middle glenohumeral ligament.r"],
+    "name": { "fi": "keskimmäinen olkanivelside", "la": "Ligamentum glenohumerale medium" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "superior_glenohumeral_ligament",
+    "meshes": ["Superior glenohumeral ligament.r"],
+    "name": { "fi": "ylempi olkanivelside", "la": "Ligamentum glenohumerale superius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "transverse_humeral_ligament",
+    "meshes": ["Transverse humeral ligament.r"],
+    "name": { "fi": "olkaluun poikittainen side", "la": "Ligamentum transversum humeri" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "coracobrachial_bursa",
+    "meshes": ["Coracobrachial bursa.r"],
+    "name": { "fi": "korppi-olkalihaksen limapussi", "la": "Bursa musculi coracobrachialis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "intratendinous_olecranon_bursa",
+    "meshes": ["Intratendinous olecranon bursa.r"],
+    "name": { "fi": "kyynärlisäkkeen jänteensisäinen limapussi", "la": "Bursa intratendinea olecrani" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subcutaneous_olecranon_bursa",
+    "meshes": ["Subcutaneous olecranon bursa.r"],
+    "name": { "fi": "kyynärlisäkkeen ihonalainen limapussi", "la": "Bursa subcutanea olecrani" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_infraspinatus_muscle",
+    "meshes": ["Subtendinous bursa of infraspinatus muscle.r"],
+    "name": { "fi": "lapaluun alakuoppalihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi infraspinati" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_latissimus_dorsi",
+    "meshes": ["Subtendinous bursa of latissimus dorsi.r"],
+    "name": { "fi": "leveän selkälihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi latissimi dorsi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_subscapularis",
+    "meshes": ["Subtendinous bursa of subscapularis.r"],
+    "name": { "fi": "lavanaluslihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi subscapularis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_teres_major",
+    "meshes": ["Subtendinous bursa of teres major.r"],
+    "name": { "fi": "ison liereälihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi teretis majoris" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "articular_capsule_of_elbow_joint",
+    "meshes": ["Articular capsule of elbow joint.r"],
+    "name": { "fi": "kyynärnivelen nivelkapseli" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "dorsal_radio_ulnar_ligament",
+    "meshes": ["Dorsal radio-ulnar ligament.r"],
+    "name": { "fi": "selkäpuolinen värttinä-kyynärluuside", "la": "Ligamentum radioulnare dorsale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "oblique_cord_or_radio_ulnar_syndesmosis",
+    "meshes": ["Oblique cord or radio-ulnar syndesmosis.r"],
+    "name": { "fi": "kyynärvarren vino jänne", "la": "Chorda obliqua" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "quadrate_ligament",
+    "meshes": ["Quadrate ligament.r"],
+    "name": { "fi": "nelikulmainen side", "la": "Ligamentum quadratum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "radial_annular_ligament",
+    "meshes": ["Radial annular ligament.r"],
+    "name": { "fi": "värttinäluun rengasside", "la": "Ligamentum anulare radii" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "radial_collateral_ligament_of_elbow",
+    "meshes": ["Radial collateral ligament of elbow.r"],
+    "name": { "fi": "kyynärnivelen värttinäpuoleinen sivuside", "la": "Ligamentum collaterale radiale cubiti" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "ulnar_collateral_ligament_of_elbow",
+    "meshes": ["Ulnar collateral ligament of elbow.r"],
+    "name": { "fi": "kyynärnivelen kyynärpuoleinen sivuside", "la": "Ligamentum collaterale ulnare cubiti" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "bicipitoradial_bursa",
+    "meshes": ["Bicipitoradial bursa"],
+    "name": { "fi": "hauislihaksen ja värttinäluun välinen limapussi", "la": "Bursa bicipitoradialis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "interosseous_cubital_bursa",
+    "meshes": ["Interosseous cubital bursa.r"],
+    "name": { "fi": "kyynärtaipeen luuvälinen limapussi", "la": "Bursa cubitalis interossea" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_triceps_brachii",
+    "meshes": ["Subtendinous bursa of triceps brachii.r"],
+    "name": { "fi": "kolmipäisen olkalihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi tricipitis brachii" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "annular_ligament_a1_of_1st_finger",
+    "meshes": ["Annular ligament(A1) of 1st finger.r"],
+    "name": { "fi": "peukalon rengasside A1", "la": "Pars anularis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "annular_ligament_a2_of_1st_finger",
+    "meshes": ["Annular ligament(A2) of 1st finger.r"],
+    "name": { "fi": "peukalon rengasside A2", "la": "Pars anularis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "annular_ligaments_of_2nd_finger_a1_a5",
+    "meshes": ["Annular ligaments of 2nd finger A1-A5.r"],
+    "name": { "fi": "etusormen rengassiteet A1–A5", "la": "Pars anularis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "annular_ligaments_of_3rd_finger_a1_a5",
+    "meshes": ["Annular ligaments of 3rd finger A1-A5.r"],
+    "name": { "fi": "keskisormen rengassiteet A1–A5", "la": "Pars anularis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "annular_ligaments_of_4th_finger_a1_a5",
+    "meshes": ["Annular ligaments of 4th finger A1-A5.r"],
+    "name": { "fi": "nimettömän rengassiteet A1–A5", "la": "Pars anularis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "annular_ligaments_of_5th_finger_a1_a5",
+    "meshes": ["Annular ligaments of 5th finger A1-A5.r"],
+    "name": { "fi": "pikkusormen rengassiteet A1–A5", "la": "Pars anularis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "articular_capsule_of_radiocarpal_joint",
+    "meshes": ["Articular capsule of radiocarpal joint"],
+    "name": { "fi": "rannenivelen nivelkapseli" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "articular_capsules_of_metacarpophalangeal_joints",
+    "meshes": ["Articular capsules of metacarpophalangeal joints"],
+    "name": { "fi": "sormien tyvinivelten nivelkapselit" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "articular_capsules_of_proximal_interphalangeal_joints",
+    "meshes": ["Articular capsules of proximal interphalangeal joints"],
+    "name": { "fi": "sormien keskinivelten nivelkapselit" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "capitohamate_interosseus_ligament",
+    "meshes": ["Capitohamate interosseus ligament"],
+    "name": { "fi": "iso- ja koukkuluun luuvälinen side", "la": "Ligamentum capitohamatum interosseum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "collateral_ligaments_of_distal_phalangeal_joints",
+    "meshes": ["Collateral ligaments of distal phalangeal joints.r"],
+    "name": { "fi": "sormien kärkinivelten sivusiteet", "la": "Ligamenta interphalangea collateralia manus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "collateral_ligaments_of_interphalangeal_joints",
+    "meshes": ["Collateral ligaments of interphalangeal joints.r"],
+    "name": { "fi": "sormien välinivelten sivusiteet", "la": "Ligamenta interphalangea collateralia manus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "collateral_ligaments_of_metacarpal_joints",
+    "meshes": ["Collateral ligaments of metacarpal joints.r"],
+    "name": { "fi": "kämmenluiden nivelten sivusiteet" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "collateral_ligaments_of_metacarpophalangeal_joints",
+    "meshes": ["Collateral ligaments of metacarpophalangeal joints.r"],
+    "name": { "fi": "sormien tyvinivelten sivusiteet", "la": "Ligamenta metacarpophalangea collateralia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "cruciform_ligaments_of_2nd_finger",
+    "meshes": ["Cruciform ligaments of 2nd finger.r"],
+    "name": { "fi": "etusormen ristisiteet", "la": "Pars cruciformis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "cruciform_ligaments_of_3rd_finger",
+    "meshes": ["Cruciform ligaments of 3rd finger.r"],
+    "name": { "fi": "keskisormen ristisiteet", "la": "Pars cruciformis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "cruciform_ligaments_of_4th_finger",
+    "meshes": ["Cruciform ligaments of 4th finger.r"],
+    "name": { "fi": "nimettömän ristisiteet", "la": "Pars cruciformis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "cruciform_ligaments_of_5th_finger",
+    "meshes": ["Cruciform ligaments of 5th finger.r"],
+    "name": { "fi": "pikkusormen ristisiteet", "la": "Pars cruciformis vaginae fibrosae digiti manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "deep_transverse_metacarpal_ligament",
+    "meshes": ["Deep transverse metacarpal ligament"],
+    "name": { "fi": "syvä poikittainen kämmenluuside", "la": "Ligamentum metacarpeum transversum profundum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_carpometacarpal_ligaments",
+    "meshes": ["Dorsal carpometacarpal ligaments"],
+    "name": { "fi": "selkäpuoliset ranne-kämmenluusiteet", "la": "Ligamenta carpometacarpea dorsalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_intercarpal_ligament",
+    "meshes": ["Dorsal intercarpal ligament"],
+    "name": { "fi": "selkäpuolinen ranneluiden välinen side", "la": "Ligamenta intercarpea dorsalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_metacarpal_ligaments",
+    "meshes": ["Dorsal metacarpal ligaments"],
+    "name": { "fi": "selkäpuoliset kämmenluusiteet", "la": "Ligamenta metacarpea dorsalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_radiocarpal_ligament",
+    "meshes": ["Dorsal radiocarpal ligament.r"],
+    "name": { "fi": "selkäpuolinen värttinä-ranneside", "la": "Ligamentum radiocarpeum dorsale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_scaphotriquetral_ligament",
+    "meshes": ["Dorsal scaphotriquetral ligament"],
+    "name": { "fi": "selkäpuolinen vene-kolmioluuside", "la": "Ligamentum scaphotriquetrum dorsale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "dorsal_ulnocarpal_ligament",
+    "meshes": ["Dorsal ulnocarpal ligament"],
+    "name": { "fi": "selkäpuolinen kyynär-ranneside", "la": "Ligamentum ulnocarpeum dorsale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intercarpal_articulations",
+    "meshes": ["Intercarpal articulations.r"],
+    "name": { "fi": "ranneluiden väliset nivelet" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "interosseous_metacarpal_ligaments",
+    "meshes": ["Interosseous metacarpal ligaments"],
+    "name": { "fi": "kämmenluiden luuvälisiteet", "la": "Ligamenta metacarpea interossea" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "lateral_band_of_2nd_finger",
+    "meshes": ["Lateral band of 2nd finger"],
+    "name": { "fi": "etusormen ojentajakalvon sivujuoste" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "lateral_band_of_3rd_finger",
+    "meshes": ["Lateral band of 3rd finger"],
+    "name": { "fi": "keskisormen ojentajakalvon sivujuoste" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "lateral_band_of_4th_finger",
+    "meshes": ["Lateral band of 4th finger"],
+    "name": { "fi": "nimettömän ojentajakalvon sivujuoste" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "lateral_band_of_5th_finger",
+    "meshes": ["Lateral band of 5th finger"],
+    "name": { "fi": "pikkusormen ojentajakalvon sivujuoste" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "lunotriquetral_interosseous_ligament",
+    "meshes": ["Lunotriquetral interosseous ligament"],
+    "name": { "fi": "puolikuu- ja kolmioluun luuvälinen side", "la": "Ligamentum lunotriquetrum interosseum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "oblique_ligament_of_1st_finger",
+    "meshes": ["Oblique ligament of 1st finger.r"],
+    "name": { "fi": "peukalon vino side" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "palmar_capitohamate_ligament",
+    "meshes": ["Palmar capitohamate ligament"],
+    "name": { "fi": "kämmenpuolinen iso-koukkuluuside", "la": "Ligamentum capitohamatum palmare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_carpometacarpal_ligaments",
+    "meshes": ["Palmar carpometacarpal ligaments"],
+    "name": { "fi": "kämmenpuoliset ranne-kämmenluusiteet", "la": "Ligamenta carpometacarpea palmaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_ligaments_of_distal_phalangeal_joints",
+    "meshes": ["Palmar ligaments of distal phalangeal joints.r"],
+    "name": { "fi": "sormien kärkinivelten kämmenpuoliset siteet", "la": "Ligamenta interphalangea palmaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_ligaments_of_interphalangeal_joints",
+    "meshes": ["Palmar ligaments of interphalangeal joints.r"],
+    "name": { "fi": "sormien välinivelten kämmenpuoliset siteet", "la": "Ligamenta interphalangea palmaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_ligaments_of_metacarpophalangeal_joints",
+    "meshes": ["Palmar ligaments of metacarpophalangeal joints.r"],
+    "name": { "fi": "sormien tyvinivelten kämmenpuoliset siteet", "la": "Ligamenta metacarpophalangea palmaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_lunotriquetral_ligament",
+    "meshes": ["Palmar lunotriquetral ligament"],
+    "name": { "fi": "kämmenpuolinen puolikuu-kolmioluuside", "la": "Ligamentum lunotriquetrum palmare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_metacarpal_ligaments",
+    "meshes": ["Palmar metacarpal ligaments"],
+    "name": { "fi": "kämmenpuoliset kämmenluusiteet", "la": "Ligamenta metacarpea palmaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_radio_ulnar_ligament",
+    "meshes": ["Palmar radio-ulnar ligament"],
+    "name": { "fi": "kämmenpuolinen värttinä-kyynärluuside", "la": "Ligamentum radioulnare palmare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_radiocarpal_ligament",
+    "meshes": ["Palmar radiocarpal ligament.r"],
+    "name": { "fi": "kämmenpuolinen värttinä-ranneside", "la": "Ligamentum radiocarpeum palmare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_scaphotriquetral_ligament",
+    "meshes": ["Palmar scaphotriquetral ligament"],
+    "name": { "fi": "kämmenpuolinen vene-kolmioluuside", "la": "Ligamentum scaphotriquetrum palmare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_trapezoideocapitate_ligament",
+    "meshes": ["Palmar trapezoideocapitate ligament"],
+    "name": { "fi": "kämmenpuolinen pienen monikulmaluun ja isoluun side", "la": "Ligamentum trapezoideocapitatum palmare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "palmar_ulnocarpal_ligament",
+    "meshes": ["Palmar ulnocarpal ligament.r"],
+    "name": { "fi": "kämmenpuolinen kyynär-ranneside", "la": "Ligamentum ulnocarpeum palmare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "pisohamate_ligament",
+    "meshes": ["Pisohamate ligament"],
+    "name": { "fi": "herne-koukkuluuside", "la": "Ligamentum pisohamatum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "pisometacarpal_ligament",
+    "meshes": ["Pisometacarpal ligament.r"],
+    "name": { "fi": "herne-kämmenluuside", "la": "Ligamentum pisometacarpeum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "pisotriquetral_ligament",
+    "meshes": ["Pisotriquetral ligament"],
+    "name": { "fi": "herne-kolmioluuside", "la": "Ligamentum pisotriquetrum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "radial_collateral_ligament_of_wrist",
+    "meshes": ["Radial collateral ligament of wrist.r"],
+    "name": { "fi": "ranteen värttinäpuoleinen sivuside", "la": "Ligamentum collaterale radiale carpi" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "radiate_carpal_ligament",
+    "meshes": ["Radiate carpal ligament"],
+    "name": { "fi": "ranteen säteittäinen side", "la": "Ligamentum radiatum carpi" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "radioscaphocapitate_ligament",
+    "meshes": ["Radioscaphocapitate ligament"],
+    "name": { "fi": "värttinä-vene-isoluuside", "la": "Ligamentum radioscaphocapitatum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "scaphocapitate_ligament",
+    "meshes": ["Scaphocapitate ligament"],
+    "name": { "fi": "vene-isoluuside", "la": "Ligamentum scaphocapitatum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "scapholunate_interosseus_ligament",
+    "meshes": ["Scapholunate interosseus ligament"],
+    "name": { "fi": "vene- ja puolikuuluun luuvälinen side", "la": "Ligamentum scapholunatum interosseum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "scaphotrapeziotrapezoidal_ligament",
+    "meshes": ["Scaphotrapeziotrapezoidal ligament"],
+    "name": { "fi": "veneluun ja monikulmaluiden side", "la": "Ligamentum scaphotrapeziotrapezoideum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "trapeziotrapezoidal_interosseous_ligament",
+    "meshes": ["Trapeziotrapezoidal interosseous ligament"],
+    "name": { "fi": "monikulmaluiden luuvälinen side", "la": "Ligamentum trapeziotrapezoideum interosseum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "trapezoideocapitate_interosseous_ligament",
+    "meshes": ["Trapezoideocapitate interosseous ligament"],
+    "name": { "fi": "pienen monikulmaluun ja isoluun luuvälinen side", "la": "Ligamentum trapezoideocapitatum interosseum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "triangular_fibro_cartilage_disc",
+    "meshes": ["Triangular fibro cartilage disc"],
+    "name": { "fi": "alemman värttinä-kyynärnivelen nivelvälilevy", "la": "Discus articulationis radioulnaris distalis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "triquetrocapitate_ligament",
+    "meshes": ["Triquetrocapitate ligament"],
+    "name": { "fi": "kolmio-isoluuside", "la": "Ligamentum triquetrocapitatum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "triquetrohamate_ligament",
+    "meshes": ["Triquetrohamate ligament"],
+    "name": { "fi": "kolmio-koukkuluuside", "la": "Ligamentum triquetrohamatum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "ulnar_collateral_ligament_of_wrist",
+    "meshes": ["Ulnar collateral ligament of wrist.r"],
+    "name": { "fi": "ranteen kyynärpuoleinen sivuside", "la": "Ligamentum collaterale ulnare carpi" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "ulnopisiform_ligament",
+    "meshes": ["Ulnopisiform ligament"],
+    "name": { "fi": "kyynär-herneluuside", "la": "Ligamentum ulnopisiforme" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "ulnotriquetral_ligament",
+    "meshes": ["Ulnotriquetral ligament"],
+    "name": { "fi": "kyynär-kolmioluuside", "la": "Ligamentum ulnotriquetrum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "abductor_pollicis_longus_tendon_sheath",
+    "meshes": ["Abductor pollicis longus tendon sheath"],
+    "name": { "fi": "peukalon pitkän loitontajan jännetuppi", "la": "Vagina tendinum abductoris longi et extensoris brevis pollicis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "common_flexor_tendon_sheath",
+    "meshes": ["Common flexor tendon sheath"],
+    "name": { "fi": "sormien koukistajien yhteinen jännetuppi", "la": "Vagina communis tendinum flexorum" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_carpi_radialis_brevis_tendon_sheath",
+    "meshes": ["Extensor carpi radialis brevis tendon sheath"],
+    "name": { "fi": "ranteen lyhyen värttinäpuoleisen ojentajan jännetuppi", "la": "Vagina tendinum extensorum radialium carpi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_carpi_radialis_longus_tendon_sheath",
+    "meshes": ["Extensor carpi radialis longus tendon sheath"],
+    "name": { "fi": "ranteen pitkän värttinäpuoleisen ojentajan jännetuppi", "la": "Vagina tendinum extensorum radialium carpi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_carpi_ulnaris_tendon_sheath",
+    "meshes": ["Extensor carpi ulnaris tendon sheath"],
+    "name": { "fi": "ranteen kyynärpuoleisen ojentajan jännetuppi", "la": "Vagina tendinis extensoris ulnaris carpi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_digiti_minimi_tendon_sheath",
+    "meshes": ["Extensor digiti minimi tendon sheath"],
+    "name": { "fi": "pikkusormen ojentajan jännetuppi", "la": "Vagina tendinis extensoris digiti minimi manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_digitorum_extensor_indicis_tendon_sheath",
+    "meshes": ["Extensor digitorum - Extensor indicis tendon sheath"],
+    "name": { "fi": "sormien ojentajan ja etusormen ojentajan jännetuppi", "la": "Vagina tendinum extensoris digitorum et extensoris indicis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_pollicis_brevis_tendon_sheath",
+    "meshes": ["Extensor pollicis brevis tendon sheath"],
+    "name": { "fi": "peukalon lyhyen ojentajan jännetuppi", "la": "Vagina tendinum abductoris longi et extensoris brevis pollicis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "extensor_pollicis_longus_tendon_sheath",
+    "meshes": ["Extensor pollicis longus tendon sheath"],
+    "name": { "fi": "peukalon pitkän ojentajan jännetuppi", "la": "Vagina tendinis extensoris longi pollicis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "flexor_carpi_radialis_tendon_sheath",
+    "meshes": ["Flexor carpi radialis tendon sheath"],
+    "name": { "fi": "ranteen värttinäpuoleisen koukistajan jännetuppi", "la": "Vagina tendinis flexoris radialis carpi" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "flexor_pollicis_longus_tendon_sheath",
+    "meshes": ["Flexor pollicis longus tendon sheath"],
+    "name": { "fi": "peukalon pitkän koukistajan jännetuppi", "la": "Vagina tendinis flexoris longi pollicis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "synovial_sheaths_of_fingers",
+    "meshes": ["Synovial sheaths of fingers"],
+    "name": { "fi": "sormien jännetupet", "la": "Vaginae synoviales digitorum manus" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "acromioclavicular_capsule",
+    "meshes": ["Acromioclavicular capsule.r"],
+    "name": { "fi": "olkalisäke-solisluunivelen nivelkapseli" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "acromioclavicular_disc",
+    "meshes": ["Acromioclavicular disc.r"],
+    "name": { "fi": "olkalisäke-solisluunivelen välilevy", "la": "Discus articulationis acromioclavicularis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "acromioclavicular_ligament",
+    "meshes": ["Acromioclavicular ligament.r"],
+    "name": { "fi": "olkalisäke-solisluuside", "la": "Ligamentum acromioclaviculare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "anterior_sternoclavicular_ligament",
+    "meshes": ["Anterior sternoclavicular ligament.r"],
+    "name": { "fi": "etummainen rintalasta-solisluuside", "la": "Ligamentum sternoclaviculare anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "conoid_ligament_part_of_coracoclavicular_ligament",
+    "meshes": ["Conoid ligament (part of coracoclavicular ligament).r"],
+    "name": { "fi": "kartiomainen side", "la": "Ligamentum conoideum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "coraco_acromial_ligament",
+    "meshes": ["Coraco-acromial ligament.r"],
+    "name": { "fi": "korppi-olkalisäkeside", "la": "Ligamentum coracoacromiale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "coracoclavicular_ligament",
+    "meshes": ["Coracoclavicular ligament.r"],
+    "name": { "fi": "korppi-solisluuside", "la": "Ligamentum coracoclaviculare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "costoclavicular_ligament",
+    "meshes": ["Costoclavicular ligament.r"],
+    "name": { "fi": "kylkiluu-solisluuside", "la": "Ligamentum costoclaviculare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "inferior_transverse_scapular_ligament",
+    "meshes": ["Inferior transverse scapular ligament.r"],
+    "name": { "fi": "lapaluun alempi poikittainen side", "la": "Ligamentum transversum inferius scapulae" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "interclavicular_ligament",
+    "meshes": ["Interclavicular ligament.r"],
+    "name": { "fi": "solisluiden välinen side", "la": "Ligamentum interclaviculare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "posterior_sternoclavicular_ligament",
+    "meshes": ["Posterior Sternoclavicular ligament.r"],
+    "name": { "fi": "takimmainen rintalasta-solisluuside", "la": "Ligamentum sternoclaviculare posterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "sternoclavicular_capsule",
+    "meshes": ["Sternoclavicular capsule.r"],
+    "name": { "fi": "rintalasta-solisluunivelen nivelkapseli" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "superior_transverse_scapular_ligament",
+    "meshes": ["Superior transverse scapular ligament.r"],
+    "name": { "fi": "lapaluun ylempi poikittainen side", "la": "Ligamentum transversum superius scapulae" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "trapezoid_ligament_part_of_coracoclavicular_ligament",
+    "meshes": ["Trapezoid ligament (part of coracoclavicular ligament).r"],
+    "name": { "fi": "puolisuunnikkaan muotoinen side", "la": "Ligamentum trapezoideum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "infraserratus_bursa",
+    "meshes": ["Infraserratus bursa.r"],
+    "name": { "fi": "etummaisen sahalihaksen alainen limapussi" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "subacromial_bursa",
+    "meshes": ["Subacromial bursa.r"],
+    "name": { "fi": "olkalisäkkeen alainen limapussi", "la": "Bursa subacromialis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subacromial_subdeltoid_bursa",
+    "meshes": ["Subacromial-subdeltoid bursa.r"],
+    "name": { "fi": "olkalisäkkeen ja hartialihaksen alainen limapussi" },
+    "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "subcutaneous_acromial_bursa",
+    "meshes": ["Subcutaneous acromial bursa.r"],
+    "name": { "fi": "olkalisäkkeen ihonalainen limapussi", "la": "Bursa subcutanea acromialis" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subdeltoid_bursa",
+    "meshes": ["Subdeltoid bursa.r"],
+    "name": { "fi": "hartialihaksen alainen limapussi", "la": "Bursa subdeltoidea" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "subtendinous_bursa_of_trapezius",
+    "meshes": ["Subtendinous bursa of trapezius.r"],
+    "name": { "fi": "epäkäslihaksen jänteenalainen limapussi", "la": "Bursa subtendinea musculi trapezii" },
+    "sources": ["fipat-ta2"]
+  },
+  {
+    "id": "supraserratus_bursa",
+    "meshes": ["Supraserratus bursa.r"],
+    "name": { "fi": "etummaisen sahalihaksen päällinen limapussi" },
+    "sources": ["open3d-upper-limb"]
+  }
+]

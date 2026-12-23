@@ -7,14 +7,16 @@ import connectionSchema from './schema/connection.schema.json'
 import muscleSchema from './schema/muscle.schema.json'
 import sourceSchema from './schema/source.schema.json'
 import structureSchema from './schema/structure.schema.json'
-import vesselSchema from './schema/vessel.schema.json'
+import layerPartSchema from './schema/layer-part.schema.json'
 
 const schemas: Record<string, AnySchema> = {
   './connections.json': connectionSchema,
   './muscles.json': muscleSchema,
   './sources.json': sourceSchema,
   './structures.json': structureSchema,
-  './vessels.json': vesselSchema,
+  './vessels.json': layerPartSchema,
+  './nerves.json': layerPartSchema,
+  './ligaments.json': layerPartSchema,
 }
 
 const dataFiles = import.meta.glob<unknown>('./*.json', { eager: true, import: 'default' })
@@ -28,6 +30,10 @@ const structures = dataFiles['./structures.json'] as (Cited & { meshes: string[]
 const connections = dataFiles['./connections.json'] as (Cited & { from: string; to: string })[]
 const sources = dataFiles['./sources.json'] as Ref[]
 const vessels = dataFiles['./vessels.json'] as (Cited & { meshes: string[] })[]
+const nerves = dataFiles['./nerves.json'] as (Cited & { meshes: string[] })[]
+const ligaments = dataFiles['./ligaments.json'] as (Cited & { meshes: string[] })[]
+// One id and mesh space: the app finds a tapped or searched part among all three.
+const layerParts = [...vessels, ...nerves, ...ligaments]
 
 function duplicates(ids: string[]): string[] {
   return ids.filter((id, i) => ids.indexOf(id) !== i)
@@ -50,10 +56,10 @@ function glbNodeNames(path: string): Set<string> {
 
 type GltfNode = { name: string; mesh?: number; children?: number[] }
 
-// Names of the parts in a model's Vessels group.
-function vesselNodeNames(model: string): string[] {
+// Names of the parts in a model's Vessels (or another) group.
+function groupNodeNames(model: string, groupName = 'Vessels'): string[] {
   const json = glbJson(`public/models/${model}.glb`)
-  const group: GltfNode | undefined = json.nodes.find((node: GltfNode) => node.name === 'Vessels')
+  const group: GltfNode | undefined = json.nodes.find((node: GltfNode) => node.name === groupName)
   return (group?.children ?? []).map((i) => json.nodes[i].name)
 }
 
@@ -86,14 +92,14 @@ describe('data files', () => {
   })
 
   it('ids are unique', () => {
-    for (const records of [muscles, structures, connections, sources, vessels]) {
+    for (const records of [muscles, structures, connections, sources, layerParts]) {
       expect(duplicates(records.map((r) => r.id))).toEqual([])
     }
   })
 
   it('records cite only existing sources', () => {
     const sourceIds = new Set(sources.map((s) => s.id))
-    const missing = [...muscles, ...structures, ...connections, ...vessels].flatMap((r) =>
+    const missing = [...muscles, ...structures, ...connections, ...layerParts].flatMap((r) =>
       r.sources.filter((id) => !sourceIds.has(id)).map((id) => `${r.id} -> ${id}`),
     )
     expect(missing).toEqual([])
@@ -169,15 +175,23 @@ describe('3D model', () => {
 
   it('the vessels model leaves the vessels the limb models have to them', () => {
     const baseName = (name: string) => name.replace(/\.[rl]$/, '')
-    const inLimbs = new Set(['lower-limb', 'upper-limb'].flatMap((m) => vesselNodeNames(m).map(baseName)))
-    expect(vesselNodeNames('vessels').filter((name) => inLimbs.has(baseName(name)))).toEqual([])
+    const inLimbs = new Set(['lower-limb', 'upper-limb'].flatMap((m) => groupNodeNames(m).map(baseName)))
+    expect(groupNodeNames('vessels').filter((name) => inLimbs.has(baseName(name)))).toEqual([])
   })
 
-  it('every vessel in the models has a record, so it can be opened', () => {
-    const recorded = new Set(vessels.flatMap((v) => v.meshes))
-    const nodes = ['lower-limb', 'upper-limb', 'vessels'].flatMap(vesselNodeNames)
-    expect(nodes.filter((name) => !recorded.has(name))).toEqual([])
-    expect([...recorded].filter((name) => !nodes.includes(name))).toEqual([])
+  it('every vessel, nerve and ligament in the models has a record, so it can be opened', () => {
+    const layers = [
+      { records: vessels, models: ['lower-limb', 'upper-limb', 'vessels'], group: 'Vessels' },
+      { records: nerves, models: ['lower-limb', 'upper-limb'], group: 'Nerves' },
+      { records: ligaments, models: ['lower-limb', 'upper-limb'], group: 'Ligaments' },
+    ]
+    for (const { records, models, group } of layers) {
+      const recorded = new Set(records.flatMap((r) => r.meshes))
+      const nodes = models.flatMap((m) => groupNodeNames(m, group))
+      expect(nodes.filter((name) => !recorded.has(name))).toEqual([])
+      expect([...recorded].filter((name) => !nodes.includes(name))).toEqual([])
+    }
+    expect(duplicates(layerParts.flatMap((r) => r.meshes))).toEqual([])
   })
 })
 

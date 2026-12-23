@@ -318,15 +318,27 @@
     "url": "https://cdn.dal.ca/content/dam/dalhousie/pdf/library/FIPAT/TA2/FIPAT-TA2-Part-4.pdf"
   },
   {
+    "id": "fipat-ta2-joints",
+    "label": "Terminologia Anatomica 2: niveljärjestelmä",
+    "citation": "FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019. Part II, Caput III: Juncturae. Luettu 2026-12-23.",
+    "url": "https://cdn.dal.ca/content/dam/dalhousie/pdf/library/FIPAT/TA2/FIPAT-TA2-Part-2.pdf"
+  },
+  {
+    "id": "fipat-ta2-nervous",
+    "label": "Terminologia Anatomica 2: hermosto",
+    "citation": "FIPAT. Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca. Federative International Programme for Anatomical Terminology, 2019. Part V, Caput XIV: Systema nervosum. Luettu 2026-12-23.",
+    "url": "https://cdn.dal.ca/content/dam/dalhousie/pdf/library/FIPAT/TA2/FIPAT-TA2-Part-5.pdf"
+  },
+  {
     "id": "open3d-lower-limb",
     "label": "Open3D-malli: alaraaja",
-    "citation": "Open3D project, Kooloos J, Lee E ym. Open3DModel – Lower limb – English labels. Anatomytool, versio heinäkuu 2025. Suonen nimi mallin englanninkielisestä nimestä; TA2:ssa ei ole sille termiä.",
+    "citation": "Open3D project, Kooloos J, Lee E ym. Open3DModel – Lower limb – English labels. Anatomytool, versio heinäkuu 2025. Rakenteen nimi mallin englanninkielisestä nimestä; TA2:ssa ei ole sille termiä.",
     "url": "https://anatomytool.org/node/63936"
   },
   {
     "id": "open3d-upper-limb",
     "label": "Open3D-malli: yläraaja",
-    "citation": "Open3D project, Kooloos J, Lee E ym. Open3DModel – Upper limb – English labels. Anatomytool, versio heinäkuu 2025. Suonen nimi mallin englanninkielisestä nimestä; TA2:ssa ei ole sille termiä.",
+    "citation": "Open3D project, Kooloos J, Lee E ym. Open3DModel – Upper limb – English labels. Anatomytool, versio heinäkuu 2025. Rakenteen nimi mallin englanninkielisestä nimestä; TA2:ssa ei ole sille termiä.",
     "url": "https://anatomytool.org/content/open3dmodel-upper-limb-english-labels"
   }
 ]

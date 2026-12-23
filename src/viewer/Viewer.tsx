@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, Suspense, useCallback, useEffect, u
 import { Box3, Group, Mesh, MeshBasicMaterial, type Object3D, type PerspectiveCamera, Vector3 } from 'three'
 import { meshesOf, type Structure } from '../data/connections'
 import type { Muscle } from '../data/muscles'
-import type { Vessel } from '../data/vessels'
+import type { LayerPart } from '../data/layerParts'
 import type { DistantSource, PainSources } from '../search/painSearch'
 import { classifyArmRegion, computeArmLandmarks, trunkRegion } from './armRegions'
 import { highlightNodes } from './highlight'
@@ -55,13 +55,13 @@ function fitDistance(size: Vector3, camera: PerspectiveCamera): number {
 // - sources: local and distant pain sources, with the tendons and fascia on their chains.
 // - chain: the first `lit` steps of a chain (refs as in chainSteps); the rest is dimmed.
 // - structure: a tendon or fascia as it is, with the muscles that pull on it.
-// - vessel: a vessel as it is.
+// - part: a vessel, nerve or ligament as it is.
 export type Emphasis =
   | { kind: 'muscle'; muscle: Muscle; connected: DistantSource[] }
   | { kind: 'structure'; structure: Structure; connected: DistantSource[] }
   | { kind: 'sources'; sources: PainSources }
   | { kind: 'chain'; steps: string[]; lit: number }
-  | { kind: 'vessel'; vessel: Vessel }
+  | { kind: 'part'; part: LayerPart }
 
 // What the camera frames: all `meshes` (plus attachment patches), seen from the side that `aim`
 // lies on relative to the bones, or from the current direction with keepDirection (e.g. areas
@@ -90,8 +90,8 @@ function emphasisColors(emphasis: Emphasis | null): NodeColors | null {
     for (const { muscle } of emphasis.connected) set(`muscle:${muscle.id}`, DISTANT_COLOR)
     const own = emphasis.kind === 'muscle' ? emphasis.muscle.meshes : emphasis.structure.meshes
     for (const mesh of own) colors.set(mesh, null)
-  } else if (emphasis.kind === 'vessel') {
-    for (const mesh of emphasis.vessel.meshes) colors.set(mesh, null)
+  } else if (emphasis.kind === 'part') {
+    for (const mesh of emphasis.part.meshes) colors.set(mesh, null)
   } else if (emphasis.kind === 'sources') {
     const { local, distant } = emphasis.sources
     if (local.length === 0 && distant.length === 0) return null
@@ -121,7 +121,7 @@ type ModelProps = {
   // The side of the body the emphasis and attachments are shown on.
   side: Side
   onPick: (pain: PainPoint) => void
-  onPickVessel: (name: string) => void
+  onPickPart: (name: string) => void
   // Zooming past the surface in view peels layers (LayerPeel.tsx).
   onLayersChange: Dispatch<SetStateAction<LayerVisibility>>
 }
@@ -142,7 +142,7 @@ function setVisible(object: Object3D, visible: boolean): void {
   object.visible = visible
 }
 
-function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side, onPick, onPickVessel, onLayersChange }: ModelProps) {
+function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side, onPick, onPickPart, onLayersChange }: ModelProps) {
   const { scene: lower } = useGLTF(LOWER_LIMB_URL)
   const { scene: upper } = useGLTF(UPPER_LIMB_URL)
   const { scene: trunk } = useGLTF(TRUNK_URL)
@@ -271,7 +271,7 @@ function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side
   return (
     <>
       <primitive object={root} />
-      {showAnatomy && <PainPicker root={root} classify={classify} onPick={onPick} onPickVessel={onPickVessel} />}
+      {showAnatomy && <PainPicker root={root} classify={classify} onPick={onPick} onPickPart={onPickPart} />}
       {showAnatomy && <LayerPeel root={root} focus={focus} resetKey={resetKey} layers={layers} onChange={onLayersChange} />}
     </>
   )

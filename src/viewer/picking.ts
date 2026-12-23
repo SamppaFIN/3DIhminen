@@ -14,14 +14,14 @@ export function inSeeThroughGroup(object: Object3D | null): boolean {
   return false
 }
 
-// The vessel at the pixel, if a vessel is the first thing there (hidden layers are not hit): the name
-// of its part in the Vessels group.
-export function pickVessel(camera: Camera, root: Object3D, pixel: { x: number; y: number }, size: Size): string | undefined {
+// The vessel, nerve or ligament at the pixel, if one is the first thing there (hidden layers are not
+// hit): the name of its part in the Vessels, Nerves or Ligaments group.
+export function pickLayerPart(camera: Camera, root: Object3D, pixel: { x: number; y: number }, size: Size): string | undefined {
   const raycaster = new Raycaster()
   raycaster.setFromCamera(new Vector2((pixel.x / size.width) * 2 - 1, -(pixel.y / size.height) * 2 + 1), camera)
   const first = raycaster.intersectObject(root, true)[0]?.object
   for (let node = first ?? null; node?.parent; node = node.parent) {
-    if (node.parent.userData.name === 'Vessels') return node.userData.name
+    if (SEE_THROUGH_GROUPS.has(node.parent.userData.name)) return node.userData.name
   }
   return undefined
 }
