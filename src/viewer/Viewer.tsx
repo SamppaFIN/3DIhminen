@@ -1,6 +1,6 @@
 import { Bounds, OrbitControls, useBounds, useGLTF } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
-import { type Dispatch, type SetStateAction, Suspense, useCallback, useEffect, useMemo, useRef } from 'react'
+import { type Dispatch, type SetStateAction, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { Box3, Group, Mesh, MeshBasicMaterial, type Object3D, type PerspectiveCamera, Vector3 } from 'three'
 import { meshesOf, type Structure } from '../data/connections'
 import type { Muscle } from '../data/muscles'
@@ -128,13 +128,6 @@ type ModelProps = {
   onLayersChange: Dispatch<SetStateAction<LayerVisibility>>
 }
 
-// One root for all models, so picking, highlighting and layers work across them.
-function combine(...scenes: Object3D[]): Group {
-  const root = new Group()
-  for (const scene of scenes) root.add(scene)
-  return root
-}
-
 function isInside(object: Object3D | null, ...ancestors: Object3D[]): boolean {
   for (let node = object; node; node = node.parent) if (ancestors.includes(node)) return true
   return false
@@ -154,10 +147,20 @@ function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side
   const { scene: nervesLigaments } = useGLTF(NERVES_LIGAMENTS_URL)
   // The left side of each model, mirrored from the right (mirror.ts).
   const [lowerL, upperL, trunkL, headL] = useMemo(() => [lower, upper, trunk, head].map(mirrorRightSide), [lower, upper, trunk, head])
-  const root = useMemo(
-    () => combine(lower, upper, trunk, head, lowerL, upperL, trunkL, headL, vessels, nervesLigaments),
+  // One root for all models, so picking, highlighting and layers work across them. The models are
+  // moved under it in a layout effect, not during render: StrictMode renders twice, and moving them
+  // in a memo left them under the root it threw away.
+  const scenes = useMemo(
+    () => [lower, upper, trunk, head, lowerL, upperL, trunkL, headL, vessels, nervesLigaments],
     [lower, upper, trunk, head, lowerL, upperL, trunkL, headL, vessels, nervesLigaments],
   )
+  const root = useMemo(() => new Group(), [])
+  useLayoutEffect(() => {
+    root.add(...scenes)
+    return () => {
+      root.remove(...scenes)
+    }
+  }, [root, scenes])
   const bounds = useBounds()
   const camera = useThree((state) => state.camera) as PerspectiveCamera
   const legLandmarks = useMemo(() => computeLandmarks(lower), [lower])
