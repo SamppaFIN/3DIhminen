@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-23T16:58:57Z",
+    "generated_at": "2026-12-23T22:10:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -675,7 +675,7 @@
       "title": "Pää ja kaula (vaihe D)",
       "type": "epic",
       "status": "in_progress",
-      "description": "Z-Anatomyn pää ja kaula. Edellyttää yhteensopivuustestiä Open3D-koordinaatiston kanssa. S10.3: Pistokokeen pohjatyö 2026-12-23 (Delta): 5 arvottua lihasta storya kohden tarkistettu TeachMeAnatomya vasten, ei ristiriitoja, yksi pieni korjaus (kiertäjälihasten insertio). Tulos ja Samin kuittaus: src/data/spot-checks/2026-12-23.md.",
+      "description": "Z-Anatomyn pää ja kaula. Edellyttää yhteensopivuustestiä Open3D-koordinaatiston kanssa. S10.3: Pistokokeen pohjatyö 2026-12-23 (Delta): 5 arvottua lihasta storya kohden tarkistettu TeachMeAnatomya vasten, ei ristiriitoja, yksi pieni korjaus (kiertäjälihasten insertio). Tulos ja Samin kuittaus: src/data/spot-checks/2026-12-23.md. Puuttuneet lihakset 2026-12-23 (Delta, lähteeksi StatPearls Samin päätöksellä): 11 ilmelihasta ja jalkaterän pikkuvarpaan vastakkainasettajalihas lisättiin, koska TeachMeAnatomy mainitsee ne vain nimeltä tai ei ollenkaan. Pääosa tiedoista on StatPearlsin Facial Implants -luvun ilmelihastaulukosta. StatPearls on CC BY-NC-ND, joten tiedot on kirjoitettu omin sanoin, kuten TeachMeAnatomyn kohdalla. Mallissa ovat yhä ilman dataa ohimo-päälakilihas (StatPearls ei kerro kiinnityskohtia) ja polven nivellihas (StatPearls ei kerro insertiota eikä toimintaa). Otsalihakselle ja naurulihakselle ei ole kiinnityskohtalaikkuja, koska ne eivät kiinnity luuhun. Uudet 12 lihasta eivät ole mukana Samin pistokokeessa.",
       "stories": [
         {
           "id": "S10.1",
