@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { muscles } from '../data/muscles'
 import { applyLayerVisibility, nextPeel } from './layers'
 
-const ALL = { superficial: true, deep: true, connective: true, vessels: false }
+const ALL = { superficial: true, deep: true, connective: true, vessels: false, nerves: false, ligaments: false }
 
 function part(name: string, z: number, material = 'muscle') {
   const mesh = new Mesh(new BoxGeometry(), new MeshStandardMaterial({ name: material }))
@@ -47,7 +47,7 @@ describe('applyLayerVisibility', () => {
     applyLayerVisibility(root, { ...ALL, superficial: false, deep: false })
     expect(hitNames(root)).toEqual(['Calcaneal tendon.r', 'Crural fascia.r'])
 
-    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false })
+    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
     expect(hitNames(root)).toEqual([])
   })
 
@@ -59,6 +59,19 @@ describe('applyLayerVisibility', () => {
     expect(hitNames(root)).toEqual([])
     applyLayerVisibility(root, { ...ALL, vessels: true })
     expect(hitNames(root)).toEqual(['Femoral artery.r'])
+  })
+
+  it('the Nerves and Ligaments groups are layers of their own, hidden by default', () => {
+    const nerve = part('Sciatic nerve.r', 0, 'nerve')
+    const ligament = part('Long plantar ligament.r', 0.5, 'ligament')
+    const root = new Group().add(group('Nerves', nerve), group('Ligaments', ligament))
+    root.updateMatrixWorld(true)
+    applyLayerVisibility(root, ALL)
+    expect(hitNames(root)).toEqual([])
+    applyLayerVisibility(root, { ...ALL, nerves: true })
+    expect(hitNames(root)).toEqual(['Sciatic nerve.r'])
+    applyLayerVisibility(root, { ...ALL, ligaments: true })
+    expect(hitNames(root)).toEqual(['Long plantar ligament.r'])
   })
 
   it('tendons by material and fascia by group are the connective layer', () => {
@@ -100,7 +113,7 @@ describe('applyLayerVisibility', () => {
 
   it('showing a layer again restores it', () => {
     const { root } = createScene()
-    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false })
+    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
     applyLayerVisibility(root, ALL)
     expect(hitNames(root)).toEqual(['Soleus muscle.r', 'Tibialis posterior muscle.r', 'Calcaneal tendon.r', 'Crural fascia.r'])
   })
@@ -111,15 +124,15 @@ describe('nextPeel', () => {
     expect(nextPeel(ALL)).toBe('superficial')
     expect(nextPeel({ ...ALL, superficial: false })).toBe('deep')
     expect(nextPeel({ ...ALL, superficial: false, deep: false })).toBe('connective')
-    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: false })).toBeNull()
+    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })).toBeNull()
   })
 
   it('never peels the vessels', () => {
-    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: true })).toBeNull()
+    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: true, nerves: false, ligaments: false })).toBeNull()
   })
 
   it('skips layers hidden by hand', () => {
     expect(nextPeel({ ...ALL, deep: false })).toBe('superficial')
-    expect(nextPeel({ superficial: false, deep: true, connective: false, vessels: false })).toBe('deep')
+    expect(nextPeel({ superficial: false, deep: true, connective: false, vessels: false, nerves: false, ligaments: false })).toBe('deep')
   })
 })

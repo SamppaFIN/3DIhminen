@@ -8,7 +8,7 @@
 // Source and licence: public/models/ATTRIBUTION.md
 
 import { readFileSync } from 'node:fs'
-import { applyFlatMaterials, readSource, simplifyVessels, writeCompressed } from './model-utils.mjs'
+import { applyFlatMaterials, readSource, simplifyLayerParts, writeCompressed } from './model-utils.mjs'
 import { fitToOpen3D, regroup } from './z-anatomy.mjs'
 
 const OUTPUT = 'public/models/vessels.glb'
@@ -51,5 +51,5 @@ const kept = Object.entries(exported.vessels)
 const { io, doc } = await readSource(input)
 regroup(doc, { Vessels: new Set(kept) }, fit)
 applyFlatMaterials(doc, /$^/)
-await simplifyVessels(doc)
+await simplifyLayerParts(doc)
 await writeCompressed(io, doc, OUTPUT)

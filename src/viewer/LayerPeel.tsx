@@ -3,7 +3,7 @@ import { type Dispatch, type SetStateAction, useEffect, useRef } from 'react'
 import { type Object3D, Raycaster, type Vector3 } from 'three'
 import type { LayerVisibility } from './layers'
 import { accumulate, type Peeled, peelNext, prunePeeled, restoreAll, restoreNext } from './peel'
-import { inVessels } from './picking'
+import { inSeeThroughGroup } from './picking'
 
 // Peeling layers by zooming. The camera stops NEAR_SURFACE in front of the first surface it looks
 // at; zooming in further there peels the outermost layer shown (the muscles first, then the tendons
@@ -105,7 +105,7 @@ export function LayerPeel({ root, focus, resetKey, layers, onChange }: Props) {
       if (surface.current && now - surface.current.at < SURFACE_CACHE_MS) return toTarget - surface.current.fromTarget
       const direction = controls.target.clone().sub(camera.position).normalize()
       raycaster.current.set(camera.position, direction)
-      const hit = raycaster.current.intersectObject(root, true).find((h) => !inVessels(h.object))
+      const hit = raycaster.current.intersectObject(root, true).find((h) => !inSeeThroughGroup(h.object))
       const distance = hit ? hit.distance : Infinity
       surface.current = { at: now, fromTarget: toTarget - distance }
       return distance

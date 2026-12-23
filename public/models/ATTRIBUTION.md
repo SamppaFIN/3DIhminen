@@ -20,9 +20,9 @@ The Open3D model is based on Z-Anatomy ("Z-Anatomy – The libre 3D atlas of ana
 
 `lower-limb.glb` was produced with `scripts/extract-lower-limb.mjs`:
 
-1. Kept the muscles, tendons and bones of the right lower limb, and, in a Fascia group of their own, the fasciae, intermuscular septa and retinacula of the source's Fascia group (e.g. the fascia lata and the iliotibial tract). Merged the source's Arteries and Veins groups into a Vessels group. Nerves, ligaments, cartilage and bursae were removed.
-2. Removed all textures and replaced the materials with six flat materials (muscle, tendon, bone, artery, vein, and a see-through fascia material for the sheets that wrap the limb). The source textures are based on "Thoracic walls" by Claudia Krebs et al., UBC, licensed CC BY-NC-SA 4.0, so they are not included.
-3. Simplified the vessels with meshoptimizer (error 0.05 % of each mesh's size).
+1. Kept the muscles, tendons and bones of the right lower limb, and, in a Fascia group of their own, the fasciae, intermuscular septa and retinacula of the source's Fascia group (e.g. the fascia lata and the iliotibial tract). Merged the source's Arteries and Veins groups into a Vessels group, kept the Nerves group (without the spinal cord and the arachnoid mater), and merged the Ligaments and Bursae groups (ligaments, joint capsules, menisci, bursae and tendon sheaths) into a Ligaments group. The cartilage and the overlays were removed.
+2. Removed all textures and replaced the materials with nine flat materials (muscle, tendon, bone, artery, vein, nerve, ligament, and see-through materials for the fascia sheets that wrap the limb and for the bursae and tendon sheaths). The source textures are based on "Thoracic walls" by Claudia Krebs et al., UBC, licensed CC BY-NC-SA 4.0, so they are not included.
+3. Simplified the vessels and nerves with meshoptimizer (error 0.05 % of each mesh's size) and the ligaments, capsules and bursae with an error of 0.5 %.
 4. Re-encoded the geometry with meshopt compression instead of Draco.
 
 Node names are unchanged from the source.
@@ -45,10 +45,10 @@ Like the lower limb, the Open3D model is based on Z-Anatomy and BodyParts3D.
 
 `upper-limb.glb` was produced with `scripts/extract-upper-limb.mjs`:
 
-1. Kept the muscles, tendons and bones of the right pectoral girdle, arm, forearm and hand, the connective-tissue structures listed in `src/data/structures.json`, and, in a Fascia group of their own, the fasciae, intermuscular septa, interosseous membrane, extensor retinaculum, fibrous sheaths and the intertendinous connections of the extensor digitorum from the source's capsule, ligament and fascia groups, and the arteries and veins of all regions except the brachiocephalic trunk (the app mirrors the right side to the left, and the left side has no brachiocephalic trunk). Nerves, ligaments, cartilage, synovial sheaths and bursae, the bones of the back, and the overlay copies of muscle parts were removed.
-2. Merged the source's region groups ("Arm - muscles", "Forearm - bones", "Hand and wrist - arteries", ...) into four groups, "Muscles", "Bones", "Fascia" and "Vessels".
-3. Removed all textures and replaced the materials with six flat materials (muscle, tendon, bone, artery, vein, and a see-through fascia material for the sheets that wrap the limb).
-4. Simplified the vessels with meshoptimizer (error 0.05 % of each mesh's size).
+1. Kept the muscles, tendons and bones of the right pectoral girdle, arm, forearm and hand, the connective-tissue structures listed in `src/data/structures.json`, and, in a Fascia group of their own, the fasciae, intermuscular septa, interosseous membrane, extensor retinaculum, fibrous sheaths and the intertendinous connections of the extensor digitorum from the source's capsule, ligament and fascia groups, the arteries and veins of all regions except the brachiocephalic trunk (the app mirrors the right side to the left, and the left side has no brachiocephalic trunk), the nerves of all regions (from the roots of the brachial plexus on), and the capsules, ligaments, discs, bursae and tendon sheaths of the limb's regions. Cartilage, the bones of the back, and the overlay copies of muscle parts were removed.
+2. Merged the source's region groups ("Arm - muscles", "Forearm - bones", "Hand and wrist - arteries", ...) into six groups, "Muscles", "Bones", "Fascia", "Vessels", "Nerves" and "Ligaments".
+3. Removed all textures and replaced the materials with nine flat materials (muscle, tendon, bone, artery, vein, nerve, ligament, and see-through materials for the fascia sheets that wrap the limb and for the bursae and tendon sheaths).
+4. Simplified the vessels and nerves with meshoptimizer (error 0.05 % of each mesh's size) and the ligaments, capsules and bursae with an error of 0.5 %.
 5. Re-encoded the geometry with meshopt compression instead of Draco.
 
 Node names are unchanged from the source.

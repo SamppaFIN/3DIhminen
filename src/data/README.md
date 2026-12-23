@@ -45,7 +45,7 @@ Tekstikentät kirjoitetaan suomeksi. Muita kenttiä ei sallita.
 
 ### Kerrosjako (`layer`)
 
-`layer` on käyttöliittymän ryhmittely. Kerrosvalitsimen kolmas kerros, jänteet ja kalvot, ei ole datassa: siihen kuuluvat mallin `Fascia`-ryhmän solmut ja ne `Muscles`-ryhmän solmut, joilla on jännemateriaali eivätkä ne kuulu minkään lihaksen `meshes`-listaan (`src/viewer/layers.ts`). Neljäs kerros, verisuonet, ei myöskään ole datassa: siihen kuuluvat mallin `Vessels`-ryhmän solmut, ja se on oletuksena piilossa. Lihasten kerros on johdettu lähteiden sijaintikuvauksista seuraavasti:
+`layer` on käyttöliittymän ryhmittely. Kerrosvalitsimen kolmas kerros, jänteet ja kalvot, ei ole datassa: siihen kuuluvat mallin `Fascia`-ryhmän solmut ja ne `Muscles`-ryhmän solmut, joilla on jännemateriaali eivätkä ne kuulu minkään lihaksen `meshes`-listaan (`src/viewer/layers.ts`). Neljäs kerros, verisuonet, ei myöskään ole datassa: siihen kuuluvat mallin `Vessels`-ryhmän solmut, ja se on oletuksena piilossa. Samoin viides ja kuudes, hermot (`Nerves`) sekä nivelsiteet ja limapussit (`Ligaments`, myös nivelkapselit, kierukat ja jännetupet). Lihasten kerros on johdettu lähteiden sijaintikuvauksista seuraavasti:
 
 - **Säären takaosasto:** TA2:n ja TeachMeAnatomyn pinnallinen osa on `superficial` ja syvä osa `deep`.
 - **Etu- ja sivuosasto:** lihas on `deep`, jos lähde sanoo sen olevan toisen lihaksen alla. Isonvarpaan pitkä ojentajalihas ja lyhyt pohjeluulihas ovat siksi `deep`.

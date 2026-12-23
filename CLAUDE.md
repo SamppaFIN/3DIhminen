@@ -115,8 +115,9 @@ Koko tikettipuu on tiedostossa `backlog.json`. Tarkista sen `_meta`-lohko ennen 
 | E12 | Jänne- ja kalvokerros | S12.1 (M, sidekudoskerros nykyisistä malleista), S12.2 (L, lihaskalvot lähdemalleista), S12.3 (M, kerrosten kuorinta zoomaamalla), S12.4 (M, pään ja kaulan kalvot), S12.5 (S, kerroksen hehku), S12.6 (M, jänteiden ja kalvojen tietopaneeli) |
 | E13 | Luurankotanssi | S13.1 (M, luurankotanssi), S13.2 (M, tanssityylit), S13.3 (M, luurangon verenkierto) |
 | E14 | Verisuonet | S14.1 (M, lähdemallien päivitys), S14.2 (L, raajojen suonet), S14.3 (M, verisuonikerros näkymään), S14.4 (L, vartalon, pään ja kaulan suonet Z-Anatomysta), S14.5 (M, suonten tietopaneeli) |
+| E15 | Hermot, nivelsiteet ja limapussit | S15.1 (M, raajojen hermot), S15.2 (M, raajojen nivelsiteet ja limapussit), S15.3 (M, tietopaneeli), S15.4 (L, vartalon, pään ja kaulan hermot ja nivelsiteet) |
 
-Yhteensä 14 epiciä, 56 storya. MVP (E1–E5) valmistui 2026-10-03. Laajennuksen riskialtteimmat: S7.1 (aluejärjestelmän yleistys) ja E10 (Z-Anatomyn yhteensopivuus). E12 toteutettu 2026-10-20 (kuorinta zoomaamalla katsotun pinnan kohdalla, Samin valinta); pään ja kaulan kalvojen vienti vaatii Python 3.11:n ja bpy 4.5:n, jotka on asennettu Samin koneelle.
+Yhteensä 15 epiciä, 60 storya. MVP (E1–E5) valmistui 2026-10-03. Laajennuksen riskialtteimmat: S7.1 (aluejärjestelmän yleistys) ja E10 (Z-Anatomyn yhteensopivuus). E12 toteutettu 2026-10-20 (kuorinta zoomaamalla katsotun pinnan kohdalla, Samin valinta); pään ja kaulan kalvojen vienti vaatii Python 3.11:n ja bpy 4.5:n, jotka on asennettu Samin koneelle.
 
 ---
 

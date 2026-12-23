@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-23T15:09:32Z",
+    "generated_at": "2026-12-23T15:16:10Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -1093,6 +1093,87 @@
           ],
           "depends_on": [
             "S14.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "title": "Hermot, nivelsiteet ja limapussit",
+      "type": "epic",
+      "status": "in_progress",
+      "description": "Sami 2026-12-23: hermot, nivelsiteet ja limapussit anatomiamalliin verisuonten tapaan. Raajojen Open3D-lähdemalleissa ne ovat valmiina (alaraaja: 67 hermoa, 72 nivelsidettä, 38 limapussia tai jännetuppea; yläraaja: hermot hartiapunoksesta sormiin, nivelsiteet ja limapussit alueittain). Vartalon Open3D-mallissa on nivelsiteet (Articular system) mutta ei hermoja. S15.1–S15.2 (2026-12-23): alaraajassa 65 hermoa ja 109 nivelside-, kapseli-, kierukka-, limapussi- ja jännetuppisolmua, yläraajassa 50 ja 120. Hermot yksinkertaistetaan kuten suonet (0,05 %), nivelsiteet karkeammin (0,5 %; 0,2 % näytti samalta). Mallikoot kasvoivat: alaraaja 3,09 → 4,23 Mt, yläraaja 2,66 → 3,57 Mt, vaikka kerrokset ovat oletuksena piilossa. Jos lataus hidastuu, kerrokset voi siirtää erillisiin, vasta pyydettäessä ladattaviin tiedostoihin. Puhelimessa kerrosvalitsin vie nyt kolme riviä.",
+      "stories": [
+        {
+          "id": "S15.1",
+          "title": "Raajojen hermot",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä raajojen hermot omana kerroksenaan",
+          "so_that": "näen, missä hermot kulkevat lihasten välissä",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Raajamallien hermot ovat omassa Nerves-ryhmässään keltaisina, peilattuina molemmille puolille",
+            "Hermot ovat oma kerroksensa, oletuksena piilossa; niitä ei kuorita, ja kipukohdan valinta ja kuorinta katsovat niiden läpi",
+            "Selkäydin ja lukinkalvo jätetään pois"
+          ],
+          "depends_on": [
+            "S14.3"
+          ]
+        },
+        {
+          "id": "S15.2",
+          "title": "Raajojen nivelsiteet ja limapussit",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä nivelsiteet, nivelkapselit, kierukat, limapussit ja jännetupet omana kerroksenaan",
+          "so_that": "näen, mitä nivelen ympärillä on",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Raajamallien nivelsiteet, nivelkapselit ja kierukat sekä limapussit ja jännetupet ovat omassa Ligaments-ryhmässään; limapussit ja jännetupet läpikuultavina",
+            "Ne ovat oma kerroksensa, oletuksena piilossa, kuten hermot",
+            "Rakenteet, joilla on jo structures.json-tietue, pysyvät jänne- ja kalvokerroksessa"
+          ],
+          "depends_on": [
+            "S14.3"
+          ]
+        },
+        {
+          "id": "S15.3",
+          "title": "Hermojen, nivelsiteiden ja limapussien tietopaneeli",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "napauttaa tai hakea hermoa, nivelsidettä tai limapussia ja nähdä sen nimen",
+          "so_that": "tiedän, mikä rakenne on kyseessä",
+          "effort": "M",
+          "status": "todo",
+          "acceptance_criteria": [
+            "Jokaisella solmulla on tietue (suomenkielinen nimi, TA2:n latina, lähde) ja datatesti valvoo kattavuutta, kuten S14.5:ssä",
+            "Napautus avaa paneelin, kun kerros näkyy; rakenteet löytyvät hausta"
+          ],
+          "depends_on": [
+            "S15.1",
+            "S15.2"
+          ]
+        },
+        {
+          "id": "S15.4",
+          "title": "Vartalon, pään ja kaulan hermot ja nivelsiteet",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä myös vartalon, pään ja kaulan hermot ja nivelsiteet",
+          "so_that": "kerrokset kattavat koko kehon",
+          "effort": "L",
+          "status": "todo",
+          "acceptance_criteria": [
+            "Vartalon nivelsiteet Open3D:n vartalomallista, hermot Z-Anatomysta kuten S14.4:n suonet",
+            "Liitoskohdat raajojen hermoihin tarkistetaan kuvista ja mitataan"
+          ],
+          "depends_on": [
+            "S15.1",
+            "S15.2"
           ]
         }
       ]

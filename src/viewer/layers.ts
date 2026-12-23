@@ -5,16 +5,20 @@ import muscles from '../data/muscles.json'
 // fascia, which the models give the tendon or fascia material (scripts/model-utils.mjs) or put in
 // the Fascia group; a tendon that is part of a muscle in the data follows that muscle's layer.
 // Muscles without data yet count as superficial, so peeling the muscles leaves none behind.
-// vessels: the arteries and veins of the Vessels group.
-export type Layer = 'superficial' | 'deep' | 'connective' | 'vessels'
+// vessels, nerves and ligaments: the parts of the Vessels, Nerves and Ligaments groups (the ligaments
+// layer also holds the joint capsules, menisci, bursae and tendon sheaths).
+export type Layer = 'superficial' | 'deep' | 'connective' | 'vessels' | 'nerves' | 'ligaments'
 export type LayerVisibility = Record<Layer, boolean>
 
 // Outermost first: zooming in past the closest distance peels them in this order (LayerPeel.tsx).
-// The vessels are not peeled: they run between the layers and are shown only when asked for.
+// The vessels, nerves and ligaments are not peeled: they run between the layers and are shown only
+// when asked for.
 export const PEEL_ORDER: Layer[] = ['superficial', 'deep', 'connective']
 
 // Groups of the models whose parts have a layer; the bones are always shown.
-export const LAYERED_GROUPS = new Set(['Muscles', 'Fascia', 'Vessels'])
+export const LAYERED_GROUPS = new Set(['Muscles', 'Fascia', 'Vessels', 'Nerves', 'Ligaments'])
+// Groups that are a layer of their own.
+const GROUP_LAYERS: Record<string, Layer> = { Vessels: 'vessels', Nerves: 'nerves', Ligaments: 'ligaments' }
 const CONNECTIVE_MATERIALS = new Set(['tendon', 'fascia'])
 const MUSCLE_MATERIALS = new Set(['muscle'])
 
@@ -39,9 +43,10 @@ function hasMaterial(part: Object3D, names: Set<string>): boolean {
   return found
 }
 
-// The layer of a part of a Muscles, Fascia or Vessels group; undefined for parts with another material.
+// The layer of a part of a layered group; undefined for parts with another material.
 export function layerOf(part: Object3D, group: Object3D): Layer | undefined {
-  if (group.userData.name === 'Vessels') return 'vessels'
+  const own = GROUP_LAYERS[group.userData.name]
+  if (own) return own
   const known = layerByNodeName.get(part.userData.name)
   if (known) return known
   if (group.userData.name === 'Fascia' || hasMaterial(part, CONNECTIVE_MATERIALS)) return 'connective'

@@ -37,9 +37,18 @@ const LAYER_LABELS: Record<Layer, [string, string]> = {
   deep: ['Syvät', ' lihakset'],
   connective: ['Jänteet', ' ja kalvot'],
   vessels: ['Verisuonet', ''],
+  nerves: ['Hermot', ''],
+  ligaments: ['Nivelsiteet', ' ja limapussit'],
 }
-// The vessels are shown only when asked for.
-const DEFAULT_LAYERS: LayerVisibility = { superficial: true, deep: true, connective: true, vessels: false }
+// The vessels, nerves and ligaments are shown only when asked for.
+const DEFAULT_LAYERS: LayerVisibility = {
+  superficial: true,
+  deep: true,
+  connective: true,
+  vessels: false,
+  nerves: false,
+  ligaments: false,
+}
 
 const vesselName = (id: string) => vessels.find((v) => v.id === id)?.name.fi ?? id
 
