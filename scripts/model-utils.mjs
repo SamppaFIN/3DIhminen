@@ -3,9 +3,9 @@
 
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-import { dedup, meshopt, prune } from '@gltf-transform/functions'
+import { dedup, meshopt, prune, simplifyPrimitive, weldPrimitive } from '@gltf-transform/functions'
 import draco3d from 'draco3dgltf'
-import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer'
+import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer'
 
 export async function readSource(path) {
   await MeshoptEncoder.ready
@@ -23,10 +23,12 @@ export async function readSource(path) {
 const ENVELOPING_FASCIA =
   /^(Fascia lata|Crural fascia|Brachial fascia|Antebrachial fascia|Gluteal aponeurosis|Clavipectoral fascia|Thoracolumbar fascia|Superficial investing cervical fascia|Superficial layer of temporal fascia|Masseteric fascia)/
 const FASCIA_ALPHA = 0.5
+const VEIN_NAME = /vein|venous/i
 
 // The source textures are CC BY-NC-SA, so all textures are dropped and replaced with flat materials.
 // Colours are linear RGB of the design-brief tokens --muscle and --tendon; bone is a neutral ivory.
-// Nodes in the "Bones" group get the bone material; nodes in the "Fascia" group the tendon material,
+// Nodes in the "Bones" group get the bone material; nodes in the "Vessels" group the vein material if
+// their names say so, else the artery material; nodes in the "Fascia" group the tendon material,
 // or the see-through fascia material if they envelop muscles; nodes whose names match tendonName
 // the tendon material; and everything else the muscle material. The app's layers
 // (src/viewer/layers.ts) tell tendons and fascia apart from muscles by these material names.
@@ -40,9 +42,13 @@ export function applyFlatMaterials(doc, tendonName) {
     tendon: flat('tendon', tendonColor),
     fascia: flat('fascia', tendonColor, FASCIA_ALPHA).setAlphaMode('BLEND'),
     bone: flat('bone', [0.8281, 0.7747, 0.6721]),
+    // Brighter than the muscle red, and blue: sRGB #d01818 and #3355c0.
+    artery: flat('artery', [0.6308, 0.0091, 0.0091]),
+    vein: flat('vein', [0.0331, 0.0908, 0.5271]),
   }
   const materialOf = (group, node) => {
     if (group === 'Bones') return materials.bone
+    if (group === 'Vessels') return VEIN_NAME.test(node) ? materials.vein : materials.artery
     if (group === 'Fascia') return ENVELOPING_FASCIA.test(node) ? materials.fascia : materials.tendon
     return tendonName.test(node) ? materials.tendon : materials.muscle
   }
@@ -57,6 +63,21 @@ export function applyFlatMaterials(doc, tendonName) {
     if (!Object.values(materials).includes(material)) material.dispose()
   }
   for (const extension of root.listExtensionsUsed()) extension.dispose()
+}
+
+// The vessels would double the size of a limb model. The error is relative to each mesh's size, and
+// a vein network is large but thin: above about 0.05 % its thin branches break into fragments.
+const VESSEL_ERROR = 0.0005
+
+export async function simplifyVessels(doc) {
+  await MeshoptSimplifier.ready
+  const vessels = doc.getRoot().listScenes()[0].listChildren().find((group) => group.getName() === 'Vessels')
+  for (const node of vessels?.listChildren() ?? []) {
+    for (const primitive of node.getMesh()?.listPrimitives() ?? []) {
+      weldPrimitive(primitive)
+      simplifyPrimitive(primitive, { simplifier: MeshoptSimplifier, ratio: 0, error: VESSEL_ERROR })
+    }
+  }
 }
 
 export async function writeCompressed(io, doc, output) {

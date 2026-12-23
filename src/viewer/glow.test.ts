@@ -30,10 +30,10 @@ const halos = (mesh: Mesh) => mesh.children.filter((child): child is Mesh => isH
 
 describe('connectiveInFront', () => {
   it('is true only when the muscles are hidden and the tendons and fascia shown', () => {
-    expect(connectiveInFront({ superficial: false, deep: false, connective: true })).toBe(true)
-    expect(connectiveInFront({ superficial: false, deep: true, connective: true })).toBe(false)
-    expect(connectiveInFront({ superficial: true, deep: true, connective: true })).toBe(false)
-    expect(connectiveInFront({ superficial: false, deep: false, connective: false })).toBe(false)
+    expect(connectiveInFront({ superficial: false, deep: false, connective: true, vessels: false })).toBe(true)
+    expect(connectiveInFront({ superficial: false, deep: true, connective: true, vessels: false })).toBe(false)
+    expect(connectiveInFront({ superficial: true, deep: true, connective: true, vessels: false })).toBe(false)
+    expect(connectiveInFront({ superficial: false, deep: false, connective: false, vessels: false })).toBe(false)
   })
 })
 

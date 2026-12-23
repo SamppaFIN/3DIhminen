@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { muscles } from '../data/muscles'
 import { applyLayerVisibility, nextPeel } from './layers'
 
-const ALL = { superficial: true, deep: true, connective: true }
+const ALL = { superficial: true, deep: true, connective: true, vessels: false }
 
 function part(name: string, z: number, material = 'muscle') {
   const mesh = new Mesh(new BoxGeometry(), new MeshStandardMaterial({ name: material }))
@@ -47,8 +47,18 @@ describe('applyLayerVisibility', () => {
     applyLayerVisibility(root, { ...ALL, superficial: false, deep: false })
     expect(hitNames(root)).toEqual(['Calcaneal tendon.r', 'Crural fascia.r'])
 
-    applyLayerVisibility(root, { superficial: false, deep: false, connective: false })
+    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false })
     expect(hitNames(root)).toEqual([])
+  })
+
+  it('the Vessels group is its own layer, hidden by default', () => {
+    const artery = part('Femoral artery.r', 0, 'artery')
+    const root = new Group().add(group('Vessels', artery))
+    root.updateMatrixWorld(true)
+    applyLayerVisibility(root, ALL)
+    expect(hitNames(root)).toEqual([])
+    applyLayerVisibility(root, { ...ALL, vessels: true })
+    expect(hitNames(root)).toEqual(['Femoral artery.r'])
   })
 
   it('tendons by material and fascia by group are the connective layer', () => {
@@ -90,7 +100,7 @@ describe('applyLayerVisibility', () => {
 
   it('showing a layer again restores it', () => {
     const { root } = createScene()
-    applyLayerVisibility(root, { superficial: false, deep: false, connective: false })
+    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false })
     applyLayerVisibility(root, ALL)
     expect(hitNames(root)).toEqual(['Soleus muscle.r', 'Tibialis posterior muscle.r', 'Calcaneal tendon.r', 'Crural fascia.r'])
   })
@@ -101,11 +111,15 @@ describe('nextPeel', () => {
     expect(nextPeel(ALL)).toBe('superficial')
     expect(nextPeel({ ...ALL, superficial: false })).toBe('deep')
     expect(nextPeel({ ...ALL, superficial: false, deep: false })).toBe('connective')
-    expect(nextPeel({ superficial: false, deep: false, connective: false })).toBeNull()
+    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: false })).toBeNull()
+  })
+
+  it('never peels the vessels', () => {
+    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: true })).toBeNull()
   })
 
   it('skips layers hidden by hand', () => {
     expect(nextPeel({ ...ALL, deep: false })).toBe('superficial')
-    expect(nextPeel({ superficial: false, deep: true, connective: false })).toBe('deep')
+    expect(nextPeel({ superficial: false, deep: true, connective: false, vessels: false })).toBe('deep')
   })
 })

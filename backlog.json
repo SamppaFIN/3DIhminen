@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-23T12:00:00Z",
+    "generated_at": "2026-12-23T14:00:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -947,7 +947,7 @@
       "title": "Luurankotanssi",
       "type": "epic",
       "status": "in_progress",
-      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä.",
+      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä. Sami toivoi 2026-12-23 luurangolle verenkierron (E14:n suonet tanssiin mukaan).",
       "stories": [
         {
           "id": "S13.1",
@@ -980,6 +980,25 @@
           "depends_on": [
             "S13.1"
           ]
+        },
+        {
+          "id": "S13.3",
+          "title": "Luurangon verenkierto",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä tanssivan luurangon verisuonet ja sydämen sykkeen",
+          "so_that": "tanssi näyttää myös verenkierron",
+          "effort": "M",
+          "status": "todo",
+          "acceptance_criteria": [
+            "Tanssiva luuranko kantaa raajojen valtimot ja laskimot, ja suonet seuraavat niitä segmenttejä, joiden luiden vieressä ne kulkevat",
+            "Nivelen ylittävä suoni ei repeä näkyvästi irti (esim. reisivaltimo polvitaipeessa); toteutustapa sovitaan Samin kanssa",
+            "Valtimot sykkivät tanssin tahdissa"
+          ],
+          "depends_on": [
+            "S13.1",
+            "S14.2"
+          ]
         }
       ]
     },
@@ -987,8 +1006,8 @@
       "id": "E14",
       "title": "Verisuonet",
       "type": "epic",
-      "status": "todo",
-      "description": "Valtimot ja laskimot anatomiamalliin omana kerroksenaan. Sami pyysi 2026-12-23 verisuonet, kalvot ja jänteet malliin; jänteet ja kalvot ovat jo mallissa (E12), joten uutta on verisuonikerros. Open3D:n raajamalleissa on valmiit Arteries- ja Veins-ryhmät (alaraaja 46 valtimoa ja 42 laskimoa, yläraaja ja käsi ryhmiteltyinä alueittain, mukana myös solisvaltimo, kainalovaltimo ja yhteinen kaulavaltimo), jotka extract-skriptit nyt poistavat. Vartalon Open3D-mallissa ei ole suonia, joten aortta, onttolaskimot ja pään ja kaulan suonet tulevat Z-Anatomysta (riski kuten E10). Lähdemalleista tarkistettu 2026-12-23: alaraajamalli on päivittynyt 2026-10-20 ja vartalomalli 2026-12-11, eivätkä ne vastaa ATTRIBUTION.md:n tarkistussummia. Avoin kysymys Samille: otetaanko samalla hermot, siteet ja limapussit, joille lähdemalleissa on myös valmiit ryhmät.",
+      "status": "in_progress",
+      "description": "Valtimot ja laskimot anatomiamalliin omana kerroksenaan. Sami pyysi 2026-12-23 verisuonet, kalvot ja jänteet malliin; jänteet ja kalvot ovat jo mallissa (E12), joten uutta on verisuonikerros. Open3D:n raajamalleissa on valmiit Arteries- ja Veins-ryhmät (alaraaja 46 valtimoa ja 42 laskimoa, yläraaja ja käsi ryhmiteltyinä alueittain, mukana myös solisvaltimo, kainalovaltimo ja yhteinen kaulavaltimo), jotka extract-skriptit nyt poistavat. Vartalon Open3D-mallissa ei ole suonia, joten aortta, onttolaskimot ja pään ja kaulan suonet tulevat Z-Anatomysta (riski kuten E10). Lähdemalleista tarkistettu 2026-12-23: alaraajamalli on päivittynyt 2026-10-20 ja vartalomalli 2026-12-11, eivätkä ne vastaa ATTRIBUTION.md:n tarkistussummia. Avoin kysymys Samille: otetaanko samalla hermot, siteet ja limapussit, joille lähdemalleissa on myös valmiit ryhmät. Toteutus 2026-12-23 (Delta): S14.1–S14.3 valmiit. Alaraajan uudesta lähdeversiosta syntyi tavu tavulta sama malli; vartalomallissa vain pieniä geometriaeroja, solmunimet ennallaan. Suonet simplifioidaan virheellä 0,05 % (0,2 % pilkkoi ohuet laskimot palasiksi). Mallikoot: alaraaja 2,05 → 3,09 Mt, yläraaja 1,65 → 2,66 Mt; latausaikaa ei mitattu oikealla laitteella. Yläraajan uudelleenajo paljasti, että extract-upper-limb.mjs siirsi kalvot Muscles-ryhmään S12.6:n jälkeen; korjattu, ja rannekanavan pidäke on nyt Fascia-ryhmässä kuten alaraajan pidäkkeet. Löydös: kehityspalvelimella (React StrictMode) anatomianäkymä jää tyhjäksi myös mainilla, tuotantobuildissa ei; syy todennäköisesti Viewer.tsx:n useMemo, joka siirtää mallien solmut uuteen juureen ja ajetaan StrictModessa kahdesti.",
       "stories": [
         {
           "id": "S14.1",
@@ -998,7 +1017,7 @@
           "i_want": "päivittää alaraaja- ja vartalomallin uusimpiin lähdeversioihin",
           "so_that": "verisuonet poimitaan samasta versiosta kuin muu malli",
           "effort": "M",
-          "status": "todo",
+          "status": "done",
           "acceptance_criteria": [
             "ATTRIBUTION.md:ssä on uusien versioiden Last-Modified-päivät ja tarkistussummat",
             "Datatestit varmistavat, että lihasdatan ja rakenteiden solmunimet löytyvät uusista malleista; muuttuneet nimet päivitetään"
@@ -1013,7 +1032,7 @@
           "i_want": "raajamalleihin valtimot ja laskimot lähdemallien Arteries- ja Veins-ryhmistä",
           "so_that": "verisuonikerroksella on sisältöä",
           "effort": "L",
-          "status": "todo",
+          "status": "done",
           "acceptance_criteria": [
             "extract-lower-limb.mjs ja extract-upper-limb.mjs säilyttävät suonet omassa Vessels-ryhmässään, solmunimet muuttumattomina",
             "Valtimoilla ja laskimoilla on omat tasaiset materiaalinsa (valtimo punainen, laskimo sininen), jotka erottuvat lihaksista ja korostusväreistä",
@@ -1032,7 +1051,7 @@
           "i_want": "näyttää ja piilottaa verisuonet kerrosvalitsimesta",
           "so_that": "näen suonten kulun lihasten ja luiden suhteen",
           "effort": "M",
-          "status": "todo",
+          "status": "done",
           "acceptance_criteria": [
             "Kerrosvalitsimessa on Verisuonet-kerros, joka on oletuksena pois päältä",
             "Kuorinta zoomaamalla (S12.3) toimii suonten kanssa",

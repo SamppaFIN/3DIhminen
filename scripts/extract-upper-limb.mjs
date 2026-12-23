@@ -1,9 +1,9 @@
-// Builds public/models/upper-limb.glb (arm and hand) from the Open3DModel upper limb GLB.
+// Builds public/models/upper-limb.glb (arm and hand, with their vessels) from the Open3DModel upper limb GLB.
 // Usage: node scripts/extract-upper-limb.mjs <path/to/upper-limb.glb>
 // Source and licence: public/models/ATTRIBUTION.md
 
 import { readFileSync } from 'node:fs'
-import { applyFlatMaterials, readSource, writeCompressed } from './model-utils.mjs'
+import { applyFlatMaterials, readSource, simplifyVessels, writeCompressed } from './model-utils.mjs'
 
 const OUTPUT = 'public/models/upper-limb.glb'
 
@@ -11,12 +11,16 @@ const OUTPUT = 'public/models/upper-limb.glb'
 // The limb's muscle and bone groups are merged into "Muscles" and "Bones", the names the app uses.
 // The fascia sheets, septa, membranes, retinacula and fibrous sheaths of the "capsules, ligaments,
 // fasciae" groups go into "Fascia" (the tendon-and-fascia layer); capsules and ligaments are left out.
+// The arteries and veins of all regions go into "Vessels" (the vessel layer), except the
+// brachiocephalic trunk, which only the right side has: the app mirrors the right side to the left.
 // The trunk's bones are left out: the lower-limb model already has the lumbar spine and sacrum,
 // and the rest of the trunk comes with phase C.
 const REGIONS = ['Pectoral girdle', 'Arm', 'Forearm', 'Hand and wrist']
 const MUSCLE_GROUPS = new Set(REGIONS.map((r) => `${r} - muscles`))
 const BONE_GROUPS = new Set(REGIONS.map((r) => `${r} - bones`))
 const FASCIA_GROUPS = new Set(REGIONS.map((r) => `${r} - capsules, ligaments, fasciae`))
+const VESSEL_GROUP = / - (arteries|veins)$/
+const NOT_MIRRORED = new Set(['Brachiocephalic artery.r'])
 const FASCIA_NAME = /fascia|intermuscular septum|interosseous membrane|retinaculum|intertendinous|fibrous sheath/i
 // Overlay copies of muscle parts (about 1 mm off the parent muscle) and synovial sheaths.
 const SKIP_MATERIALS = new Set(['Overlays.001', 'sheathmat'])
@@ -36,7 +40,8 @@ const sourceGroups = scene.listChildren()
 const muscles = doc.createNode('Muscles')
 const bones = doc.createNode('Bones')
 const fascia = doc.createNode('Fascia')
-scene.addChild(muscles).addChild(bones).addChild(fascia)
+const vessels = doc.createNode('Vessels')
+scene.addChild(muscles).addChild(bones).addChild(fascia).addChild(vessels)
 
 const skipped = (node) =>
   node.getMesh()?.listPrimitives().some((p) => SKIP_MATERIALS.has(p.getMaterial()?.getName() ?? '')) ?? false
@@ -44,15 +49,19 @@ const skipped = (node) =>
 for (const group of sourceGroups) {
   const name = group.getName()
   for (const node of group.listChildren()) {
-    const target = EXTRA.has(node.getName())
-      ? muscles
-      : MUSCLE_GROUPS.has(name) && !skipped(node)
-        ? muscles
-        : BONE_GROUPS.has(name)
-          ? bones
-          : FASCIA_GROUPS.has(name) && FASCIA_NAME.test(node.getName()) && !skipped(node)
-            ? fascia
-            : null
+    // Fascia first: structures.json also describes the fascia, which must stay in its own group.
+    const target =
+      FASCIA_GROUPS.has(name) && FASCIA_NAME.test(node.getName()) && !skipped(node)
+        ? fascia
+        : EXTRA.has(node.getName())
+          ? muscles
+          : MUSCLE_GROUPS.has(name) && !skipped(node)
+            ? muscles
+            : BONE_GROUPS.has(name)
+              ? bones
+              : VESSEL_GROUP.test(name) && !NOT_MIRRORED.has(node.getName()) && !skipped(node)
+                ? vessels
+                : null
     group.removeChild(node)
     if (target) target.addChild(node)
     else node.dispose()
@@ -63,4 +72,5 @@ for (const group of sourceGroups) {
 // the data tests check that each one exists in some model.
 
 applyFlatMaterials(doc, TENDON_NAME)
+await simplifyVessels(doc)
 await writeCompressed(io, doc, OUTPUT)

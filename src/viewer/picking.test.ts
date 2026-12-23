@@ -26,6 +26,17 @@ describe('pickSurface', () => {
     expect(pickSurface(camera, root, { x: 258, y: 200 }, size)?.object).toBe(box)
   })
 
+  it('goes through vessels to the surface behind them', () => {
+    const { camera, root, box, size } = setup()
+    const vessel = new Mesh(new BoxGeometry(0.2, 2, 0.2))
+    vessel.position.z = 1
+    const vessels = new Group().add(vessel)
+    vessels.userData.name = 'Vessels'
+    root.add(vessels)
+    root.updateMatrixWorld(true)
+    expect(pickSurface(camera, root, { x: 200, y: 200 }, size)?.object).toBe(box)
+  })
+
   it('returns nothing when the pointer is far from any surface', () => {
     const { camera, root, size } = setup()
     expect(pickSurface(camera, root, { x: 270, y: 200 }, size)).toBeUndefined()

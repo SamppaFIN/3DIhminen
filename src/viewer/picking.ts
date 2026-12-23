@@ -6,6 +6,13 @@ const SNAP_SAMPLES = 8
 
 type Size = { width: number; height: number }
 
+// Pain is picked on muscles, tendons and bones: a tap on a vessel goes to what lies behind it.
+// Zoom peeling (LayerPeel.tsx) likewise looks past the vessels.
+export function inVessels(object: Object3D | null): boolean {
+  for (let node = object; node; node = node.parent) if (node.userData.name === 'Vessels') return true
+  return false
+}
+
 export function pickSurface(
   camera: Camera,
   root: Object3D,
@@ -16,7 +23,7 @@ export function pickSurface(
   const ndc = new Vector2()
   const cast = (x: number, y: number) => {
     raycaster.setFromCamera(ndc.set((x / size.width) * 2 - 1, -(y / size.height) * 2 + 1), camera)
-    return raycaster.intersectObject(root, true)[0]
+    return raycaster.intersectObject(root, true).find((hit) => !inVessels(hit.object))
   }
 
   const direct = cast(pixel.x, pixel.y)

@@ -10,9 +10,9 @@ This folder holds six adapted models, all licensed CC BY-SA 4.0 (see `LICENSE.md
 
 - Model page: https://anatomytool.org/node/63936 (version July 2025)
 - Downloaded file: https://caskanatomy.info/open3dmodelfiles/lower-limb/lower-limb-glb.zip
-  - Last-Modified: 2026-10-14, downloaded 2026-10-20
-  - SHA-256 (zip): `190df02d66d64b2d9dd777b1ae2d2de574449a91eba3e71f56cc6cac5ce01d25`
-  - SHA-256 (lower-limb.glb inside the zip): `a0eacca79c3777473632e9e64c09e2bba6a62a5cf3609db0c18e5c670bafa5d8`
+  - Last-Modified: 2026-10-20, downloaded 2026-12-23
+  - SHA-256 (zip): `d989a6f076054ada639f597a0d21764e7e7b165a008f73493b5c803af826d7f0`
+  - SHA-256 (lower-limb.glb inside the zip): `5ecb1ef4c07a2f6aa17021ee6f6d0bb0587595821467ec8c6a14f24ee1091173`
 
 The Open3D model is based on Z-Anatomy ("Z-Anatomy – The libre 3D atlas of anatomy", CC BY-SA 4.0), which is based on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 JP at the time of derivation; now CC BY 4.0).
 
@@ -20,9 +20,10 @@ The Open3D model is based on Z-Anatomy ("Z-Anatomy – The libre 3D atlas of ana
 
 `lower-limb.glb` was produced with `scripts/extract-lower-limb.mjs`:
 
-1. Kept the muscles, tendons and bones of the right lower limb, and, in a Fascia group of their own, the fasciae, intermuscular septa and retinacula of the source's Fascia group (e.g. the fascia lata and the iliotibial tract). Nerves, vessels, ligaments, cartilage and bursae were removed.
-2. Removed all textures and replaced the materials with four flat materials (muscle, tendon, bone, and a see-through fascia material for the sheets that wrap the limb). The source textures are based on "Thoracic walls" by Claudia Krebs et al., UBC, licensed CC BY-NC-SA 4.0, so they are not included.
-3. Re-encoded the geometry with meshopt compression instead of Draco.
+1. Kept the muscles, tendons and bones of the right lower limb, and, in a Fascia group of their own, the fasciae, intermuscular septa and retinacula of the source's Fascia group (e.g. the fascia lata and the iliotibial tract). Merged the source's Arteries and Veins groups into a Vessels group. Nerves, ligaments, cartilage and bursae were removed.
+2. Removed all textures and replaced the materials with six flat materials (muscle, tendon, bone, artery, vein, and a see-through fascia material for the sheets that wrap the limb). The source textures are based on "Thoracic walls" by Claudia Krebs et al., UBC, licensed CC BY-NC-SA 4.0, so they are not included.
+3. Simplified the vessels with meshoptimizer (error 0.05 % of each mesh's size).
+4. Re-encoded the geometry with meshopt compression instead of Draco.
 
 Node names are unchanged from the source.
 
@@ -44,10 +45,11 @@ Like the lower limb, the Open3D model is based on Z-Anatomy and BodyParts3D.
 
 `upper-limb.glb` was produced with `scripts/extract-upper-limb.mjs`:
 
-1. Kept the muscles, tendons and bones of the right pectoral girdle, arm, forearm and hand, the connective-tissue structures listed in `src/data/structures.json`, and, in a Fascia group of their own, the fasciae, intermuscular septa, interosseous membrane, extensor retinaculum, fibrous sheaths and the intertendinous connections of the extensor digitorum from the source's capsule, ligament and fascia groups. Nerves, vessels, ligaments, cartilage, synovial sheaths and bursae, the bones of the back, and the overlay copies of muscle parts were removed.
-2. Merged the source's region groups ("Arm - muscles", "Forearm - bones", ...) into three groups, "Muscles", "Bones" and "Fascia".
-3. Removed all textures and replaced the materials with four flat materials (muscle, tendon, bone, and a see-through fascia material for the sheets that wrap the limb).
-4. Re-encoded the geometry with meshopt compression instead of Draco.
+1. Kept the muscles, tendons and bones of the right pectoral girdle, arm, forearm and hand, the connective-tissue structures listed in `src/data/structures.json`, and, in a Fascia group of their own, the fasciae, intermuscular septa, interosseous membrane, extensor retinaculum, fibrous sheaths and the intertendinous connections of the extensor digitorum from the source's capsule, ligament and fascia groups, and the arteries and veins of all regions except the brachiocephalic trunk (the app mirrors the right side to the left, and the left side has no brachiocephalic trunk). Nerves, ligaments, cartilage, synovial sheaths and bursae, the bones of the back, and the overlay copies of muscle parts were removed.
+2. Merged the source's region groups ("Arm - muscles", "Forearm - bones", "Hand and wrist - arteries", ...) into four groups, "Muscles", "Bones", "Fascia" and "Vessels".
+3. Removed all textures and replaced the materials with six flat materials (muscle, tendon, bone, artery, vein, and a see-through fascia material for the sheets that wrap the limb).
+4. Simplified the vessels with meshoptimizer (error 0.05 % of each mesh's size).
+5. Re-encoded the geometry with meshopt compression instead of Draco.
 
 Node names are unchanged from the source.
 
@@ -59,8 +61,8 @@ Node names are unchanged from the source.
 
 - Model page: https://anatomytool.org/content/open3dmodel-muscles-thorax-abdomen-and-back-english-labels (version March 2026)
 - Downloaded file: https://caskanatomy.info/open3dviewer/3dmodels/muscles-thorax-abdomen/muscles-thorax-abdomen.glb
-  - Last-Modified: 2026-03-18, downloaded 2026-10-05
-  - SHA-256: `ece35da4cf9b28315b71f5077e010fac84baa50e792b9ba5277d972accb49f1b`
+  - Last-Modified: 2026-12-11, downloaded 2026-12-23
+  - SHA-256: `5fdde23c0bcdf6bab85fef4a66179931ffaf77b125d9af95736aa918501d332d`
 
 Like the limb models, the Open3D model is based on Z-Anatomy and BodyParts3D.
 

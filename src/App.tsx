@@ -34,8 +34,10 @@ const LAYER_LABELS: Record<Layer, [string, string]> = {
   superficial: ['Pinnalliset', ' lihakset'],
   deep: ['Syvät', ' lihakset'],
   connective: ['Jänteet', ' ja kalvot'],
+  vessels: ['Verisuonet', ''],
 }
-const ALL_LAYERS: LayerVisibility = { superficial: true, deep: true, connective: true }
+// The vessels are shown only when asked for.
+const DEFAULT_LAYERS: LayerVisibility = { superficial: true, deep: true, connective: true, vessels: false }
 
 // pain: results for a pain point. chain: one distant source's chain for that pain point.
 // muscle: a muscle's info. structure: a tendon's or fascia's info.
@@ -67,7 +69,7 @@ function backLabel(previous: NonNullable<Selection>): string {
 }
 
 function App() {
-  const [layers, setLayers] = useState<LayerVisibility>(ALL_LAYERS)
+  const [layers, setLayers] = useState<LayerVisibility>(DEFAULT_LAYERS)
   const [resetKey, setResetKey] = useState(0)
   const [selection, setSelection] = useState<Selection>(null)
   // Earlier selections, so the panel can go back from a muscle to the previous view.
@@ -212,7 +214,7 @@ function App() {
   const handlePick = useCallback((picked: PainPoint) => {
     setHistory([])
     // Every layer is shown, so no source hides in a hidden or peeled layer.
-    setLayers(ALL_LAYERS)
+    setLayers(DEFAULT_LAYERS)
     setSide(sideOfPoint(picked.point))
     select({ kind: 'pain', pain: picked })
   }, [select])

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { accumulate, peelNext, prunePeeled, restoreAll, restoreNext } from './peel'
 
-const ALL = { superficial: true, deep: true, connective: true }
+const ALL = { superficial: true, deep: true, connective: true, vessels: false }
 
 describe('accumulate', () => {
   it('fills a step from several moves in one direction', () => {
@@ -22,7 +22,7 @@ describe('peelNext and restoreNext', () => {
     const second = peelNext(first.stack, first.layers, 0.4)!
     expect(second.layers).toEqual({ ...ALL, superficial: false, deep: false })
     const third = peelNext(second.stack, second.layers, 0.3)!
-    expect(third.layers).toEqual({ superficial: false, deep: false, connective: false })
+    expect(third.layers).toEqual({ superficial: false, deep: false, connective: false, vessels: false })
     expect(peelNext(third.stack, third.layers, 0.2)).toBeNull()
 
     const back = restoreNext(third.stack, third.layers)!
@@ -58,6 +58,6 @@ describe('peelNext and restoreNext', () => {
       { layer: 'superficial' as const, distance: 0.5 },
       { layer: 'deep' as const, distance: 0.4 },
     ]
-    expect(restoreAll(stack, { superficial: false, deep: false, connective: false })).toEqual({ ...ALL, connective: false })
+    expect(restoreAll(stack, { superficial: false, deep: false, connective: false, vessels: false })).toEqual({ ...ALL, connective: false })
   })
 })
