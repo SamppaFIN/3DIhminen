@@ -81,7 +81,7 @@ Kuvauksia ei vielä ole: TA2 nimeää suonet mutta ei kuvaa niiden kulkua.
 
 Mallien `Nerves`- ja `Ligaments`-ryhmien rakenteet samassa muodossa kuin verisuonet (skeema `schema/layer-part.schema.json` on kaikille kolmelle yhteinen), jotta ne voi valita hausta tai napauttamalla (S15.3). `ligaments.json` sisältää myös nivelkapselit, kierukat, limapussit ja jännetupet. Latinankieliset termit ovat TA2:n osista Part V, Caput XIV (hermot), Part II, Caput III (nivelet) ja Part II, Caput IV (limapussit ja jännetupet). Kolmen tiedoston id:t ja `meshes`-nimet ovat yhteisessä nimiavaruudessa, koska sovellus etsii napautetun rakenteen niistä kaikista (datatesti valvoo).
 
-Hermojuurille (L1–S5, C5–T1), nivelkapseleille ja muille rakenteille, joille TA2:ssa ei ole omaa termiä, `name.la` puuttuu ja lähde on malli. Jos mallin osa kattaa useamman TA2-termin (esim. luuväliset ja takimmaiset risti-suoliluusiteet), latina puuttuu, ettei yhtä termiä esitetä koko osan nimenä.
+Raajojen rakenteet ovat raajamalleista, vartalon, pään ja kaulan rakenteet `nerves-ligaments.glb`-mallista (Z-Anatomy); saman rakenteen osat eri malleissa ovat samassa tietueessa (esim. sympaattinen hermorunko). Hermojuurille (L1–S5, C5–T1), nivelkapseleille ja muille rakenteille, joille TA2:ssa ei ole omaa termiä, `name.la` puuttuu ja lähde on malli. Jos mallin osa kattaa useamman TA2-termin (esim. luuväliset ja takimmaiset risti-suoliluusiteet), latina puuttuu, ettei yhtä termiä esitetä koko osan nimenä.
 
 ## Kytkös (`connections.json`)
 

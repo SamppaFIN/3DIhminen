@@ -135,6 +135,23 @@ The same Z-Anatomy file as `head-neck.glb` above (same repository, commit and ch
 
 Object names are unchanged from the source.
 
+## nerves-ligaments.glb
+
+### Source
+
+The same Z-Anatomy file as `head-neck.glb` above (same repository, commit and checksums).
+
+### Changes made
+
+`nerves-ligaments.glb`, the nerves and ligaments of the trunk, head and neck, was produced in two steps: `scripts/export-nerves-ligaments.py` (Blender 4.5) exported them to glTF without materials, and `scripts/extract-nerves-ligaments.mjs` built the final file:
+
+1. Drew the nerves, which are curves in the source, with less detail (as for `vessels.glb`) and turned them into meshes.
+2. Kept both sides of the cranial nerves, the accessory, intercostal, iliohypogastric and ilio-inguinal nerves, the sympathetic trunk with its ganglia and nerves, and the spinal ganglia, and the joints of the vertebral column, the thorax and the skull (intervertebral discs, longitudinal, flaval, interspinous, supraspinous, intertransverse and nuchal ligaments, the intercostal membranes, the costovertebral ligaments and the temporomandibular joint). Removed the brachial and lumbosacral plexuses and the limb joints, which the limb models above have, the parts the lower-limb model has under its own names (the iliohypogastric and ilio-inguinal nerves and the intercornual ligaments), and the vestibulocochlear nerve and its branches, which lie in the inner ear (see `head-neck.glb`).
+3. Merged the objects into two groups, "Nerves" and "Ligaments", and aligned them to the Open3D models as for `head-neck.glb`.
+4. Replaced the materials with two flat materials (nerve and ligament), simplified the geometry with meshoptimizer (error 0.05 % for the nerves and 0.5 % for the ligaments) and encoded it with meshopt compression.
+
+Object names are unchanged from the source.
+
 ## attachments.glb
 
 ### Source

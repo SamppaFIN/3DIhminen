@@ -182,8 +182,8 @@ describe('3D model', () => {
   it('every vessel, nerve and ligament in the models has a record, so it can be opened', () => {
     const layers = [
       { records: vessels, models: ['lower-limb', 'upper-limb', 'vessels'], group: 'Vessels' },
-      { records: nerves, models: ['lower-limb', 'upper-limb'], group: 'Nerves' },
-      { records: ligaments, models: ['lower-limb', 'upper-limb'], group: 'Ligaments' },
+      { records: nerves, models: ['lower-limb', 'upper-limb', 'nerves-ligaments'], group: 'Nerves' },
+      { records: ligaments, models: ['lower-limb', 'upper-limb', 'nerves-ligaments'], group: 'Ligaments' },
     ]
     for (const { records, models, group } of layers) {
       const recorded = new Set(records.flatMap((r) => r.meshes))

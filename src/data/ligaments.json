@@ -1360,5 +1360,401 @@
     "meshes": ["Supraserratus bursa.r"],
     "name": { "fi": "etummaisen sahalihaksen päällinen limapussi" },
     "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "pterygospinous_ligament",
+    "meshes": ["Pterygospinous ligament.l", "Pterygospinous ligament.r"],
+    "name": { "fi": "siipilisäke-okaside", "la": "Ligamentum pterygospinale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "sphenomandibular_ligament",
+    "meshes": ["Sphenomandibular ligament.l", "Sphenomandibular ligament.r"],
+    "name": { "fi": "kiilaluu-alaleukaside", "la": "Ligamentum sphenomandibulare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "stylohyoid_ligament",
+    "meshes": ["Stylohyoid ligament.l", "Stylohyoid ligament.r"],
+    "name": { "fi": "puikkolisäke-kieliluuside", "la": "Ligamentum stylohyoideum" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "stylomandibular_ligament",
+    "meshes": ["Stylomandibular ligament.l", "Stylomandibular ligament.r"],
+    "name": { "fi": "puikkolisäke-alaleukaside", "la": "Ligamentum stylomandibulare" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "articular_capsule_of_temporomandibular_joint",
+    "meshes": ["Articular capsule of temporomandibular joint.l", "Articular capsule of temporomandibular joint.r"],
+    "name": { "fi": "leukanivelen nivelkapseli" },
+    "sources": ["z-anatomy"]
+  },
+  {
+    "id": "articular_disc_of_temporomandibular_joint",
+    "meshes": ["Articular disc of temporomandibular joint.l", "Articular disc of temporomandibular joint.r"],
+    "name": { "fi": "leukanivelen välilevy", "la": "Discus articulationis temporomandibularis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "lateral_temporomandibular_ligament",
+    "meshes": ["Lateral temporomandibular ligament.l", "Lateral temporomandibular ligament.r"],
+    "name": { "fi": "leukanivelen ulompi side", "la": "Ligamentum temporomandibulare laterale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_c2_c3",
+    "meshes": ["Intervertebral disc C2-C3"],
+    "name": { "fi": "nikamavälilevy C2–C3", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_c3_c4",
+    "meshes": ["Intervertebral disc C3-C4"],
+    "name": { "fi": "nikamavälilevy C3–C4", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_c4_c5",
+    "meshes": ["Intervertebral disc C4-C5"],
+    "name": { "fi": "nikamavälilevy C4–C5", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_c5_c6",
+    "meshes": ["Intervertebral disc C5-C6"],
+    "name": { "fi": "nikamavälilevy C5–C6", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_c6_c7",
+    "meshes": ["Intervertebral disc C6-C7"],
+    "name": { "fi": "nikamavälilevy C6–C7", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_c7_t1",
+    "meshes": ["Intervertebral disc C7-T1"],
+    "name": { "fi": "nikamavälilevy C7–T1", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_l1_l2",
+    "meshes": ["Intervertebral disc L1-L2"],
+    "name": { "fi": "nikamavälilevy L1–L2", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_l2_l3",
+    "meshes": ["Intervertebral disc L2-L3"],
+    "name": { "fi": "nikamavälilevy L2–L3", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_l3_l4",
+    "meshes": ["Intervertebral disc L3-L4"],
+    "name": { "fi": "nikamavälilevy L3–L4", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_l4_l5",
+    "meshes": ["Intervertebral disc L4-L5"],
+    "name": { "fi": "nikamavälilevy L4–L5", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_l5_s1",
+    "meshes": ["Intervertebral disc L5-S1"],
+    "name": { "fi": "nikamavälilevy L5–S1", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t1_t2",
+    "meshes": ["Intervertebral disc T1-T2"],
+    "name": { "fi": "nikamavälilevy T1–T2", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t10_t11",
+    "meshes": ["Intervertebral disc T10-T11"],
+    "name": { "fi": "nikamavälilevy T10–T11", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t11_t12",
+    "meshes": ["Intervertebral disc T11-T12"],
+    "name": { "fi": "nikamavälilevy T11–T12", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t12_l1",
+    "meshes": ["Intervertebral disc T12-L1"],
+    "name": { "fi": "nikamavälilevy T12–L1", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t2_t3",
+    "meshes": ["Intervertebral disc T2-T3"],
+    "name": { "fi": "nikamavälilevy T2–T3", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t3_t4",
+    "meshes": ["Intervertebral disc T3-T4"],
+    "name": { "fi": "nikamavälilevy T3–T4", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t4_t5",
+    "meshes": ["Intervertebral disc T4-T5"],
+    "name": { "fi": "nikamavälilevy T4–T5", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t5_t6",
+    "meshes": ["Intervertebral disc T5-T6"],
+    "name": { "fi": "nikamavälilevy T5–T6", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t6_t7",
+    "meshes": ["Intervertebral disc T6-T7"],
+    "name": { "fi": "nikamavälilevy T6–T7", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t7_t8",
+    "meshes": ["Intervertebral disc T7-T8"],
+    "name": { "fi": "nikamavälilevy T7–T8", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t8_t9",
+    "meshes": ["Intervertebral disc T8-T9"],
+    "name": { "fi": "nikamavälilevy T8–T9", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intervertebral_disc_t9_t10",
+    "meshes": ["Intervertebral disc T9-T10"],
+    "name": { "fi": "nikamavälilevy T9–T10", "la": "Discus intervertebralis" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_c2_c3",
+    "meshes": ["Nucleus pulposus C2-C3"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma C2–C3", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_c3_c4",
+    "meshes": ["Nucleus pulposus C3-C4"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma C3–C4", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_c4_c5",
+    "meshes": ["Nucleus pulposus C4-C5"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma C4–C5", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_c5_c6",
+    "meshes": ["Nucleus pulposus C5-C6"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma C5–C6", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_c6_c7",
+    "meshes": ["Nucleus pulposus C6-C7"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma C6–C7", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_c7_t1",
+    "meshes": ["Nucleus pulposus C7-T1"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma C7–T1", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_l1_l2",
+    "meshes": ["Nucleus pulposus L1-L2"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma L1–L2", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_l2_l3",
+    "meshes": ["Nucleus pulposus L2-L3"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma L2–L3", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_l3_l4",
+    "meshes": ["Nucleus pulposus L3-L4"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma L3–L4", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_l4_l5",
+    "meshes": ["Nucleus pulposus L4-L5"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma L4–L5", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_l5_s1",
+    "meshes": ["Nucleus pulposus L5-S1"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma L5–S1", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t1_t2",
+    "meshes": ["Nucleus pulposus T1-T2"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T1–T2", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t10_t11",
+    "meshes": ["Nucleus pulposus T10-T11"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T10–T11", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t11_t12",
+    "meshes": ["Nucleus pulposus T11-T12"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T11–T12", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t12_l1",
+    "meshes": ["Nucleus pulposus T12-L1"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T12–L1", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t2_t3",
+    "meshes": ["Nucleus pulposus T2-T3"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T2–T3", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t3_t4",
+    "meshes": ["Nucleus pulposus T3-T4"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T3–T4", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t4_t5",
+    "meshes": ["Nucleus pulposus T4-T5"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T4–T5", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t5_t6",
+    "meshes": ["Nucleus pulposus T5-T6"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T5–T6", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t6_t7",
+    "meshes": ["Nucleus pulposus T6-T7"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T6–T7", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t7_t8",
+    "meshes": ["Nucleus pulposus T7-T8"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T7–T8", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t8_t9",
+    "meshes": ["Nucleus pulposus T8-T9"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T8–T9", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nucleus_pulposus_t9_t10",
+    "meshes": ["Nucleus pulposus T9-T10"],
+    "name": { "fi": "nikamavälilevyn hyytelömäinen tuma T9–T10", "la": "Nucleus pulposus" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "sacrococcygeal_symphysis",
+    "meshes": ["Sacrococcygeal symphysis"],
+    "name": { "fi": "risti-häntäluuliitos", "la": "Junctura sacrococcygea" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "anterior_longitudinal_ligament",
+    "meshes": ["Anterior longitudinal ligament"],
+    "name": { "fi": "etummainen pitkittäisside", "la": "Ligamentum longitudinale anterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "interspinous_ligaments",
+    "meshes": ["Interspinous ligaments"],
+    "name": { "fi": "okalisäkkeiden väliset siteet", "la": "Ligamenta interspinalia" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intertransverse_ligaments",
+    "meshes": ["Intertransverse ligaments.l", "Intertransverse ligaments.r"],
+    "name": { "fi": "poikkihaarakkeiden väliset siteet", "la": "Ligamenta intertransversaria" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "ligamenta_flava",
+    "meshes": ["Ligamenta flava"],
+    "name": { "fi": "keltaiset siteet", "la": "Ligamenta flava" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "nuchal_ligament",
+    "meshes": ["Nuchal ligament"],
+    "name": { "fi": "niskaside", "la": "Ligamentum nuchae" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "posterior_longitudinal_ligament",
+    "meshes": ["Posterior longitudinal ligament"],
+    "name": { "fi": "takimmainen pitkittäisside", "la": "Ligamentum longitudinale posterius" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "supraspinous_ligament",
+    "meshes": ["Supraspinous ligament"],
+    "name": { "fi": "okalisäkkeiden päällinen side", "la": "Ligamentum supraspinale" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "external_intercostal_membrane",
+    "meshes": ["External intercostal membrane.l", "External intercostal membrane.r"],
+    "name": { "fi": "ulompi kylkivälikalvo", "la": "Membrana intercostalis externa" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "internal_intercostal_membrane",
+    "meshes": ["Internal intercostal membrane.l", "Internal intercostal membrane.r"],
+    "name": { "fi": "sisempi kylkivälikalvo", "la": "Membrana intercostalis interna" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "costotransverse_ligament",
+    "meshes": ["Costotransverse ligament.l", "Costotransverse ligament.r"],
+    "name": { "fi": "kylkiluu-poikkihaarakeside", "la": "Ligamentum costotransversarium" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "intra_articular_ligament_of_head_of_rib",
+    "meshes": ["Intra-articular ligament of head of rib", "Intra-articular ligament of head of rib.r"],
+    "name": { "fi": "kylkiluun pään nivelensisäinen side", "la": "Ligamentum intraarticulare capitis costae" },
+    "sources": ["fipat-ta2-joints"]
+  },
+  {
+    "id": "radiate_ligament_of_head_of_rib",
+    "meshes": ["Radiate ligament of head of rib.l", "Radiate ligament of head of rib.r"],
+    "name": { "fi": "kylkiluun pään säteittäinen side", "la": "Ligamentum radiatum capitis costae" },
+    "sources": ["fipat-ta2-joints"]
   }
 ]

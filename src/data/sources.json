@@ -340,5 +340,11 @@
     "label": "Open3D-malli: yläraaja",
     "citation": "Open3D project, Kooloos J, Lee E ym. Open3DModel – Upper limb – English labels. Anatomytool, versio heinäkuu 2025. Rakenteen nimi mallin englanninkielisestä nimestä; TA2:ssa ei ole sille termiä.",
     "url": "https://anatomytool.org/content/open3dmodel-upper-limb-english-labels"
+  },
+  {
+    "id": "z-anatomy",
+    "label": "Z-Anatomy-malli",
+    "citation": "Kervyn G, Zielinski M ym. Z-Anatomy – The libre 3D atlas of anatomy. GitHub Z-Anatomy/Models-of-human-anatomy, commit ded1a55. Rakenteen nimi mallin englanninkielisestä nimestä; TA2:ssa ei ole sille termiä.",
+    "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy"
   }
 ]

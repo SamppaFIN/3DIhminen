@@ -373,7 +373,7 @@
   },
   {
     "id": "sympathetic_trunk",
-    "meshes": ["Sympathic trunk.r"],
+    "meshes": ["Sympathic trunk.r", "Sympathetic trunk.l", "Sympathetic trunk.r"],
     "name": { "fi": "sympaattinen hermorunko", "la": "Truncus sympathicus" },
     "sources": ["fipat-ta2-nervous"]
   },
@@ -682,5 +682,173 @@
     "meshes": ["T1 root.r"],
     "name": { "fi": "T1-hermojuuri" },
     "sources": ["open3d-upper-limb"]
+  },
+  {
+    "id": "sympathetic_nerves",
+    "meshes": ["Sympathetic nerves.l", "Sympathetic nerves.r"],
+    "name": { "fi": "sympaattiset hermot" },
+    "sources": ["z-anatomy"]
+  },
+  {
+    "id": "ganglia_of_sympathetic_trunk",
+    "meshes": ["Ganglia of sympathetic trunk.l", "Ganglia of sympathetic trunk.r"],
+    "name": { "fi": "sympaattisen hermorungon hermosolmut", "la": "Ganglia trunci sympathici" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "abducens_nerve_vi",
+    "meshes": ["Abducens nerve (VI).l", "Abducens nerve (VI).r"],
+    "name": { "fi": "loitontajahermo (VI)", "la": "Nervus abducens" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "chorda_tympani",
+    "meshes": ["Chorda tympani.l", "Chorda tympani.r"],
+    "name": { "fi": "rumpujänne", "la": "Chorda tympani" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "facial_nerve_vii",
+    "meshes": ["Facial nerve (VII).l", "Facial nerve (VII).r"],
+    "name": { "fi": "kasvohermo (VII)", "la": "Nervus facialis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "glossopharyngeal_nerve_ix",
+    "meshes": ["Glossopharyngeal nerve (IX).l", "Glossopharyngeal nerve (IX).r"],
+    "name": { "fi": "kieli-kitahermo (IX)", "la": "Nervus glossopharyngeus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "hypoglossal_nerve_xii",
+    "meshes": ["Hypoglossal nerve (XII).l", "Hypoglossal nerve (XII).r"],
+    "name": { "fi": "kielenalainen hermo (XII)", "la": "Nervus hypoglossus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "oculomotor_nerve_iii",
+    "meshes": ["Oculomotor nerve (III).l", "Oculomotor nerve (III).r"],
+    "name": { "fi": "silmän liikehermo (III)", "la": "Nervus oculomotorius" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "olfactory_nerve_i",
+    "meshes": ["Olfactory nerve (I).l", "Olfactory nerve (I).r"],
+    "name": { "fi": "hajuhermo (I)", "la": "Nervus olfactorius" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "optic_nerve_ii",
+    "meshes": ["Optic nerve (II).l", "Optic nerve (II).r"],
+    "name": { "fi": "näköhermo (II)", "la": "Nervus opticus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "meningeal_branch_of_maxillary_nerve",
+    "meshes": ["Meningeal branch of maxillary nerve.l", "Meningeal branch of maxillary nerve.r"],
+    "name": { "fi": "yläleukahermon aivokalvohaara", "la": "Ramus meningeus nervi maxillaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "maxillary_nerve",
+    "meshes": ["Maxillary nerve.l", "Maxillary nerve.r"],
+    "name": { "fi": "yläleukahermo", "la": "Nervus maxillaris" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "motor_root_of_trigeminal_nerve",
+    "meshes": ["Motor root of trigeminal nerve.l", "Motor root of trigeminal nerve.r"],
+    "name": { "fi": "kolmoishermon liikejuuri", "la": "Radix motoria nervi trigemini" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "ophthalmic_nerve",
+    "meshes": ["Ophthalmic nerve.l", "Ophthalmic nerve.r"],
+    "name": { "fi": "silmähermo", "la": "Nervus ophthalmicus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "sensory_root_of_trigeminal_nerve",
+    "meshes": ["Sensory root of trigeminal nerve.l", "Sensory root of trigeminal nerve.r"],
+    "name": { "fi": "kolmoishermon tuntojuuri", "la": "Radix sensoria nervi trigemini" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "trigeminal_nerve_v",
+    "meshes": ["Trigeminal nerve (V).l", "Trigeminal nerve (V).r"],
+    "name": { "fi": "kolmoishermo (V)", "la": "Nervus trigeminus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "buccal_nerve",
+    "meshes": ["Buccal nerve.l", "Buccal nerve.r"],
+    "name": { "fi": "poskihermo", "la": "Nervus buccalis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "anterior_division_of_mandibular_nerve",
+    "meshes": ["Anterior division of mandibular nerve.l", "Anterior division of mandibular nerve.r"],
+    "name": { "fi": "alaleukahermon etummainen osa", "la": "Divisio anterior nervi mandibularis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "mental_nerve",
+    "meshes": ["Mental nerve.l", "Mental nerve.r"],
+    "name": { "fi": "leukahermo", "la": "Nervus mentalis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "nerve_to_mylohyoid_muscle",
+    "meshes": ["Nerve to mylohyoid muscle.l", "Nerve to mylohyoid muscle.r"],
+    "name": { "fi": "leukaluu-kieliluulihaksen hermo", "la": "Nervus mylohyoideus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "inferior_alveolar_nerve",
+    "meshes": ["Inferior alveolar nerve.l", "Inferior alveolar nerve.r"],
+    "name": { "fi": "alempi hammashermo", "la": "Nervus alveolaris inferior" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "lingual_nerve",
+    "meshes": ["Lingual nerve.l", "Lingual nerve.r"],
+    "name": { "fi": "kielihermo", "la": "Nervus lingualis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "posterior_division_of_mandibular_nerve",
+    "meshes": ["Posterior division of mandibular nerve.l", "Posterior division of mandibular nerve.r"],
+    "name": { "fi": "alaleukahermon takimmainen osa", "la": "Divisio posterior nervi mandibularis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "trochlear_nerve_iv",
+    "meshes": ["Trochlear nerve (IV).l", "Trochlear nerve (IV).r"],
+    "name": { "fi": "telahermo (IV)", "la": "Nervus trochlearis" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "vagus_nerve_x",
+    "meshes": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+    "name": { "fi": "kiertäjähermo (X)", "la": "Nervus vagus" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "spinal_ganglion",
+    "meshes": ["Spinal ganglion.l", "Spinal ganglion.r"],
+    "name": { "fi": "selkäydinhermon hermosolmut", "la": "Ganglion spinale" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "accessory_nerve_xi",
+    "meshes": ["Accessory nerve (XI).l", "Accessory nerve (XI).r"],
+    "name": { "fi": "lisähermo (XI)", "la": "Nervus accessorius" },
+    "sources": ["fipat-ta2-nervous"]
+  },
+  {
+    "id": "intercostal_nerves",
+    "meshes": ["Intercostal nerves.l", "Intercostal nerves.r"],
+    "name": { "fi": "kylkivälihermot", "la": "Nervi intercostales" },
+    "sources": ["fipat-ta2-nervous"]
   }
 ]

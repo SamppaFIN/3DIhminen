@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-23T15:32:45Z",
+    "generated_at": "2026-12-23T16:58:57Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -1101,8 +1101,8 @@
       "id": "E15",
       "title": "Hermot, nivelsiteet ja limapussit",
       "type": "epic",
-      "status": "in_progress",
-      "description": "Sami 2026-12-23: hermot, nivelsiteet ja limapussit anatomiamalliin verisuonten tapaan. Raajojen Open3D-lähdemalleissa ne ovat valmiina (alaraaja: 67 hermoa, 72 nivelsidettä, 38 limapussia tai jännetuppea; yläraaja: hermot hartiapunoksesta sormiin, nivelsiteet ja limapussit alueittain). Vartalon Open3D-mallissa on nivelsiteet (Articular system) mutta ei hermoja. S15.1–S15.2 (2026-12-23): alaraajassa 65 hermoa ja 109 nivelside-, kapseli-, kierukka-, limapussi- ja jännetuppisolmua, yläraajassa 50 ja 120. Hermot yksinkertaistetaan kuten suonet (0,05 %), nivelsiteet karkeammin (0,5 %; 0,2 % näytti samalta). Mallikoot kasvoivat: alaraaja 3,09 → 4,23 Mt, yläraaja 2,66 → 3,57 Mt, vaikka kerrokset ovat oletuksena piilossa. Jos lataus hidastuu, kerrokset voi siirtää erillisiin, vasta pyydettäessä ladattaviin tiedostoihin. Puhelimessa kerrosvalitsin vie nyt kolme riviä. S15.3 (2026-12-23): nerves.json 114 ja ligaments.json 227 tietuetta, joista 23 ja 30 ilman TA2-termiä (hermojuuret, nivelkapselit, kierukoiden sarvet ja mallin osat, jotka kattavat useamman TA2-termin). Suomenkieliset nimet ovat Deltan käännöksiä, kuten suonilla, eikä niitä ole tarkistettu. Suonten koodi yleistettiin kaikille kolmelle kerrokselle (layerParts.ts, LayerPartInfo.tsx).",
+      "status": "done",
+      "description": "Sami 2026-12-23: hermot, nivelsiteet ja limapussit anatomiamalliin verisuonten tapaan. Raajojen Open3D-lähdemalleissa ne ovat valmiina (alaraaja: 67 hermoa, 72 nivelsidettä, 38 limapussia tai jännetuppea; yläraaja: hermot hartiapunoksesta sormiin, nivelsiteet ja limapussit alueittain). Vartalon Open3D-mallissa on nivelsiteet (Articular system) mutta ei hermoja. S15.1–S15.2 (2026-12-23): alaraajassa 65 hermoa ja 109 nivelside-, kapseli-, kierukka-, limapussi- ja jännetuppisolmua, yläraajassa 50 ja 120. Hermot yksinkertaistetaan kuten suonet (0,05 %), nivelsiteet karkeammin (0,5 %; 0,2 % näytti samalta). Mallikoot kasvoivat: alaraaja 3,09 → 4,23 Mt, yläraaja 2,66 → 3,57 Mt, vaikka kerrokset ovat oletuksena piilossa. Jos lataus hidastuu, kerrokset voi siirtää erillisiin, vasta pyydettäessä ladattaviin tiedostoihin. Puhelimessa kerrosvalitsin vie nyt kolme riviä. S15.3 (2026-12-23): nerves.json 114 ja ligaments.json 227 tietuetta, joista 23 ja 30 ilman TA2-termiä (hermojuuret, nivelkapselit, kierukoiden sarvet ja mallin osat, jotka kattavat useamman TA2-termin). Suomenkieliset nimet ovat Deltan käännöksiä, kuten suonilla, eikä niitä ole tarkistettu. Suonten koodi yleistettiin kaikille kolmelle kerrokselle (layerParts.ts, LayerPartInfo.tsx). S15.4 (2026-12-23): vartalon, pään ja kaulan hermot ja nivelsiteet tulevat Z-Anatomysta omana mallinaan (nerves-ligaments.glb, 58 hermo- ja 79 nivelsidesolmua, 0,97 Mt, molemmat puolet, ei peilata). Mukana aivohermot, lisähermo, kylkivälihermot, sympaattinen hermorunko, nikamavälilevyt tasoittain, selkärangan, kylkiluiden ja leukanivelen siteet. Vartalon Open3D-mallin nivelosasta luovuttiin, koska siinä on enimmäkseen nivelrustoja ja Z-Anatomyn siteet ovat nimetty TA2:n mukaan. Puuttuu: Z-Anatomyssa ei ole kaulapunosta eikä palleahermoa. Kuulo-tasapainohermo jätettiin pois sisäkorvan NC-lisenssin vuoksi. Alaraajamallin sympaattinen hermorunko (lanneosa) on päällekkäin Z-Anatomyn rungon kanssa; molemmat ovat samassa tietueessa.",
       "stories": [
         {
           "id": "S15.1",
@@ -1166,9 +1166,9 @@
           "i_want": "nähdä myös vartalon, pään ja kaulan hermot ja nivelsiteet",
           "so_that": "kerrokset kattavat koko kehon",
           "effort": "L",
-          "status": "todo",
+          "status": "done",
           "acceptance_criteria": [
-            "Vartalon nivelsiteet Open3D:n vartalomallista, hermot Z-Anatomysta kuten S14.4:n suonet",
+            "Vartalon, pään ja kaulan hermot ja nivelsiteet Z-Anatomysta kuten S14.4:n suonet (vartalon Open3D-mallin nivelosassa on lähinnä nivelrustoja)",
             "Liitoskohdat raajojen hermoihin tarkistetaan kuvista ja mitataan"
           ],
           "depends_on": [
