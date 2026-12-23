@@ -253,6 +253,17 @@
     "sources": ["teachme-foot", "fipat-ta2"]
   },
   {
+    "id": "opponens_digiti_minimi_pedis",
+    "meshes": ["Opponens digiti minimi muscle of foot.r"],
+    "attachmentMeshes": ["Opponens digiti minimi (foot) origin and insertion.r"],
+    "name": { "fi": "pikkuvarpaan vastakkainasettajalihas", "la": "Musculus opponens digiti minimi pedis" },
+    "origin": "Pitkä jalkapohjan side ja kuutioluu.",
+    "insertion": "V jalkapöytäluu.",
+    "action": "Tukee pikkuvarvasta ja asettaa sitä hieman vastakkain. Lihasta ei ole kaikilla.",
+    "layer": "deep",
+    "sources": ["statpearls-foot-ankle", "fipat-ta2"]
+  },
+  {
     "id": "interossei_plantares",
     "meshes": ["Plantar interossei muscles.r"],
     "attachmentMeshes": ["Plantar interossei (1st) origin and insertion.r", "Plantar interossei (2nd) origin and insertion.r", "Plantar interossei (3rd) origin and insertion.r"],
@@ -1506,6 +1517,125 @@
     "action": "Painaa poskea hampaita vasten, jottei ruoka kerry posken ja hampaiden väliin.",
     "layer": "deep",
     "sources": ["teachme-facial-expression", "fipat-ta2"]
+  },
+  {
+    "id": "frontalis",
+    "meshes": ["Frontalis muscle.r"],
+    "name": { "fi": "otsalihas", "la": "Musculus frontalis" },
+    "origin": "Kallon kalvojänne (galea aponeurotica).",
+    "insertion": "Kulmakarvojen ja otsan iho.",
+    "action": "Kohottaa kulmakarvoja ja rypistää otsan ihoa (yllättynyt ilme). Vetää päänahkaa eteenpäin.",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
+  },
+  {
+    "id": "occipitalis",
+    "meshes": ["Occipitalis muscle.r"],
+    "attachmentMeshes": ["Venter occipitalis origins and insertion.r"],
+    "name": { "fi": "takaraivolihas", "la": "Musculus occipitalis" },
+    "origin": "Takaraivoluun ylemmän niskalinjan ulommat kaksi kolmannesta.",
+    "insertion": "Kallon kalvojänne (galea aponeurotica).",
+    "action": "Vetää päänahkaa taaksepäin ja avustaa otsalihasta.",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
+  },
+  {
+    "id": "depressor_anguli_oris",
+    "meshes": ["Depressor anguli oris.r"],
+    "attachmentMeshes": ["Depressor anguli oris origin and insertion.r"],
+    "name": { "fi": "suupielen laskijalihas", "la": "Musculus depressor anguli oris" },
+    "origin": "Alaleuan rungon etu- ja sivupinta.",
+    "insertion": "Suupielen lihassolmu (modiolus).",
+    "action": "Laajentaa suuaukkoa ja laskee suupieltä (nyrpeä tai surullinen ilme).",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
+  },
+  {
+    "id": "depressor_labii_inferioris",
+    "meshes": ["Depressor labii inferioris.r"],
+    "attachmentMeshes": ["Depressor labii inferioris origin and insertion.r"],
+    "name": { "fi": "alahuulen laskijalihas", "la": "Musculus depressor labii inferioris" },
+    "origin": "Kaulan ihonalainen lihas sekä alaleuan etu- ja sivupinta.",
+    "insertion": "Alahuulen iho.",
+    "action": "Laajentaa suuaukkoa, laskee alahuulta ja kääntää sitä ulospäin (mutristus tai surullinen ilme).",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
+  },
+  {
+    "id": "levator_anguli_oris",
+    "meshes": ["Levator anguli oris.r"],
+    "attachmentMeshes": ["Levaotr anguli oris origin and insertion.r"],
+    "name": { "fi": "suupielen kohottajalihas", "la": "Musculus levator anguli oris" },
+    "origin": "Yläleuan koirankuoppa (fossa canina) noin sentin silmäkuopanalaisen aukon alapuolella.",
+    "insertion": "Suupielen lihassolmu (modiolus).",
+    "action": "Kohottaa suupieltä ja laajentaa suuaukkoa (virne tai irvistys). Nostaa hymyssä suupieltä yhdessä ison poskipäälihaksen kanssa.",
+    "layer": "deep",
+    "sources": ["statpearls-facial-implants", "statpearls-levator-anguli-oris", "fipat-ta2"]
+  },
+  {
+    "id": "levator_labii_superioris",
+    "meshes": ["Levator labii superioris.r"],
+    "attachmentMeshes": ["Levator labii superioris origin and insertion.r"],
+    "name": { "fi": "ylähuulen kohottajalihas", "la": "Musculus levator labii superioris" },
+    "origin": "Yläleuka silmäkuopan alareunan alapuolella.",
+    "insertion": "Ylähuulen iho.",
+    "action": "Kohottaa ylähuulta ja kääntää sitä ulospäin, laajentaa suuaukkoa ja syventää nenä-huulivakoa (surullinen ilme).",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
+  },
+  {
+    "id": "levator_labii_superioris_alaeque_nasi",
+    "meshes": ["Levator nasolabialis.r"],
+    "attachmentMeshes": ["Levator labii superoris alaeque nasi origin and insertion.r"],
+    "name": { "fi": "ylähuulen ja nenäsiiven kohottajalihas", "la": "Musculus levator labii superioris alaeque nasi" },
+    "origin": "Yläleuan otsalisäke.",
+    "insertion": "Nenäsiiven rusto ja ylähuuli.",
+    "action": "Kohottaa ylähuulta ja laajentaa sieraimia.",
+    "layer": "superficial",
+    "sources": ["statpearls-nasal-cavity", "statpearls-face", "fipat-ta2"]
+  },
+  {
+    "id": "mentalis",
+    "meshes": ["Mentalis muscle.r"],
+    "attachmentMeshes": ["Mentalis muscle origin and insertion.r"],
+    "name": { "fi": "leukalihas", "la": "Musculus mentalis" },
+    "origin": "Alaleuan runko.",
+    "insertion": "Leuan iho.",
+    "action": "Kohottaa ja työntää alahuulta eteen ja nostaa leuan ihoa (epäröivä ilme).",
+    "layer": "deep",
+    "sources": ["statpearls-facial-implants", "statpearls-levator-anguli-oris", "fipat-ta2"]
+  },
+  {
+    "id": "risorius",
+    "meshes": ["Risorius muscle.r"],
+    "name": { "fi": "naurulihas", "la": "Musculus risorius" },
+    "origin": "Korvasylkirauhasen kalvo ja posken iho.",
+    "insertion": "Suupielen lihassolmu (modiolus).",
+    "action": "Laajentaa suuaukkoa ja vetää suupieltä sivulle.",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
+  },
+  {
+    "id": "zygomaticus_major",
+    "meshes": ["Zygomaticus major muscle.r"],
+    "attachmentMeshes": ["Zygomaticus major muscle origin and insertion.r"],
+    "name": { "fi": "iso poskipäälihas", "la": "Musculus zygomaticus major" },
+    "origin": "Poskiluun sivupinta.",
+    "insertion": "Suupielen lihassolmu (modiolus).",
+    "action": "Laajentaa suuaukkoa ja kohottaa suupieltä: molemmin puolin hymy, toisella puolella halveksunta.",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
+  },
+  {
+    "id": "zygomaticus_minor",
+    "meshes": ["Zygomaticus minor muscle.r"],
+    "attachmentMeshes": ["Zygomaticus minor muscle origin and insertion.r"],
+    "name": { "fi": "pieni poskipäälihas", "la": "Musculus zygomaticus minor" },
+    "origin": "Poskiluun etuosa.",
+    "insertion": "Ylähuulen iho.",
+    "action": "Kohottaa ylähuulta ja kääntää sitä ulospäin, laajentaa suuaukkoa ja syventää nenä-huulivakoa.",
+    "layer": "superficial",
+    "sources": ["statpearls-facial-implants", "fipat-ta2"]
   },
   {
     "id": "sternocleidomastoideus",

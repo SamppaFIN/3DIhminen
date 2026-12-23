@@ -159,6 +159,8 @@ describe('3D model', () => {
     'orbicularis_oculi',
     'nasalis',
     'scalenus_posterior',
+    'frontalis',
+    'risorius',
   ]
 
   it('every muscle is mapped to attachment patches that exist in the attachments model', () => {

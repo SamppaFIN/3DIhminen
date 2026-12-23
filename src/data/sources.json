@@ -346,5 +346,35 @@
     "label": "Z-Anatomy-malli",
     "citation": "Kervyn G, Zielinski M ym. Z-Anatomy – The libre 3D atlas of anatomy. GitHub Z-Anatomy/Models-of-human-anatomy, commit ded1a55. Rakenteen nimi mallin englanninkielisestä nimestä; TA2:ssa ei ole sille termiä.",
     "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy"
+  },
+  {
+    "id": "statpearls-facial-implants",
+    "label": "StatPearls: ilmelihasten taulukko",
+    "citation": "Trillo G, Smith KD. Facial Implants (Table 1. Facial Expression Muscles). StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, päivitetty 2025-12-01, luettu 2026-12-23. CC BY-NC-ND 4.0; tiedot kirjoitettu omin sanoin.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK603755/"
+  },
+  {
+    "id": "statpearls-levator-anguli-oris",
+    "label": "StatPearls: suupielen kohottajalihas",
+    "citation": "Dao DD, Fakoya AO, Le PH. Anatomy, Head and Neck: Levator Anguli Oris Muscle. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, päivitetty 2024-03-19, luettu 2026-12-23. CC BY-NC-ND 4.0; tiedot kirjoitettu omin sanoin.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK547688/"
+  },
+  {
+    "id": "statpearls-nasal-cavity",
+    "label": "StatPearls: nenäontelo",
+    "citation": "Sobiesk JL, Munakomi S. Anatomy, Head and Neck, Nasal Cavity. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, päivitetty 2023-07-24, luettu 2026-12-23. CC BY-NC-ND 4.0; tiedot kirjoitettu omin sanoin.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK544232/"
+  },
+  {
+    "id": "statpearls-face",
+    "label": "StatPearls: kasvot",
+    "citation": "Nguyen JD, Duong H. Anatomy, Head and Neck: Face. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, päivitetty 2023-06-05, luettu 2026-12-23. CC BY-NC-ND 4.0; tiedot kirjoitettu omin sanoin.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK551530/"
+  },
+  {
+    "id": "statpearls-foot-ankle",
+    "label": "StatPearls: jalkaterä ja nilkka",
+    "citation": "Ficke J, Fakoya AO, Byerly DW. Anatomy, Bony Pelvis and Lower Limb: Foot and Ankle. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, päivitetty 2026-05-24, luettu 2026-12-23. CC BY-NC-ND 4.0; tiedot kirjoitettu omin sanoin.",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK546698/"
   }
 ]
