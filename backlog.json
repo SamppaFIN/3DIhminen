@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-23T22:25:00Z",
+    "generated_at": "2026-12-24T07:50:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -947,7 +947,7 @@
       "title": "Luurankotanssi",
       "type": "epic",
       "status": "in_progress",
-      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä. Sami toivoi 2026-12-23 luurangolle verenkierron (E14:n suonet tanssiin mukaan).",
+      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä. Sami toivoi 2026-12-23 luurangolle verenkierron (E14:n suonet tanssiin mukaan). S13.2 (2026-12-24): Sami pyysi toteutuksen; tyylit ovat Deltan ehdottamat disco, robotti ja valssi sekä alkuperäinen tanssi nimellä Piirroselokuva. Tyyli valitaan tanssin aikana napin vierestä, ja vaihto liukuu 0,8 sekunnissa edellisestä asennosta uuteen. Asennot ovat puhtaita funktioita tiedostossa src/viewer/dances.ts, joten tyylejä voi lisätä tai muuttaa koskematta luurankoon.",
       "stories": [
         {
           "id": "S13.1",
@@ -972,7 +972,7 @@
           "i_want": "valita luurangolle eri tanssityylejä",
           "so_that": "tanssi ei ole aina sama",
           "effort": "M",
-          "status": "todo",
+          "status": "done",
           "acceptance_criteria": [
             "Tanssin aikana voi vaihtaa tyyliä vähintään kolmen tyylin välillä; tyylien sisältö sovitaan Samin kanssa ennen toteutusta",
             "Tyylin vaihto on pehmeä siirtymä, ei hyppy"

@@ -11,6 +11,7 @@ import { highlightNodes } from './highlight'
 import { connectiveInFront, setConnectiveGlow } from './glow'
 import { applyLayerVisibility, type LayerVisibility } from './layers'
 import { LayerPeel, MIN_DISTANCE } from './LayerPeel'
+import type { DanceStyle } from './dances'
 import { BODY_BOUNDS, type BodyArea, DANCE_BOUNDS, type BodySide } from './body'
 import { classifyHeadRegion, computeHeadLandmarks } from './headRegions'
 import { Mannequin } from './Mannequin'
@@ -321,9 +322,10 @@ type ViewerProps = Omit<ModelProps, 'nodeColors'> & {
   painPoint: PainPoint | null
   emphasis: Emphasis | null
   onSelectBodyArea: (area: BodyArea, side: BodySide) => void
+  danceStyle: DanceStyle
 }
 
-export function Viewer({ painPoint, emphasis, onSelectBodyArea, ...modelProps }: ViewerProps) {
+export function Viewer({ painPoint, emphasis, onSelectBodyArea, danceStyle, ...modelProps }: ViewerProps) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const nodeColors = useMemo(() => emphasisColors(emphasis), [emphasis])
   const attachmentNodes = emphasis?.kind === 'muscle' ? (emphasis.muscle.attachmentMeshes ?? null) : null
@@ -344,7 +346,7 @@ export function Viewer({ painPoint, emphasis, onSelectBodyArea, ...modelProps }:
         <Mannequin visible={!modelProps.showAnatomy && !modelProps.dancing} onSelect={onSelectBodyArea} />
       </Suspense>
       <Suspense fallback={null}>
-        <Skeleton dancing={modelProps.dancing && !modelProps.showAnatomy} />
+        <Skeleton dancing={modelProps.dancing && !modelProps.showAnatomy} style={danceStyle} />
       </Suspense>
       {painPoint && <PainMarker point={painPoint.point} normal={painPoint.normal} />}
     </Canvas>

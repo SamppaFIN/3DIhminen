@@ -26,6 +26,7 @@ import { LayerPartInfo } from './LayerPartInfo'
 import type { Layer, LayerVisibility } from './viewer/layers'
 import type { PainPoint } from './viewer/PainPicker'
 import type { BodyArea, BodySide } from './viewer/body'
+import { DANCE_STYLES, type DanceStyle } from './viewer/dances'
 import { type Side, sideOfPoint } from './viewer/mirror'
 import { REGION_NAMES } from './viewer/regions'
 import { type Emphasis, type Focus, Viewer } from './viewer/Viewer'
@@ -106,6 +107,7 @@ function App() {
   const [side, setSide] = useState<Side>('right')
   // The whole-body figure's skeleton dances in its place.
   const [dancing, setDancing] = useState(false)
+  const [danceStyle, setDanceStyle] = useState<DanceStyle>('classic')
   const panelRef = useRef<HTMLElement>(null)
 
   const pain = selection?.kind === 'pain' || selection?.kind === 'chain' ? selection.pain : null
@@ -287,6 +289,7 @@ function App() {
             showAnatomy={showAnatomy}
             onSelectBodyArea={selectBodyArea}
             dancing={dancing}
+            danceStyle={danceStyle}
             painPoint={pain}
             emphasis={emphasis}
             focus={focus}
@@ -352,6 +355,20 @@ function App() {
               <button type="button" onClick={() => setDancing(!dancing)}>
                 {dancing ? 'Lopeta tanssi' : 'Luurankotanssi'}
               </button>
+              {dancing && (
+                <select
+                  className="dance-style"
+                  aria-label="Tanssityyli"
+                  value={danceStyle}
+                  onChange={(event) => setDanceStyle(event.target.value as DanceStyle)}
+                >
+                  {(Object.keys(DANCE_STYLES) as DanceStyle[]).map((style) => (
+                    <option key={style} value={style}>
+                      {DANCE_STYLES[style].label}
+                    </option>
+                  ))}
+                </select>
+              )}
             </>
           )}
         </div>

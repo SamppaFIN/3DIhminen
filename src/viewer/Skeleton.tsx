@@ -1,7 +1,8 @@
 import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Box3, Group, Matrix4, Mesh, MeshStandardMaterial, type Object3D, Vector3 } from 'three'
+import { DANCE_STYLES, type DanceStyle, ease, mixPoses, type Pose } from './dances'
 
 // The skeleton dance: the bones of the anatomy models, cut into rigid segments that swing around
 // their joints, as in a 1929 cartoon. Bones are rigid anyway, so the gaps at the joints look right.
@@ -13,11 +14,11 @@ const URLS = ['lower-limb', 'upper-limb', 'trunk', 'head-neck'].map((name) => `$
 
 const BONE = '#efe6d2'
 const FADE_SECONDS = 0.4
-// Beats per second.
-const TEMPO = 2.2
 // Seconds for the moves to grow from standing still to full swing.
 const WARM_UP = 0.6
 const MIDLINE_TOLERANCE = 0.005
+// Seconds for a change of style to blend into the new one.
+const BLEND_SECONDS = 0.8
 
 type Limb = 'thigh' | 'shin' | 'foot' | 'upperArm' | 'forearm' | 'hand'
 type Segment = 'pelvis' | 'torso' | 'head' | 'jaw' | Limb
@@ -153,31 +154,20 @@ function buildRig(scenes: Object3D[]): Rig {
   }
 }
 
-const lift = (x: number) => Math.max(0, x)
-
-// One frame of the dance at beat phase `p` (radians) and swing `a` (0 to 1).
-function pose(rig: Rig, rest: Vector3, p: number, a: number): void {
+// Applies a pose (dances.ts): the left side mirrors the right's sideways angles.
+function applyPose(rig: Rig, rest: Vector3, pose: Pose): void {
   rig.pelvis.position.copy(rest)
-  rig.pelvis.position.y += 0.035 * a * Math.abs(Math.sin(p))
-  rig.pelvis.rotation.set(0, 0.25 * a * Math.sin(p / 2), 0.06 * a * Math.sin(p))
-  rig.torso.rotation.set(0.05 * a * Math.sin(2 * p), -0.15 * a * Math.sin(p / 2), -0.1 * a * Math.sin(p))
-  rig.head.rotation.set(0.2 * a * Math.sin(2 * p), 0.3 * a * Math.sin(p / 2), 0.15 * a * Math.sin(p + 1))
-  // The jaw chatters.
-  rig.jaw.rotation.x = a * (0.12 + 0.12 * Math.sin(4 * p))
-
+  rig.pelvis.position.y += pose.lift
+  rig.pelvis.rotation.set(...pose.pelvis)
+  rig.torso.rotation.set(...pose.torso)
+  rig.head.rotation.set(...pose.head)
+  rig.jaw.rotation.x = pose.jaw
   for (const side of ['right', 'left'] as const) {
     const s = side === 'right' ? 1 : -1
-    // Each leg kicks on its own beat; the left side mirrors the right's sideways angles.
-    const kick = lift(Math.sin(p + (side === 'left' ? Math.PI : 0)))
-    const { thigh, shin, foot, upperArm, forearm, hand } = rig.limbs[side]
-    thigh.rotation.set(-0.9 * a * kick, 0, -s * 0.08 * a * kick)
-    shin.rotation.set(1.3 * a * kick, 0, 0)
-    foot.rotation.set(-0.3 * a * kick, 0, 0)
-    // Arms up and out, waving in turn.
-    const wave = Math.sin(p + (side === 'left' ? 0 : Math.PI))
-    upperArm.rotation.set(-0.3 * a, 0, -s * a * (1.6 + 0.35 * wave))
-    forearm.rotation.set(-a * (0.9 + 0.5 * wave), 0, 0)
-    hand.rotation.set(0, 0, -s * 0.4 * a * Math.sin(2 * p))
+    for (const limb of Object.keys(pose[side]) as Limb[]) {
+      const [x, y, z] = pose[side][limb]
+      rig.limbs[side][limb].rotation.set(x, s * y, s * z)
+    }
   }
 }
 
@@ -186,15 +176,22 @@ function setOpacity(material: MeshStandardMaterial, opacity: number): void {
   material.depthWrite = opacity > 0.99
 }
 
-type Props = { dancing: boolean }
+type Props = { dancing: boolean; style: DanceStyle }
 
-export function Skeleton({ dancing }: Props) {
+export function Skeleton({ dancing, style }: Props) {
   const [lower, upper, trunk, head] = useGLTF(URLS)
   const rig = useMemo(() => buildRig([lower.scene, upper.scene, trunk.scene, head.scene]), [lower, upper, trunk, head])
   const pelvisRest = useMemo(() => rig.pelvis.position.clone(), [rig])
   const fade = useRef(0)
   const time = useRef(0)
   const group = useRef<Group>(null)
+  // The pose shown last, unscaled; a change of style blends from it to the new style.
+  const shown = useRef<Pose | null>(null)
+  const blend = useRef<{ from: Pose; elapsed: number } | null>(null)
+
+  useEffect(() => {
+    if (shown.current) blend.current = { from: shown.current, elapsed: 0 }
+  }, [style])
 
   useFrame((_, delta) => {
     const step = delta / FADE_SECONDS
@@ -203,11 +200,22 @@ export function Skeleton({ dancing }: Props) {
     if (group.current) group.current.visible = fade.current > 0
     if (fade.current === 0) {
       time.current = 0
+      shown.current = null
+      blend.current = null
       return
     }
     time.current += delta
     const swing = Math.min(1, time.current / WARM_UP) * fade.current
-    pose(rig, pelvisRest, time.current * TEMPO * Math.PI, swing)
+    const { tempo, pose } = DANCE_STYLES[style]
+    let next = pose(time.current * tempo * Math.PI)
+    if (blend.current) {
+      blend.current.elapsed += delta
+      const w = Math.min(1, blend.current.elapsed / BLEND_SECONDS)
+      next = mixPoses(blend.current.from, next, ease(w))
+      if (w === 1) blend.current = null
+    }
+    shown.current = next
+    applyPose(rig, pelvisRest, mixPoses(next, next, 0, swing))
   })
 
   return (

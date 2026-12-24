@@ -486,6 +486,10 @@ button {
 /* Next to the search; the layer toggles stay at the right edge. */
 .area-select {
   margin-right: auto;
+}
+
+.area-select,
+.dance-style {
   min-height: 44px;
   padding: 0.5rem 0.75rem;
   font: inherit;
