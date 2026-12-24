@@ -108,7 +108,17 @@ describe('findPainSources', () => {
   })
 
   it('finds nothing next to a bone without connections', () => {
-    expect(findPainSources(['Tibia.r'], 'shin')).toEqual({ local: [], distant: [] })
+    expect(findPainSources(['Tibia.r'], 'shin')).toEqual({ local: [], localStructures: [], localParts: [], distant: [] })
+  })
+
+  it('lists the tendons, fascia, nerves and ligaments at the pain point too, but not the vessels', () => {
+    const { localStructures, localParts } = findPainSources(
+      ['Plantar aponeurosis.r', 'Fibular artery.r', 'Common tendon sheath of fibularis muscles.r', 'Common fibular nerve.r', 'Common fibular nerve.r'],
+      'foot_lateral',
+    )
+    expect(ids(localStructures)).toEqual(['plantar_aponeurosis'])
+    // Nerves first, then ligaments and bursae; each part once.
+    expect(ids(localParts)).toEqual(['common_fibular_nerve', 'common_tendon_sheath_of_fibularis_muscles'])
   })
 })
 

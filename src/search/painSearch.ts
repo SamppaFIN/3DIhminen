@@ -1,4 +1,5 @@
 import { type Connection, connections, type Structure, structureByMesh, structures } from '../data/connections'
+import { type LayerPart, partByMesh } from '../data/layerParts'
 import { type Muscle, muscleByMesh, muscles } from '../data/muscles'
 import type { Region } from '../viewer/regions'
 
@@ -17,7 +18,12 @@ export function weakestEvidence(path: Connection[]): string {
 // ['structure:plantar_aponeurosis', 'structure:calcaneal_tendon', 'muscle:gastrocnemius'];
 // path holds the connection between each pair of consecutive refs.
 export type DistantSource = { muscle: Muscle; refs: string[]; path: Connection[] }
-export type PainSources = { local: Muscle[]; distant: DistantSource[] }
+// local: the muscles at the pain point; localStructures and localParts: the tendons and fascia,
+// and the nerves, ligaments and bursae there. They are where the pain is felt, which alone does not
+// make them its source. Vessels are left out: small ones lie almost everywhere.
+export type PainSources = { local: Muscle[]; localStructures: Structure[]; localParts: LayerPart[]; distant: DistantSource[] }
+
+const PART_ORDER = ['nerves', 'ligaments']
 
 const muscleById = new Map(muscles.map((m) => [m.id, m]))
 const muscleRef = (m: Muscle) => `muscle:${m.id}`
@@ -88,14 +94,24 @@ function byEvidence(sources: DistantSource[]): DistantSource[] {
 
 // nearbyNodes: model node names close to the pain point (muscles, structures; others are ignored).
 export function findPainSources(nearbyNodes: Iterable<string>, region: Region): PainSources {
+  const names = [...nearbyNodes]
   const start = new Set<string>()
-  for (const name of nearbyNodes) {
+  for (const name of names) {
     const muscle = muscleByMesh.get(name)
     if (muscle) start.add(muscleRef(muscle))
     const structure = structureByMesh.get(name)
     if (structure) start.add(`structure:${structure.id}`)
   }
   const local = muscles.filter((m) => start.has(muscleRef(m)))
+  const localStructures = structures.filter((s) => start.has(`structure:${s.id}`))
+  const parts = new Set<LayerPart>()
+  for (const name of names) {
+    const part = partByMesh.get(name)
+    if (part && part.layer !== 'vessels') parts.add(part)
+  }
+  const localParts = [...parts].sort(
+    (a, b) => PART_ORDER.indexOf(a.layer) - PART_ORDER.indexOf(b.layer) || a.name.fi.localeCompare(b.name.fi, 'fi'),
+  )
 
   const distant = reachableMuscles(start, PAIN_STEPS, false)
   for (const c of connections) {
@@ -105,7 +121,7 @@ export function findPainSources(nearbyNodes: Iterable<string>, region: Region): 
     if (muscle) distant.push({ muscle, refs: [c.to, c.from], path: [c] })
   }
 
-  return { local, distant: byEvidence(distant) }
+  return { local, localStructures, localParts, distant: byEvidence(distant) }
 }
 
 // Muscles linked to the given muscle through a shared tendon, fascia or attachment (S4.2).

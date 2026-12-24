@@ -1,3 +1,4 @@
+import type { LayerPart } from './data/layerParts'
 import { EVIDENCE_LABELS, refName } from './labels'
 import { type DistantSource, type PainSources, weakestEvidence } from './search/painSearch'
 
@@ -31,11 +32,42 @@ function DistantList({ sources, summary, onOpenChain }: SourceListProps) {
   )
 }
 
-// Local muscles open the muscle's info; distant ones open the chain that links them to the pain point.
-type Props = { sources: PainSources; onSelectMuscle: (id: string) => void; onOpenChain: (muscleId: string) => void }
+type NamedListProps = { title: string; items: { id: string; name: { fi: string } }[]; onSelect: (id: string) => void }
 
-export function PainResults({ sources: { local, distant }, onSelectMuscle, onOpenChain }: Props) {
-  if (local.length === 0 && distant.length === 0) {
+function NamedList({ title, items, onSelect }: NamedListProps) {
+  if (items.length === 0) return null
+  return (
+    <>
+      <h5 className="source-subheading">{title}</h5>
+      <ul className="source-list">
+        {items.map((item) => (
+          <li key={item.id}>
+            <button type="button" onClick={() => onSelect(item.id)}>
+              {item.name.fi}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+const partsOf = (parts: LayerPart[], layer: LayerPart['layer']) => parts.filter((p) => p.layer === layer)
+
+// Local muscles, tendons, fascia, nerves and ligaments open their info; distant muscles open the
+// chain that links them to the pain point.
+type Props = {
+  sources: PainSources
+  onSelectMuscle: (id: string) => void
+  onSelectStructure: (id: string) => void
+  onSelectPart: (id: string) => void
+  onOpenChain: (muscleId: string) => void
+}
+
+export function PainResults({ sources, onSelectMuscle, onSelectStructure, onSelectPart, onOpenChain }: Props) {
+  const { local, localStructures, localParts, distant } = sources
+  const others = localStructures.length + localParts.length
+  if (local.length === 0 && others === 0 && distant.length === 0) {
     return <p>Tähän kohtaan ei vielä ole kytköstietoja.</p>
   }
   const structural = distant.filter((d) => d.path[0].type !== 'referred_pain')
@@ -44,20 +76,18 @@ export function PainResults({ sources: { local, distant }, onSelectMuscle, onOpe
   return (
     <section className="pain-results" aria-labelledby="pain-results-title">
       <h3 id="pain-results-title">Mistä kipu voi tulla</h3>
-      {local.length > 0 && (
+      {local.length + others > 0 && (
         <>
           <h4 className="source-heading">
             <span className="source-marker local" aria-hidden="true" /> Kipukohdassa
           </h4>
-          <ul className="source-list">
-            {local.map((muscle) => (
-              <li key={muscle.id}>
-                <button type="button" onClick={() => onSelectMuscle(muscle.id)}>
-                  {muscle.name.fi}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {others > 0 && (
+            <p className="source-hint">Rakenteet, jotka ovat kipukohdassa. Sijainti ei yksin kerro, että kipu tulee niistä.</p>
+          )}
+          <NamedList title="Lihakset" items={local} onSelect={onSelectMuscle} />
+          <NamedList title="Jänteet ja kalvot" items={localStructures} onSelect={onSelectStructure} />
+          <NamedList title="Hermot" items={partsOf(localParts, 'nerves')} onSelect={onSelectPart} />
+          <NamedList title="Nivelsiteet ja limapussit" items={partsOf(localParts, 'ligaments')} onSelect={onSelectPart} />
         </>
       )}
       {distant.length > 0 && (

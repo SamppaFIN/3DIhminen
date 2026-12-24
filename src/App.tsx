@@ -78,7 +78,9 @@ function statusText(selection: Selection, sources: PainSources | null): string {
   const region = REGION_NAMES[selection.pain.region]
   if (!sources) return region
   const muscles = (n: number) => `${n} ${n === 1 ? 'lihas' : 'lihasta'}`
-  return `${region}: ${muscles(sources.local.length)} kipukohdassa, ${muscles(sources.distant.length)} kauempana`
+  const others = sources.localStructures.length + sources.localParts.length
+  const structures = others > 0 ? ` ja ${others} ${others === 1 ? 'muu rakenne' : 'muuta rakennetta'}` : ''
+  return `${region}: ${muscles(sources.local.length)}${structures} kipukohdassa, ${muscles(sources.distant.length)} kauempana`
 }
 
 // The back button names the view it returns to.
@@ -387,6 +389,8 @@ function App() {
               <PainResults
                 sources={painSources}
                 onSelectMuscle={selectMuscle}
+                onSelectStructure={selectStructure}
+                onSelectPart={selectPart}
                 onOpenChain={openChain}
               />
             )}
