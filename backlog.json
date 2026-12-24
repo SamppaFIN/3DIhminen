@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-24T07:50:00Z",
+    "generated_at": "2026-12-24T08:30:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -947,7 +947,7 @@
       "title": "Luurankotanssi",
       "type": "epic",
       "status": "in_progress",
-      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä. Sami toivoi 2026-12-23 luurangolle verenkierron (E14:n suonet tanssiin mukaan). S13.2 (2026-12-24): Sami pyysi toteutuksen; tyylit ovat Deltan ehdottamat disco, robotti ja valssi sekä alkuperäinen tanssi nimellä Piirroselokuva. Tyyli valitaan tanssin aikana napin vierestä, ja vaihto liukuu 0,8 sekunnissa edellisestä asennosta uuteen. Asennot ovat puhtaita funktioita tiedostossa src/viewer/dances.ts, joten tyylejä voi lisätä tai muuttaa koskematta luurankoon.",
+      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä. Sami toivoi 2026-12-23 luurangolle verenkierron (E14:n suonet tanssiin mukaan). S13.2 (2026-12-24): Sami pyysi toteutuksen; tyylit ovat Deltan ehdottamat disco, robotti ja valssi sekä alkuperäinen tanssi nimellä Piirroselokuva. Tyyli valitaan tanssin aikana napin vierestä, ja vaihto liukuu 0,8 sekunnissa edellisestä asennosta uuteen. Asennot ovat puhtaita funktioita tiedostossa src/viewer/dances.ts, joten tyylejä voi lisätä tai muuttaa koskematta luurankoon. S13.3 (2026-12-24): Sami valitsi, että suonet taipuvat nivelissä. Raajamallien ja vessels.glb:n suonet yhdistetään yhdeksi skinnatuksi verkoksi, jonka luut kulkevat luurangon segmenttien mukana. Nivelen kohdalla suonen paino jakautuu kahden segmentin kesken muutaman sentin vyöhykkeellä, joten suoni kaartuu eikä repeä. Lantion ja rintakehän seinämän suonet pysyvät vartalon mukana, ja keskiviivasääntö koskee vain lonkan ja kainalon seutua, koska iso saphenalaskimo kulkee reiden sisäpinnalla lähellä keskiviivaa. Valtimot paisuvat jokaisella iskulla, ja sydämen kammiot ja eteiset supistuvat samalla. Painofunktio on testattu tiedostossa src/viewer/vesselRig.test.ts.",
       "stories": [
         {
           "id": "S13.1",
@@ -989,7 +989,7 @@
           "i_want": "nähdä tanssivan luurangon verisuonet ja sydämen sykkeen",
           "so_that": "tanssi näyttää myös verenkierron",
           "effort": "M",
-          "status": "todo",
+          "status": "done",
           "acceptance_criteria": [
             "Tanssiva luuranko kantaa raajojen valtimot ja laskimot, ja suonet seuraavat niitä segmenttejä, joiden luiden vieressä ne kulkevat",
             "Nivelen ylittävä suoni ei repeä näkyvästi irti (esim. reisivaltimo polvitaipeessa); toteutustapa sovitaan Samin kanssa",

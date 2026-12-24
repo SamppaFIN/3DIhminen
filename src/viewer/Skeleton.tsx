@@ -2,6 +2,7 @@ import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Box3, Group, Matrix4, Mesh, MeshStandardMaterial, type Object3D, Vector3 } from 'three'
+import { buildVessels, type Joints, type VesselRig, type VesselSource } from './vesselRig'
 import { DANCE_STYLES, type DanceStyle, ease, mixPoses, type Pose } from './dances'
 
 // The skeleton dance: the bones of the anatomy models, cut into rigid segments that swing around
@@ -10,7 +11,7 @@ import { DANCE_STYLES, type DanceStyle, ease, mixPoses, type Pose } from './danc
 // is mirrored to the left, as in mirror.ts.
 
 const MODELS = `${import.meta.env.BASE_URL}models`
-const URLS = ['lower-limb', 'upper-limb', 'trunk', 'head-neck'].map((name) => `${MODELS}/${name}.glb`)
+const URLS = ['lower-limb', 'upper-limb', 'trunk', 'head-neck', 'vessels'].map((name) => `${MODELS}/${name}.glb`)
 
 const BONE = '#efe6d2'
 const FADE_SECONDS = 0.4
@@ -49,9 +50,10 @@ type Rig = {
   head: Group
   jaw: Group
   limbs: Record<'right' | 'left', Record<Limb, Group>>
+  vessels: VesselRig
 }
 
-function buildRig(scenes: Object3D[]): Rig {
+function buildRig(scenes: Object3D[], vessels: VesselSource[]): Rig {
   const material = new MeshStandardMaterial({ color: BONE, roughness: 0.55, transparent: true })
   // Each bone with its world matrix, and a mirrored copy of each bone on the right only.
   const bones: { name: string; segment: Segment; side: 'right' | 'left'; matrix: Matrix4; object: Object3D }[] = []
@@ -143,9 +145,20 @@ function buildRig(scenes: Object3D[]): Rig {
 
   const limbs = (side: 'right' | 'left') =>
     Object.fromEntries([...LIMBS].map((limb) => [limb, groupOf(limb, side)])) as Record<Limb, Group>
+  const vesselJoints: Joints = {
+    hip: joints.thigh.y,
+    knee: joints.shin.y,
+    ankle: joints.foot.y,
+    shoulder: joints.upperArm.y,
+    elbow: joints.forearm.y,
+    wrist: joints.hand.y,
+    waist: joints.torso.y,
+    neck: joints.head.y,
+  }
   return {
     root,
     material,
+    vessels: buildVessels(vessels, vesselJoints, groupOf, root),
     pelvis: groupOf('pelvis', 'right'),
     torso: groupOf('torso', 'right'),
     head: groupOf('head', 'right'),
@@ -171,6 +184,10 @@ function applyPose(rig: Rig, rest: Vector3, pose: Pose): void {
   }
 }
 
+function setBeat(vessels: VesselRig, beat: number): void {
+  vessels.beat.value = beat
+}
+
 function setOpacity(material: MeshStandardMaterial, opacity: number): void {
   material.opacity = opacity
   material.depthWrite = opacity > 0.99
@@ -179,8 +196,19 @@ function setOpacity(material: MeshStandardMaterial, opacity: number): void {
 type Props = { dancing: boolean; style: DanceStyle }
 
 export function Skeleton({ dancing, style }: Props) {
-  const [lower, upper, trunk, head] = useGLTF(URLS)
-  const rig = useMemo(() => buildRig([lower.scene, upper.scene, trunk.scene, head.scene]), [lower, upper, trunk, head])
+  const [lower, upper, trunk, head, vessels] = useGLTF(URLS)
+  const rig = useMemo(
+    () =>
+      buildRig(
+        [lower.scene, upper.scene, trunk.scene, head.scene],
+        [
+          { scene: lower.scene, region: 'leg', mirror: true },
+          { scene: upper.scene, region: 'arm', mirror: true },
+          { scene: vessels.scene, region: 'axial', mirror: false },
+        ],
+      ),
+    [lower, upper, trunk, head, vessels],
+  )
   const pelvisRest = useMemo(() => rig.pelvis.position.clone(), [rig])
   const fade = useRef(0)
   const time = useRef(0)
@@ -197,6 +225,7 @@ export function Skeleton({ dancing, style }: Props) {
     const step = delta / FADE_SECONDS
     fade.current = dancing ? Math.min(1, fade.current + step) : Math.max(0, fade.current - step)
     setOpacity(rig.material, fade.current)
+    setOpacity(rig.vessels.material, fade.current)
     if (group.current) group.current.visible = fade.current > 0
     if (fade.current === 0) {
       time.current = 0
@@ -207,7 +236,10 @@ export function Skeleton({ dancing, style }: Props) {
     time.current += delta
     const swing = Math.min(1, time.current / WARM_UP) * fade.current
     const { tempo, pose } = DANCE_STYLES[style]
-    let next = pose(time.current * tempo * Math.PI)
+    const phase = time.current * tempo * Math.PI
+    let next = pose(phase)
+    // The heart beats with the music: a short pulse on every beat.
+    setBeat(rig.vessels, swing * Math.abs(Math.sin(phase)) ** 6)
     if (blend.current) {
       blend.current.elapsed += delta
       const w = Math.min(1, blend.current.elapsed / BLEND_SECONDS)
