@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-25T09:00:00Z",
+    "generated_at": "2026-12-25T09:30:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -947,7 +947,7 @@
       "title": "Luurankotanssi",
       "type": "epic",
       "status": "in_progress",
-      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä. Sami toivoi 2026-12-23 luurangolle verenkierron (E14:n suonet tanssiin mukaan). S13.2 (2026-12-24): Sami pyysi toteutuksen; tyylit ovat Deltan ehdottamat disco, robotti ja valssi sekä alkuperäinen tanssi nimellä Piirroselokuva. Tyyli valitaan tanssin aikana napin vierestä, ja vaihto liukuu 0,8 sekunnissa edellisestä asennosta uuteen. Asennot ovat puhtaita funktioita tiedostossa src/viewer/dances.ts, joten tyylejä voi lisätä tai muuttaa koskematta luurankoon. S13.3 toteutettiin 2026-12-24 (suonet taipuivat nivelissä ja valtimot sykkivät), ja se poistettiin Samin pyynnöstä 2026-12-25. Toteutus löytyy commitista 76b108c, jos se halutaan takaisin.",
+      "description": "Koko kehon hahmon tilalle tanssiva luuranko, joka on koottu anatomiamallien luista. Ensimmäinen versio tehtiin haarassa ccr-0e3aa885-ins9rh ja yhdistettiin mainiin 2026-10-20. Sami toivoi samana päivänä eri tanssityylejä. Sami toivoi 2026-12-23 luurangolle verenkierron (E14:n suonet tanssiin mukaan). S13.2 (2026-12-24): Sami pyysi toteutuksen; tyylit ovat Deltan ehdottamat disco, robotti ja valssi sekä alkuperäinen tanssi nimellä Piirroselokuva. Tyyli valitaan tanssin aikana napin vierestä, ja vaihto liukuu 0,8 sekunnissa edellisestä asennosta uuteen. Asennot ovat puhtaita funktioita tiedostossa src/viewer/dances.ts, joten tyylejä voi lisätä tai muuttaa koskematta luurankoon. S13.3 toteutettiin 2026-12-24 (suonet taipuivat nivelissä ja valtimot sykkivät), ja se poistettiin Samin pyynnöstä 2026-12-25. Toteutus löytyy commitista 76b108c, jos se halutaan takaisin. S13.3 poistettiin backlogista Samin päätöksellä 2026-12-25.",
       "stories": [
         {
           "id": "S13.1",
@@ -979,25 +979,6 @@
           ],
           "depends_on": [
             "S13.1"
-          ]
-        },
-        {
-          "id": "S13.3",
-          "title": "Luurangon verenkierto",
-          "type": "story",
-          "as_a": "käyttäjä",
-          "i_want": "nähdä tanssivan luurangon verisuonet ja sydämen sykkeen",
-          "so_that": "tanssi näyttää myös verenkierron",
-          "effort": "M",
-          "status": "todo",
-          "acceptance_criteria": [
-            "Tanssiva luuranko kantaa raajojen valtimot ja laskimot, ja suonet seuraavat niitä segmenttejä, joiden luiden vieressä ne kulkevat",
-            "Nivelen ylittävä suoni ei repeä näkyvästi irti (esim. reisivaltimo polvitaipeessa); toteutustapa sovitaan Samin kanssa",
-            "Valtimot sykkivät tanssin tahdissa"
-          ],
-          "depends_on": [
-            "S13.1",
-            "S14.2"
           ]
         }
       ]
