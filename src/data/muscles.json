@@ -545,7 +545,7 @@
     "name": { "fi": "kaksipäinen reisilihas", "la": "Musculus biceps femoris" },
     "origin": "Pitkä pää: istuinkyhmy. Lyhyt pää: reisiluun takapinnan karhea linja.",
     "insertion": "Päät muodostavat yhteisen jänteen, joka kiinnittyy pohjeluun päähän.",
-    "action": "Polven koukistus; osallistuu reiden ojennukseen lonkassa sekä ulkokiertoon lonkassa ja polvessa.",
+    "action": "Polven koukistus; osallistuu reiden ojennukseen lonkassa sekä ulkokiertoon lonkassa ja polvessa. Polven ulkokierto onnistuu vain polven ollessa koukussa.",
     "layer": "superficial",
     "sources": ["teachme-thigh-posterior", "fipat-ta2"]
   },
@@ -1190,7 +1190,7 @@
     "meshes": ["Multifidus lumborum.r", "Multifidus thoracis.r", "Multifidus cervicis.r"],
     "attachmentMeshes": ["Multifidus thoracis origin and insertion.r", "Multifidus cervicis origins and insertions.r"],
     "name": { "fi": "monihalkoinen lihas", "la": "Musculi multifidi" },
-    "origin": "Laaja lähtöalue: ristiluu, suoliluun takaoka, selän ojentajalihasten yhteinen lähtöjänne, lannenikamien nisälisäkkeet, T1–T3-nikamien poikkihaarakkeet ja C4–C7-nikamien nivelhaarakkeet.",
+    "origin": "Laaja lähtöalue: ristiluu, suoliluun takaoka, selän ojentajalihasten yhteinen lähtöjänne, lannenikamien nisälisäkkeet, rintanikamien (T1–T12) poikkihaarakkeet ja C4–C7-nikamien nivelhaarakkeet.",
     "insertion": "Säikeet nousevat 2–4 nikaman yli nikamien okahaarakkeisiin.",
     "action": "Tukee selkärankaa. Lihas on kehittynein lannerangan alueella.",
     "layer": "deep",
