@@ -31,16 +31,16 @@ export function FirstVisitNotice() {
     <dialog ref={ref} className="notice" aria-labelledby="notice-title" onClose={rememberNoticeSeen}>
       <h2 id="notice-title">Mistä kipu voi tulla?</h2>
       <p>
-        Klikkaa mallista kohtaa, johon sattuu. Lihastohtori näyttää lihakset, jotka voivat liittyä
-        kipuun siinä kohdassa.
+        Napauta mallista kohtaa, johon sattuu, tai kerro se omin sanoin. Lihastohtori näyttää lihakset,
+        jotka voivat liittyä kipuun siinä kohdassa.
       </p>
       <p>
-        Zoomaa aivan lähelle, niin päällimmäinen kerros kuoriutuu pois ja alta paljastuvat syvemmät
-        lihakset, jänteet ja kalvot. Zoomaus ulos tuo kerrokset takaisin.
+        Vedä syvyysliukua tai zoomaa aivan lähelle, niin päällimmäinen kerros kuoriutuu pois ja alta
+        paljastuvat syvemmät lihakset, jänteet ja kalvot.
       </p>
       <Disclaimer />
       <form method="dialog">
-        <button autoFocus>Aloita</button>
+        <button autoFocus className="primary">Aloita</button>
       </form>
     </dialog>
   )

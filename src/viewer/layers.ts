@@ -70,3 +70,18 @@ export function applyLayerVisibility(root: Object3D, visibility: LayerVisibility
 export function nextPeel(visibility: LayerVisibility): Layer | null {
   return PEEL_ORDER.find((layer) => visibility[layer]) ?? null
 }
+
+// The depth slider: how many of the outermost layers are off, 0 (all shown) to PEEL_ORDER.length
+// (only the bones). Layers can also be switched one by one, so this is the outermost one shown.
+export function depthOf(visibility: LayerVisibility): number {
+  const outermost = PEEL_ORDER.findIndex((layer) => visibility[layer])
+  return outermost === -1 ? PEEL_ORDER.length : outermost
+}
+
+export function atDepth(visibility: LayerVisibility, depth: number): LayerVisibility {
+  const next = { ...visibility }
+  PEEL_ORDER.forEach((layer, index) => {
+    next[layer] = index >= depth
+  })
+  return next
+}

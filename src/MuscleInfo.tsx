@@ -41,7 +41,7 @@ export function MuscleInfo({ muscle, connected, structures, onSelectMuscle, onSe
             {structures.map((structure) => (
               <li key={structure.id}>
                 <button type="button" onClick={() => onSelectStructure(structure.id)}>
-                  {structure.name.fi}
+                  <span className="name">{structure.name.fi}</span>
                 </button>
               </li>
             ))}
@@ -57,7 +57,7 @@ export function MuscleInfo({ muscle, connected, structures, onSelectMuscle, onSe
             {connected.map((c) => (
               <li key={c.muscle.id}>
                 <button type="button" onClick={() => onSelectMuscle(c.muscle.id)}>
-                  {c.muscle.name.fi}
+                  <span className="name">{c.muscle.name.fi}</span>
                   <span className="source-chain">{connectionSummary(c)}</span>
                 </button>
               </li>

@@ -1,4 +1,5 @@
 import type { LayerPart } from './data/layerParts'
+import { EvidenceMark } from './EvidenceMark'
 import { EVIDENCE_LABELS, refName } from './labels'
 import { type DistantSource, type PainSources, weakestEvidence } from './search/painSearch'
 
@@ -23,8 +24,10 @@ function DistantList({ sources, summary, onOpenChain }: SourceListProps) {
       {sources.map((source) => (
         <li key={source.muscle.id}>
           <button type="button" onClick={() => onOpenChain(source.muscle.id)}>
-            {source.muscle.name.fi}
-            <span className="source-chain">{summary(source)}</span>
+            <span className="name">{source.muscle.name.fi}</span>
+            <span className="source-chain">
+              <EvidenceMark evidence={weakestEvidence(source.path)} /> {summary(source)}
+            </span>
           </button>
         </li>
       ))}
@@ -43,7 +46,7 @@ function NamedList({ title, items, onSelect }: NamedListProps) {
         {items.map((item) => (
           <li key={item.id}>
             <button type="button" onClick={() => onSelect(item.id)}>
-              {item.name.fi}
+              <span className="name">{item.name.fi}</span>
             </button>
           </li>
         ))}

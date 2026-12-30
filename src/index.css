@@ -4,8 +4,16 @@
   --surface:        oklch(97% 0.008 240);
   --surface-raised: oklch(99.5% 0.004 240);
   --ink:            oklch(24% 0.02 250);
-  --ink-muted:      oklch(48% 0.02 250);
-  --line:           oklch(88% 0.01 240);
+  --ink-muted:      oklch(46% 0.02 250);
+  --line:           oklch(86% 0.012 240);
+  /* The stage: a pool of light behind the body, darker towards the edges */
+  --stage-light:    oklch(99% 0.006 230);
+  --stage:          oklch(93.5% 0.014 236);
+  --stage-edge:     oklch(87% 0.022 240);
+  /* The panel and the controls float over the stage */
+  --float:          oklch(99.5% 0.004 240 / 0.84);
+  --float-line:     oklch(60% 0.03 245 / 0.28);
+  --float-shadow:   0 1px 2px oklch(30% 0.04 250 / 0.1), 0 18px 48px -16px oklch(30% 0.04 250 / 0.32);
 
   /* Anatomy */
   --muscle:         oklch(58% 0.14 22);
@@ -24,7 +32,14 @@
   --step-0:  clamp(1.00rem, 0.96rem + 0.20vw, 1.10rem);
   --step-1:  clamp(1.20rem, 1.12rem + 0.40vw, 1.40rem);
   --step-2:  clamp(1.44rem, 1.30rem + 0.70vw, 1.80rem);
+  --step-3:  clamp(1.90rem, 1.60rem + 1.30vw, 2.60rem);
   --leading: 1.5;
+
+  --radius: 1.25rem;
+  /* Set by useStageInset.ts: what the panel covers of a phone's screen, and how far the free part
+     of the stage is from the middle of the window. */
+  --panel-height: 0px;
+  --stage-shift: 0px;
 
   color-scheme: light dark;
 }
@@ -34,9 +49,17 @@
     --surface:        oklch(20% 0.015 250);
     --surface-raised: oklch(25% 0.015 250);
     --ink:            oklch(94% 0.01 240);
-    --ink-muted:      oklch(72% 0.015 240);
-    --line:           oklch(34% 0.015 250);
+    --ink-muted:      oklch(74% 0.015 240);
+    --line:           oklch(36% 0.015 250);
+    --stage-light:    oklch(33% 0.03 245);
+    --stage:          oklch(21% 0.022 250);
+    --stage-edge:     oklch(14% 0.018 255);
+    --float:          oklch(23% 0.018 250 / 0.82);
+    --float-line:     oklch(80% 0.02 245 / 0.18);
+    --float-shadow:   0 1px 2px oklch(5% 0.02 250 / 0.4), 0 18px 48px -16px oklch(5% 0.02 250 / 0.8);
     --muscle-dim:     oklch(42% 0.06 22);
+    --source-distant: oklch(70% 0.16 300);
+    --focus:          oklch(74% 0.14 255);
   }
 }
 
@@ -47,32 +70,44 @@
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  overflow: hidden;
   font-family: var(--font);
   font-size: var(--step-0);
   line-height: var(--leading);
   color: var(--ink);
-  background: var(--surface);
+  background: var(--stage);
 }
 
-/* Mobile: model above, panel below. Desktop: fixed panel on the right. */
+[hidden] {
+  display: none !important;
+}
+
+/* The model fills the window; everything else floats over it. */
 main {
-  display: grid;
-  grid-template-rows: 1fr auto;
+  position: relative;
   height: 100dvh;
-}
-
-@media (min-width: 64rem) {
-  main {
-    grid-template-rows: 1fr;
-    grid-template-columns: 1fr clamp(20rem, 28vw, 26rem);
-  }
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 60rem 85dvh at calc(50% - var(--stage-shift)) 42%,
+    var(--stage-light),
+    var(--stage) 62%,
+    var(--stage-edge)
+  );
 }
 
 .viewer {
-  position: relative;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.viewer canvas {
+  touch-action: none;
 }
 
 .viewer-error {
@@ -82,166 +117,282 @@ main {
   color: var(--ink-muted);
 }
 
-.panel {
-  padding: 1rem;
-  background: var(--surface-raised);
-  border-top: 1px solid var(--line);
+.brand {
+  position: absolute;
+  z-index: 1;
+  top: 1.35rem;
+  left: 1.5rem;
+  margin: 0;
+  font-size: var(--step-0);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  pointer-events: none;
 }
 
+/* Floating surfaces */
+.panel,
+.rail,
+.icon-button,
+.view-buttons > * {
+  background: var(--float);
+  border: 1px solid var(--float-line);
+  box-shadow: var(--float-shadow);
+}
+
+/* Blurring what is behind is for screens with the power for it. */
 @media (min-width: 64rem) {
-  .panel {
-    border-top: 0;
-    border-left: 1px solid var(--line);
+  .panel,
+  .rail,
+  .view-buttons > * {
+    backdrop-filter: blur(20px) saturate(1.4);
   }
 }
 
-.panel > :not(dialog) {
+/* Panel */
+.panel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: clamp(20rem, 27vw, 25rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius);
+}
+
+.panel-body > :not(dialog) {
   max-width: 60ch;
   margin: 0 0 0.75rem;
 }
 
-/* On phones the panel is a bottom sheet: collapsed to its handle, half open or fully open, with
-   the model always visible above it. It scrolls instead of growing further. */
+.ask h2 {
+  margin: 0;
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.ask p {
+  margin: 0.4rem 0 1rem;
+  color: var(--ink-muted);
+}
+
 .sheet-handle {
   display: none;
 }
 
-@media (max-width: 63.99rem) {
-  .panel {
-    max-height: 45dvh;
-    padding-top: 0;
-    transition: max-height 200ms ease-out;
-  }
-
-  /* Leaves room above for the toolbar (up to three rows on narrow phones) and the view button;
-     the panel's padding and border come on top of the max-height. Never less than half. */
-  .panel[data-sheet='full'] {
-    max-height: max(45dvh, min(75dvh, calc(100dvh - 260px)));
-  }
-
-  /* Only the handle shows; the model has the rest of the screen. */
-  .panel[data-sheet='collapsed'] {
-    max-height: 44px;
-    padding-bottom: 0;
-    overflow: hidden;
-  }
-
-  /* Out of sight on phones, but still part of the button's accessible name. */
-  .wide-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  /* Narrow enough to share the first row with the area select and the tools toggle. */
-  .toolbar .search {
-    flex-basis: 10rem;
-  }
-
-  /* Narrow enough to share the first row with the search; the options list shows full names. */
-  .area-select {
-    width: 6.5rem;
-  }
-
-  /* Three layer buttons share the toolbar's second row. */
-  .layer-toggles button {
-    padding: 0.5rem 0.75rem;
-  }
-
-  .panel > .sheet-handle {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: calc(100% + 2rem);
-    max-width: none;
-    min-height: 44px;
-    margin: 0 -1rem 0.25rem;
-    padding: 0;
-    background: var(--surface-raised);
-    border: 0;
-    border-radius: 0;
-    cursor: grab;
-    touch-action: none;
-  }
-
-  .sheet-grip {
-    width: 2.5rem;
-    height: 0.3rem;
-    background: var(--line);
-    border-radius: 1rem;
-  }
+.panel-body {
+  margin-top: 1rem;
 }
 
-.region-name {
+.region-name,
+.muscle-name {
   font-size: var(--step-2);
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
-.empty-state {
+.empty-state,
+.source-hint,
+.disclaimer {
   color: var(--ink-muted);
 }
 
 .disclaimer {
   font-size: var(--step--1);
+}
+
+/* The data writes names in lower case, as Finnish does within a sentence. */
+.name,
+.muscle-name {
+  display: block;
+}
+
+.name::first-letter,
+.muscle-name::first-letter {
+  text-transform: uppercase;
+}
+
+/* The one field */
+.intent-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  background: var(--surface-raised);
+  border: 1.5px solid var(--ink);
+  border-radius: 1.625rem;
+}
+
+.intent-field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.intent-field svg {
+  flex: none;
+}
+
+.intent-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+.intent-field input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.intent-results {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intent-results li {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.intent-results li[aria-selected='true'] {
+  background: color-mix(in oklab, var(--ink) 9%, transparent);
+}
+
+.intent-results .name {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hint,
+.source-chain {
+  display: block;
+  font-size: var(--step--1);
   color: var(--ink-muted);
 }
 
-.notice {
-  max-width: min(32rem, calc(100vw - 2rem));
-  padding: 1.5rem;
-  color: var(--ink);
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
+.intent-empty {
+  margin: 1rem 0 0;
+  color: var(--ink-muted);
 }
 
-.notice::backdrop {
-  background: oklch(24% 0.02 250 / 0.4);
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
 }
 
-.notice h2 {
-  margin-top: 0;
-  font-size: var(--step-1);
+.chips button {
+  padding: 0.25rem 0.9rem;
+  background: none;
+  border-color: var(--float-line);
+  border-radius: 1.375rem;
 }
 
-.notice h3 {
-  margin: 1.25rem 0 0.5rem;
-  font-size: var(--step-0);
+.chips button[aria-pressed='true'] {
+  color: var(--surface-raised);
+  background: var(--ink);
 }
 
-.sources {
-  max-height: 85dvh;
-  overflow-y: auto;
+/* The way here */
+.trail {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: -0.6rem !important;
 }
 
-.sources ul,
-.facts-sources {
-  padding-left: 1.25rem;
+.trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail li {
+  display: flex;
+  align-items: center;
   font-size: var(--step--1);
 }
 
-.muscle-name {
-  margin-bottom: 0;
-  font-size: var(--step-1);
+.trail li:not(:first-child)::before {
+  content: '›';
+  margin: 0 0.4rem;
+  color: var(--ink-muted);
 }
 
+.trail button {
+  background: none;
+  border: 0;
+}
+
+.trail li button {
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.trail li button:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.trail :is(li button, li span) {
+  display: block;
+}
+
+.trail :is(li button, li span)::first-letter {
+  text-transform: uppercase;
+}
+
+.trail-back {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  margin-top: -4px;
+  padding: 0;
+}
+
+/* Results */
 .latin-name {
-  margin-top: 0.25rem;
+  margin-top: -0.5rem !important;
+  font-style: italic;
+  color: var(--ink-muted);
 }
 
-.pain-results h3 {
+.pain-results h3,
+.chain h3 {
   margin: 0 0 0.5rem;
   font-size: var(--step-1);
+  line-height: 1.25;
 }
 
 .source-heading {
-  margin: 1rem 0 0.25rem;
+  margin: 1.25rem 0 0.25rem;
   font-size: var(--step-0);
 }
 
@@ -264,14 +415,13 @@ main {
 }
 
 .source-subheading {
-  margin: 0.75rem 0 0.25rem;
+  margin: 0.9rem 0 0;
   font-size: var(--step--1);
 }
 
 .source-hint {
   margin: 0 0 0.5rem;
   font-size: var(--step--1);
-  color: var(--ink-muted);
 }
 
 .source-list {
@@ -280,26 +430,43 @@ main {
   list-style: none;
 }
 
+.source-list li + li {
+  border-top: 1px solid var(--float-line);
+}
+
 .source-list button {
-  width: 100%;
-  margin-bottom: 0.25rem;
+  position: relative;
+  width: calc(100% + 1.5rem);
+  margin: 0 -0.75rem;
+  padding: 0.6rem 2.25rem 0.6rem 0.75rem;
   font-size: var(--step-0);
+  line-height: 1.35;
   text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0.75rem;
 }
 
-.source-chain {
-  display: block;
-  font-size: var(--step--1);
-  color: var(--ink-muted);
+.source-list button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--ink-muted);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
 }
 
-.chain h3 {
-  margin: 1rem 0 0.5rem;
-  font-size: var(--step-1);
+.evidence {
+  margin-right: 0.15rem;
+  vertical-align: 0.1em;
 }
 
+/* The chain: the same numbers as on the model. */
 .chain-steps {
-  margin: 0 0 1rem;
+  margin: 1rem 0;
   padding: 0;
   list-style: none;
 }
@@ -307,7 +474,7 @@ main {
 /* Steps light up one by one from the pain point towards the source (useReveal). */
 .chain-steps li {
   opacity: 0.2;
-  transition: opacity 150ms ease-out;
+  transition: opacity 300ms ease-out;
 }
 
 .chain-steps li.lit {
@@ -315,36 +482,49 @@ main {
 }
 
 .chain-node {
-  display: block;
-  padding: 0.25rem 0.5rem;
-  font-weight: 700;
-  border-left: 4px solid var(--source-distant);
-}
-
-/* A tendon or fascia on the chain opens its info. */
-.chain-node-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   width: 100%;
   min-height: 44px;
+  padding: 0;
   font-size: var(--step-0);
+  font-weight: 700;
   text-align: left;
   background: none;
-  border-width: 0 0 0 4px;
-  border-color: var(--source-distant);
-  border-radius: 0;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  border: 0;
 }
 
-.chain-steps li:first-child .chain-node {
-  border-left-color: var(--pain);
+button.chain-node .name {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-muted);
+  text-underline-offset: 0.25em;
+}
+
+.step,
+.callout-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: oklch(16% 0.03 290);
+  background: oklch(82% 0.09 300);
+  border-radius: 50%;
+}
+
+.chain-steps li:first-child .step,
+.callout[data-tone='pain'] .callout-step {
+  background: var(--pain);
 }
 
 .chain-link {
-  margin: 0;
-  padding: 0.25rem 0 0.5rem 1.25rem;
+  margin: 0 0 0 calc(0.875rem - 1px);
+  padding: 0.25rem 0 0.75rem 1.625rem;
   font-size: var(--step--1);
-  border-left: 2px dashed var(--line);
-  margin-left: 1px;
+  border-left: 2px solid var(--line);
 }
 
 .chain-link p {
@@ -390,22 +570,25 @@ main {
   font-size: var(--step--1);
 }
 
+.sources ul,
+.facts-sources {
+  padding-left: 1.25rem;
+  font-size: var(--step--1);
+}
+
 a {
   color: var(--focus);
 }
 
-/* The source list stays at the bottom of the panel. */
-.panel {
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
+.panel-body > .sources-button {
+  margin: 0.5rem 0 0 -0.75rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink-muted);
+  background: none;
+  border-color: transparent;
 }
 
-.sources-button {
-  margin-top: auto;
-  align-self: flex-start;
-}
-
+/* Buttons */
 button {
   min-width: 44px;
   min-height: 44px;
@@ -415,163 +598,491 @@ button {
   color: var(--ink);
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   cursor: pointer;
 }
 
-/* Search on the left, layer toggles on the right, with room for the tools toggle at the right
-   edge; wraps to two rows on phones. */
-.toolbar {
+.primary {
+  padding-inline: 1.25rem;
+  font-weight: 700;
+  color: var(--surface-raised);
+  background: var(--ink);
+  border-color: var(--ink);
+  border-radius: 1.375rem;
+}
+
+@media (hover: hover) {
+  .source-list button:hover,
+  .chips button:not([aria-pressed='true']):hover,
+  .rail button:hover,
+  .trail-back:hover,
+  .panel-body > .sources-button:hover {
+    background: color-mix(in oklab, var(--ink) 8%, transparent);
+  }
+}
+
+/* Controls on the stage */
+.view-buttons {
   position: absolute;
-  top: 1rem;
-  right: calc(1rem + 44px + 0.5rem);
-  left: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.5rem;
-  pointer-events: none;
-}
-
-.toolbar > * {
-  pointer-events: auto;
-}
-
-.toolbar[hidden] {
-  display: none;
-}
-
-/* Hides the toolbar and the view button, so the model has the whole screen. An icon, so it stays
-   44px wide next to the toolbar on phones. */
-.tools-toggle {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  padding: 0;
-}
-
-.layer-toggles {
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.layer-toggles[hidden] {
-  display: none;
+.view-buttons > * {
+  border-radius: 1.375rem;
 }
 
-.search {
-  position: relative;
-  flex: 1 1 14rem;
-  max-width: 22rem;
-}
-
-.search input {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--ink);
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-}
-
-/* Next to the search; the layer toggles stay at the right edge. */
-.area-select {
-  margin-right: auto;
-}
-
-.area-select,
 .dance-style {
   min-height: 44px;
   padding: 0.5rem 0.75rem;
   font: inherit;
   font-size: var(--step--1);
   color: var(--ink);
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
 }
 
-.search-results {
+/* Beside the panel. */
+.corner {
   position: absolute;
-  top: calc(100% + 0.25rem);
-  right: 0;
-  left: 0;
-  max-height: 50dvh;
-  margin: 0;
-  padding: 0.25rem;
-  overflow-y: auto;
-  list-style: none;
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-}
-
-.search-results button {
-  width: 100%;
-  text-align: left;
-  border: 0;
-}
-
-.search-results button:hover {
-  background: var(--surface);
-}
-
-.search-results i,
-.latin-name {
-  font-style: italic;
-  color: var(--ink-muted);
-}
-
-.search-kind {
-  font-size: var(--step--1);
-  color: var(--ink-muted);
-}
-
-.search-empty {
-  padding: 0.5rem 1rem;
-  color: var(--ink-muted);
-}
-
-/* Checkbox-like marker so the state is not shown by colour alone. */
-.layer-toggles button::before {
-  content: '';
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-right: 0.5em;
-  vertical-align: -0.1em;
-  border: 2px solid currentColor;
-  border-radius: 0.2em;
-}
-
-.layer-toggles button[aria-pressed='true']::before {
-  background: currentColor;
-}
-
-.layer-toggles button[aria-pressed='false'] {
-  color: var(--ink-muted);
-}
-
-.view-buttons {
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
+  top: 1rem;
+  right: calc(clamp(20rem, 27vw, 25rem) + 1.75rem);
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.view-buttons[hidden] {
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.layers-toggle {
   display: none;
+}
+
+/* Layers of the body, from the outside in. */
+.rail-place {
+  position: absolute;
+  top: 50%;
+  left: 1.25rem;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.rail {
+  padding: 0.5rem;
+  border-radius: var(--radius);
+}
+
+.rail-depth {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.rail-extra {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0 0 2.25rem;
+  border-top: 1px solid var(--float-line);
+}
+
+.rail button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 11rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  line-height: 1.2;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+/* The layer's own colour; empty when it is off. */
+.rail button::before {
+  content: '';
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--layer);
+  border: 2px solid color-mix(in oklab, var(--layer), var(--ink) 35%);
+  border-radius: 50%;
+}
+
+.rail button[aria-pressed='false'] {
+  color: var(--ink-muted);
+}
+
+.rail button[aria-pressed='false']::before {
+  background: none;
+}
+
+[data-layer='superficial'] { --layer: oklch(60% 0.16 22); }
+[data-layer='deep']        { --layer: oklch(46% 0.13 20); }
+[data-layer='connective']  { --layer: oklch(86% 0.07 85); }
+[data-layer='bones']       { --layer: oklch(94% 0.02 85); }
+[data-layer='vessels']     { --layer: #cf1d1d; }
+[data-layer='nerves']      { --layer: oklch(82% 0.15 90); }
+[data-layer='ligaments']   { --layer: oklch(72% 0.04 240); }
+
+/* Arteries and veins. */
+.rail [data-layer='vessels']::before {
+  border-right-color: #2f55c2;
+  border-bottom-color: #2f55c2;
+}
+
+.rail [data-layer='vessels'][aria-pressed='true']::before {
+  background: linear-gradient(135deg, #cf1d1d 50%, #2f55c2 50%);
+}
+
+/* From the middle of the first row to the middle of the last (four rows of 44px). */
+.rail-slider {
+  position: absolute;
+  top: 8px;
+  left: 0.25rem;
+  width: 28px;
+  height: calc(4 * 44px - 16px);
+  margin: 0;
+  writing-mode: vertical-lr;
+  appearance: none;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.rail-slider::-webkit-slider-runnable-track {
+  width: 6px;
+  height: 100%;
+  margin-inline: auto;
+  background: linear-gradient(var(--line) calc(var(--depth) * 100%), var(--ink) 0);
+  border-radius: 3px;
+}
+
+.rail-slider::-moz-range-track {
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(var(--line) calc(var(--depth) * 100%), var(--ink) 0);
+  border-radius: 3px;
+}
+
+.rail-slider::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-left: -11px;
+  appearance: none;
+  background: var(--surface-raised);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.rail-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  background: var(--surface-raised);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+/* Name labels on the model (CalloutLabels.tsx). They step aside while the camera moves. */
+.callouts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: var(--step--1);
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+.callouts[data-moving] {
+  opacity: 0;
+  transition-duration: 60ms;
+}
+
+.callouts[data-moving] * {
+  pointer-events: none;
+}
+
+.callout {
+  --tone: var(--ink-muted);
+}
+
+.callout[data-tone='pain']      { --tone: var(--pain); }
+.callout[data-tone='local']     { --tone: var(--source-local); }
+.callout[data-tone='distant']   { --tone: var(--source-distant); }
+.callout[data-tone='tissue']    { --tone: oklch(72% 0.09 80); }
+.callout[data-tone='origin']    { --tone: #e73f30; }
+.callout[data-tone='insertion'] { --tone: #5dc0d6; }
+
+.callout svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.callout polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+
+.callout-point {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--tone);
+  border: 1.5px solid var(--surface-raised);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* The same shapes as in the panel: the pain point has its own ring on the model. */
+.callout[data-tone='distant'] .callout-point {
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.callout[data-tone='pain'] .callout-point {
+  display: none;
+}
+
+.callout-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: var(--label-width);
+  min-height: 44px;
+  padding: 0 0.5rem;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+  text-align: left;
+  background: none;
+  border: 0;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+span.callout-label {
+  pointer-events: none;
+}
+
+.callout[data-side='left'] .callout-label {
+  text-align: right;
+  transform: translate(-100%, -50%);
+}
+
+.callout-text {
+  display: block;
+}
+
+/* Reads over the model as well as beside it: the ground follows each line of the text. */
+.callout-text > span {
+  padding: 0.15rem 0.4rem;
+  background: var(--float);
+  border-radius: 0.4rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.callout-text::first-letter {
+  text-transform: uppercase;
+}
+
+.callout-label:is(:hover, :focus-visible) .callout-text > span,
+.callout[data-hovered] .callout-text > span {
+  color: var(--surface-raised);
+  background: var(--ink);
+}
+
+.callout:is([data-hovered], :has(:hover)) polyline {
+  stroke-width: 2;
+  opacity: 1;
+}
+
+/* Dialogs */
+.notice {
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 1.75rem;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--float-line);
+  border-radius: var(--radius);
+  box-shadow: var(--float-shadow);
+}
+
+.notice::backdrop {
+  background: oklch(20% 0.02 250 / 0.45);
+}
+
+.notice h2 {
+  margin-top: 0;
+  font-size: var(--step-2);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.notice h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: var(--step-0);
+}
+
+.sources {
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+/* Phones: the panel is a bottom sheet: collapsed to its handle and the field, half open or fully
+   open, with the model always visible above it. It scrolls instead of growing further. */
+@media (max-width: 63.99rem) {
+  .panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 45dvh;
+    padding: 0 1rem max(1rem, env(safe-area-inset-bottom));
+    background: var(--surface-raised);
+    border-width: 1px 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  /* Never less than half; the model keeps the rest. */
+  .panel[data-sheet='full'] {
+    max-height: max(45dvh, min(75dvh, calc(100dvh - 200px)));
+  }
+
+  .panel[data-sheet='collapsed'] {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .panel[data-sheet='collapsed'] :is(.panel-body, .ask) {
+    display: none;
+  }
+
+  /* With the tools hidden only the handle is left. */
+  [data-bare] .panel[data-sheet='collapsed'] {
+    padding-bottom: 0;
+  }
+
+  .panel > .sheet-handle {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% + 2rem);
+    min-height: 44px;
+    margin: 0 -1rem;
+    padding: 0;
+    background: var(--surface-raised);
+    border: 0;
+    border-radius: 0;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .sheet-grip {
+    width: 2.5rem;
+    height: 0.3rem;
+    background: var(--line);
+    border-radius: 1rem;
+  }
+
+  .ask p {
+    margin-bottom: 0.75rem;
+  }
+
+  .panel-body {
+    margin-top: 0.75rem;
+  }
+
+  /* One row that scrolls sideways, so the sheet stays low. */
+  .chips {
+    flex-wrap: nowrap;
+    margin-inline: -1rem !important;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chips button {
+    white-space: nowrap;
+  }
+
+  .brand {
+    top: 1.5rem;
+    left: 1rem;
+  }
+
+  .corner {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .layers-toggle {
+    display: grid;
+  }
+
+  .layers-toggle[aria-expanded='true'] {
+    color: var(--surface-raised);
+    background: var(--ink);
+  }
+
+  .rail-place {
+    top: calc(0.75rem + 44px + 0.5rem);
+    right: 0.75rem;
+    left: auto;
+    z-index: 2;
+    max-height: calc(100dvh - var(--panel-height) - 5rem);
+    overflow-y: auto;
+    border-radius: var(--radius);
+    transform: none;
+  }
+
+  .rail-place:not([data-open]) {
+    display: none;
+  }
+
+  .rail {
+    background: var(--surface-raised);
+  }
+
+  .view-buttons {
+    bottom: calc(var(--panel-height) + 0.75rem);
+    left: 0.75rem;
+  }
+
+  /* In a column beside the figure's legs. */
+  main:not([data-anatomy]) .view-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .callout-label {
+    padding: 0 0.15rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .callout-step {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
 }
 
 .visually-hidden {

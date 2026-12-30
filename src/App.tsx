@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { AREAS } from './areas'
+import { AREA_CALLOUTS, type Callout, type CalloutTarget, chainCallouts, muscleCallouts, painCallouts, partCallouts, structureCallouts } from './callouts'
 import { ChainView } from './ChainView'
 import { meshesOf, structures } from './data/connections'
 import { muscles } from './data/muscles'
 import { layerParts, PART_KINDS, partByMesh } from './data/layerParts'
+import { DepthRail } from './DepthRail'
 import { Disclaimer } from './Disclaimer'
 import { FirstVisitNotice } from './FirstVisitNotice'
+import { type Action, IntentField } from './IntentField'
 import { refName } from './labels'
 import { MuscleInfo } from './MuscleInfo'
-import { MuscleSearch } from './MuscleSearch'
 import { PainResults } from './PainResults'
+import { hasSide, type Place, placeLabel, viewOf } from './places'
 import {
   chainSteps,
   connectedMuscles,
@@ -21,9 +24,11 @@ import {
 import { SheetHandle, type SheetState } from './SheetHandle'
 import { SourcesDialog } from './SourcesDialog'
 import { StructureInfo } from './StructureInfo'
+import { type Crumb, Trail } from './Trail'
 import { useReveal } from './useReveal'
+import { useStageInset, WIDE } from './useStageInset'
 import { LayerPartInfo } from './LayerPartInfo'
-import type { Layer, LayerVisibility } from './viewer/layers'
+import { atDepth, type LayerVisibility, PEEL_ORDER } from './viewer/layers'
 import type { PainPoint } from './viewer/PainPicker'
 import type { BodyArea, BodySide } from './viewer/body'
 import { DANCE_STYLES, type DanceStyle } from './viewer/dances'
@@ -32,15 +37,6 @@ import { REGION_NAMES } from './viewer/regions'
 import { type Emphasis, type Focus, Viewer } from './viewer/Viewer'
 import { ViewerErrorBoundary } from './ViewerErrorBoundary'
 
-// The second part is dropped on phones to fit the toolbar; the group label keeps the context.
-const LAYER_LABELS: Record<Layer, [string, string]> = {
-  superficial: ['Pinnalliset', ' lihakset'],
-  deep: ['Syvät', ' lihakset'],
-  connective: ['Jänteet', ' ja kalvot'],
-  vessels: ['Verisuonet', ''],
-  nerves: ['Hermot', ''],
-  ligaments: ['Nivelsiteet', ' ja limapussit'],
-}
 // The vessels, nerves and ligaments are shown only when asked for.
 const DEFAULT_LAYERS: LayerVisibility = {
   superficial: true,
@@ -49,6 +45,19 @@ const DEFAULT_LAYERS: LayerVisibility = {
   vessels: false,
   nerves: false,
   ligaments: false,
+}
+
+// Labels beside the model: how many on each side, and how wide.
+const WIDE_LABELS = { maxPerSide: 10, labelWidth: 176 }
+const PHONE_LABELS = { maxPerSide: 3, labelWidth: 116 }
+// The chain's labels have a number too.
+const PHONE_CHAIN_LABELS = { maxPerSide: 3, labelWidth: 140 }
+const NO_CALLOUTS: Callout[] = []
+
+const wideScreen = window.matchMedia(WIDE)
+const watchWide = (onChange: () => void) => {
+  wideScreen.addEventListener('change', onChange)
+  return () => wideScreen.removeEventListener('change', onChange)
 }
 
 const findPart = (id: string) => layerParts.find((p) => p.id === id)
@@ -83,13 +92,13 @@ function statusText(selection: Selection, sources: PainSources | null): string {
   return `${region}: ${muscles(sources.local.length)}${structures} kipukohdassa, ${muscles(sources.distant.length)} kauempana`
 }
 
-// The back button names the view it returns to.
-function backLabel(previous: NonNullable<Selection>): string {
-  if (previous.kind === 'muscle') return refName(`muscle:${previous.id}`)
-  if (previous.kind === 'structure') return refName(`structure:${previous.id}`)
-  if (previous.kind === 'part') return partName(previous.id)
-  if (previous.kind === 'chain') return 'Takaisin kytkösketjuun'
-  return 'Takaisin tuloksiin'
+// What a view is called on the trail.
+function crumbLabel(selection: NonNullable<Selection>): string {
+  if (selection.kind === 'muscle') return refName(`muscle:${selection.id}`)
+  if (selection.kind === 'structure') return refName(`structure:${selection.id}`)
+  if (selection.kind === 'part') return partName(selection.id)
+  if (selection.kind === 'chain') return 'Kytkösketju'
+  return REGION_NAMES[selection.pain.region]
 }
 
 function App() {
@@ -110,7 +119,17 @@ function App() {
   // The whole-body figure's skeleton dances in its place.
   const [dancing, setDancing] = useState(false)
   const [danceStyle, setDanceStyle] = useState<DanceStyle>('classic')
+  // What is being written in the field; its suggestions take the panel's place.
+  const [query, setQuery] = useState('')
+  // The part of the body last jumped to.
+  const [place, setPlace] = useState<Place | null>(null)
+  const [turnKey, setTurnKey] = useState(0)
+  // On phones the layers open from a button.
+  const [layersOpen, setLayersOpen] = useState(false)
+  const wide = useSyncExternalStore(watchWide, () => wideScreen.matches)
   const panelRef = useRef<HTMLElement>(null)
+  const railRef = useRef<HTMLDivElement>(null)
+  const inset = useStageInset(panelRef, railRef)
 
   const pain = selection?.kind === 'pain' || selection?.kind === 'chain' ? selection.pain : null
   const painSources = useMemo(
@@ -129,6 +148,7 @@ function App() {
     return source ? chainSteps(source, selection.pain.region) : null
   }, [selection, painSources])
   const lit = useReveal(chain?.steps.length ?? 0, chain)
+  const chainRefs = useMemo(() => chain?.steps.slice(1), [chain])
 
   const toolsLabel = toolsHidden ? 'Näytä työkalut' : 'Piilota työkalut'
 
@@ -154,26 +174,32 @@ function App() {
       const { meshes } = selectedPart
       return { meshes, attachmentMeshes: [], aim: meshes, side }
     }
-    if (chain) return { meshes: chain.steps.flatMap(meshesOf), attachmentMeshes: [], aim: meshesOf(chain.steps.at(-1)!), side }
+    if (chain) return { meshes: chain.steps.flatMap(meshesOf), attachmentMeshes: [], aim: meshesOf(chain.steps.at(-1)!), side, include: pain?.point }
     return null
-  }, [selection, selectedMuscle, selectedStructure, selectedPart, chain, side])
+  }, [selection, selectedMuscle, selectedStructure, selectedPart, chain, side, pain])
   const focus = areaJump && areaJump.selection === selection ? areaJump.focus : selectionFocus
 
-  const jumpToArea = (id: string, areaSide: Side) => {
-    const area = AREAS.find((a) => a.id === id)
+  // Leaves the selection, so the panel asks for the exact point.
+  const goToPlace = (next: Place) => {
+    const area = AREAS.find((a) => a.id === next.area)
     if (!area) return
     const meshes = [...area.meshes]
+    const areaSide = next.side ?? (hasSide(next.area) ? side : 'right')
     setShowAnatomy(true)
     setDancing(false)
     setSide(areaSide)
-    const view = 'view' in area ? area.view : undefined
+    setHistory([])
+    setSelection(null)
+    setPlace({ ...next, side: areaSide, label: placeLabel({ ...next, side: areaSide }) })
+    const view = viewOf(next.region) ?? ('view' in area ? area.view : undefined)
     const focus = { meshes, attachmentMeshes: [], aim: meshes, keepDirection: true, view, side: areaSide }
-    setAreaJump({ focus, selection })
+    setAreaJump({ focus, selection: null })
+    setSheet((state) => (state === 'full' ? 'half' : state))
   }
 
-  // A part of the whole-body figure was clicked.
-  const selectBodyArea = (area: BodyArea, bodySide: BodySide) => {
-    jumpToArea(area, bodySide === 'left' ? 'left' : 'right')
+  const goToArea = (area: BodyArea, bodySide?: BodySide) => {
+    const areaSide = bodySide === 'centre' ? 'right' : bodySide
+    goToPlace({ area, side: areaSide, label: '' })
   }
 
   const showWholeBody = () => {
@@ -181,6 +207,9 @@ function App() {
     setSelection(null)
     setHistory([])
     setSide('right')
+    setPlace(null)
+    setAreaJump(null)
+    setLayers(DEFAULT_LAYERS)
     setResetKey((key) => key + 1)
   }
 
@@ -192,10 +221,11 @@ function App() {
     panel.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true })
   }, [selection])
 
-  // Changing the selection also opens a collapsed sheet, so what it shows is seen. Stable, so
-  // handlePick below stays stable.
+  // Changing the selection also puts the sheet half open, so what it shows is seen and the model
+  // too. Stable, so handlePick below stays stable.
   const select = useCallback((next: NonNullable<Selection>) => {
-    setSheet((state) => (state === 'collapsed' ? 'half' : state))
+    setQuery('')
+    setSheet('half')
     setSelection(next)
   }, [])
 
@@ -232,9 +262,8 @@ function App() {
     select({ kind: 'part', id })
   }
 
-  const goBack = () => {
-    const previous = history.at(-1)
-    if (!previous) return
+  // Back to an earlier view: `index` is its place in the history.
+  const goTo = (index: number, previous: NonNullable<Selection>) => {
     if (previous.kind === 'muscle') {
       const muscle = muscles.find((m) => m.id === previous.id)
       if (muscle) setLayers({ ...layers, [muscle.layer]: true })
@@ -244,7 +273,7 @@ function App() {
       const part = findPart(previous.id)
       if (part) setLayers({ ...layers, [part.layer]: true })
     }
-    setHistory(history.slice(0, -1))
+    setHistory(history.slice(0, index))
     select(previous)
   }
 
@@ -274,22 +303,83 @@ function App() {
     select({ kind: 'part', id: part.id })
   }, [select])
 
+  const openCallout = (target: CalloutTarget) => {
+    if (target.kind === 'area') goToArea(target.area, target.side)
+    else if (target.kind === 'muscle') selectMuscle(target.id)
+    else if (target.kind === 'structure') selectStructure(target.id)
+    else openChain(target.id)
+  }
+
+  const callouts = useMemo<Callout[]>(() => {
+    if (!showAnatomy) return wide && !dancing ? AREA_CALLOUTS : NO_CALLOUTS
+    if (chain && pain) return chainCallouts(pain, chain.steps, lit)
+    if (pain && painSources) return painCallouts(pain, painSources)
+    if (selectedMuscle) return muscleCallouts(selectedMuscle, muscleStructures, connected)
+    if (selectedStructure && links) return structureCallouts(selectedStructure, links)
+    return selectedPart ? partCallouts(selectedPart) : NO_CALLOUTS
+  }, [showAnatomy, wide, dancing, chain, pain, lit, painSources, selectedMuscle, muscleStructures, connected, selectedStructure, links, selectedPart])
+
+  const crumbs: Crumb[] = []
+  if (showAnatomy) crumbs.push({ key: 'body', label: 'Koko keho', go: showWholeBody })
+  // Skipped when the pain point picked there has the same name.
+  const picked = [...history, selection].find((entry) => entry?.kind === 'pain' || entry?.kind === 'chain')
+  if (place && !(picked && place.label.startsWith(crumbLabel({ ...picked, kind: 'pain' })))) {
+    crumbs.push({ key: 'place', label: place.label, go: () => goToPlace(place) })
+  }
+  ;[...history, selection].forEach((entry, i) => {
+    if (!entry) return
+    if (entry.kind === 'chain') {
+      const results = { kind: 'pain' as const, pain: entry.pain }
+      crumbs.push({ key: `${i}-results`, label: crumbLabel(results), go: () => goTo(i, results) })
+    }
+    crumbs.push({ key: `${i}`, label: crumbLabel(entry), go: () => goTo(i, entry) })
+  })
+
+  const turn = () => setTurnKey((key) => key + 1)
+  const dance = () => {
+    showWholeBody()
+    setDancing(true)
+  }
+  // Shows the anatomy where the person is, or the whole leg-to-head view from the figure.
+  const showLayers = (next: LayerVisibility) => {
+    setShowAnatomy(true)
+    setDancing(false)
+    setLayers(next)
+  }
+  const actions: Action[] = [
+    { id: 'vessels', label: 'Näytä verisuonet', words: ['verisuon', 'suonet', 'valtimo', 'laskimo'], run: () => showLayers({ ...layers, vessels: true }) },
+    { id: 'nerves', label: 'Näytä hermot', words: ['hermot', 'hermosto'], run: () => showLayers({ ...layers, nerves: true }) },
+    { id: 'ligaments', label: 'Näytä nivelsiteet ja limapussit', words: ['nivelsit', 'limapuss'], run: () => showLayers({ ...layers, ligaments: true }) },
+    { id: 'bones', label: 'Näytä vain luut', words: ['luut', 'luusto', 'luuranko'], run: () => showLayers(atDepth(layers, PEEL_ORDER.length)) },
+    { id: 'muscles', label: 'Näytä kaikki lihakset', words: ['lihakset', 'lihaksisto'], run: () => showLayers(atDepth(layers, 0)) },
+    { id: 'turn', label: 'Käännä ympäri', words: ['käännä', 'kierrä'], run: turn },
+    { id: 'body', label: 'Koko keho', words: ['koko', 'keho', 'alku'], run: showWholeBody },
+    { id: 'dance', label: 'Luurankotanssi', words: ['tanssi', 'luurankot'], run: dance },
+  ]
+
+  const writing = query.trim() !== ''
+  const asking = !selection && !place && !dancing
+
   return (
-    <main>
-      <h1 className="visually-hidden">Lihastohtori</h1>
+    <main data-anatomy={showAnatomy || undefined} data-bare={toolsHidden || undefined}>
+      <h1 className="brand" hidden={toolsHidden}>
+        Lihastohtori
+      </h1>
       <div className="viewer">
         <p className="visually-hidden">
-          3D-malli koko kehosta. Kehon osan valinta ja kipukohdan valinta mallista vaativat hiiren tai
-          kosketuksen. Lihaksia, jänteitä, kalvoja, verisuonia, hermoja ja nivelsiteitä voi hakea hakukentästä. Zoomaamalla aivan lähelle päällimmäinen kerros
-          kuoriutuu pois; kerrosvalitsin näyttää tilan.
+          3D-malli koko kehosta. Kipukohdan valinta mallista vaatii hiiren tai kosketuksen. Kehon osan voi
+          valita myös nimilapuista tai kirjoittamalla. Lihaksia, jänteitä, kalvoja, verisuonia, hermoja ja
+          nivelsiteitä voi hakea samasta kentästä. Zoomaamalla aivan lähelle päällimmäinen kerros kuoriutuu
+          pois; kerrosvalitsin näyttää tilan.
         </p>
         <ViewerErrorBoundary>
           <Viewer
             layers={layers}
             onLayersChange={setLayers}
             resetKey={resetKey}
+            turnKey={turnKey}
             showAnatomy={showAnatomy}
-            onSelectBodyArea={selectBodyArea}
+            onSelectBodyArea={goToArea}
             dancing={dancing}
             danceStyle={danceStyle}
             painPoint={pain}
@@ -298,145 +388,162 @@ function App() {
             side={side}
             onPick={handlePick}
             onPickPart={handlePickPart}
+            chain={chainRefs ? { refs: chainRefs, lit: lit - 1, referred: chain?.links[0]?.type === 'referred_pain' } : null}
+            callouts={callouts}
+            showCallouts={!toolsHidden}
+            onOpenCallout={openCallout}
+            inset={inset}
+            {...(wide ? WIDE_LABELS : chain ? PHONE_CHAIN_LABELS : PHONE_LABELS)}
           />
         </ViewerErrorBoundary>
-        <div className="toolbar" hidden={toolsHidden}>
-          <MuscleSearch onSelectMuscle={selectMuscle} onSelectStructure={selectStructure} onSelectPart={selectPart} />
-          <select
-            className="area-select"
-            aria-label="Siirry alueelle"
-            value=""
-            onChange={(event) => jumpToArea(event.target.value, side)}
+        <div className="corner">
+          {showAnatomy && !toolsHidden && (
+            <button type="button" className="icon-button layers-toggle" aria-expanded={layersOpen} aria-label="Kerrokset" title="Kerrokset" onClick={() => setLayersOpen(!layersOpen)}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                <path d="m12 4 8.5 4.5L12 13 3.5 8.5zM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5" />
+              </svg>
+            </button>
+          )}
+          <button
+            type="button"
+            className="icon-button"
+            aria-expanded={!toolsHidden}
+            aria-label={toolsLabel}
+            title={toolsLabel}
+            onClick={() => setToolsHidden(!toolsHidden)}
           >
-            <option value="" disabled>
-              Siirry
-            </option>
-            {AREAS.map((area) => (
-              <option key={area.id} value={area.id}>
-                {area.label}
-              </option>
-            ))}
-          </select>
-          <div className="layer-toggles" role="group" aria-label="Kerrokset" hidden={!showAnatomy}>
-            {(Object.keys(LAYER_LABELS) as Layer[]).map((layer) => (
-              <button
-                key={layer}
-                type="button"
-                aria-pressed={layers[layer]}
-                onClick={() => setLayers({ ...layers, [layer]: !layers[layer] })}
-              >
-                {LAYER_LABELS[layer][0]}
-                <span className="wide-only">{LAYER_LABELS[layer][1]}</span>
-              </button>
-            ))}
-          </div>
+            {/* Arrows out: give the model the whole screen. Arrows in: bring the tools back. */}
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              {toolsHidden ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
+            </svg>
+          </button>
         </div>
-        <button
-          type="button"
-          className="tools-toggle"
-          aria-expanded={!toolsHidden}
-          aria-label={toolsLabel}
-          title={toolsLabel}
-          onClick={() => setToolsHidden(!toolsHidden)}
-        >
-          {/* Arrows out: give the model the whole screen. Arrows in: bring the tools back. */}
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            {toolsHidden ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
-          </svg>
-        </button>
+        {showAnatomy && !toolsHidden && (
+          <div className="rail-place" ref={railRef} data-open={layersOpen || undefined}>
+            <DepthRail layers={layers} onChange={setLayers} />
+          </div>
+        )}
         <div className="view-buttons" hidden={toolsHidden}>
           {showAnatomy ? (
             <button type="button" onClick={showWholeBody}>
               Koko keho
             </button>
           ) : (
-            <>
-              <button type="button" onClick={() => setResetKey((key) => key + 1)}>
-                Palauta näkymä
-              </button>
-              <button type="button" onClick={() => setDancing(!dancing)}>
-                {dancing ? 'Lopeta tanssi' : 'Luurankotanssi'}
-              </button>
-              {dancing && (
-                <select
-                  className="dance-style"
-                  aria-label="Tanssityyli"
-                  value={danceStyle}
-                  onChange={(event) => setDanceStyle(event.target.value as DanceStyle)}
-                >
-                  {(Object.keys(DANCE_STYLES) as DanceStyle[]).map((style) => (
-                    <option key={style} value={style}>
-                      {DANCE_STYLES[style].label}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </>
+            <button type="button" onClick={dancing ? () => setDancing(false) : dance}>
+              {dancing ? 'Lopeta tanssi' : 'Luurankotanssi'}
+            </button>
+          )}
+          {!dancing && (
+            <button type="button" onClick={turn}>
+              Käännä ympäri
+            </button>
+          )}
+          {!showAnatomy && !dancing && (
+            <button type="button" onClick={() => setResetKey((key) => key + 1)}>
+              Palauta näkymä
+            </button>
+          )}
+          {dancing && (
+            <select className="dance-style" aria-label="Tanssityyli" value={danceStyle} onChange={(event) => setDanceStyle(event.target.value as DanceStyle)}>
+              {(Object.keys(DANCE_STYLES) as DanceStyle[]).map((style) => (
+                <option key={style} value={style}>
+                  {DANCE_STYLES[style].label}
+                </option>
+              ))}
+            </select>
           )}
         </div>
       </div>
-      <aside className="panel" ref={panelRef} data-sheet={sheet}>
+      <aside className="panel" ref={panelRef} data-sheet={sheet} hidden={toolsHidden && !selection}>
         <p className="visually-hidden" role="status">
           {statusText(selection, painSources)}
         </p>
         <SheetHandle state={sheet} onChange={setSheet} />
-        {pain && (
-          <>
-            <h2 className="region-name" tabIndex={-1} data-autofocus={selection?.kind === 'pain' || undefined}>
-              {REGION_NAMES[pain.region]}
-            </h2>
-            {painSources && selection?.kind === 'pain' && (
-              <PainResults
-                sources={painSources}
-                onSelectMuscle={selectMuscle}
-                onSelectStructure={selectStructure}
-                onSelectPart={selectPart}
-                onOpenChain={openChain}
-              />
-            )}
-            {chain && selection?.kind === 'chain' && (
-              <ChainView
-                muscleId={selection.muscleId}
-                steps={chain.steps}
-                links={chain.links}
-                lit={lit}
-                onBack={() => select({ kind: 'pain', pain })}
-                onSelectMuscle={selectMuscle}
-                onSelectStructure={selectStructure}
-              />
-            )}
-            <Disclaimer />
-          </>
+        {asking && !writing && (
+          <header className="ask">
+            <h2>Mihin sattuu?</h2>
+            <p>Napauta kehoa tai kerro omin sanoin.</p>
+          </header>
         )}
-        {(selectedMuscle || selectedStructure || selectedPart) && history.length > 0 && (
-          <button type="button" onClick={goBack}>
-            ← {backLabel(history.at(-1)!)}
-          </button>
-        )}
-        {selectedMuscle && (
-          <MuscleInfo
-            muscle={selectedMuscle}
-            connected={connected}
-            structures={muscleStructures}
+        {!toolsHidden && (
+          <IntentField
+            query={query}
+            onQuery={setQuery}
+            placeholder={asking ? 'vasemman polven takana' : 'Kehon osa, lihas tai toiminto'}
+            actions={actions}
+            onSelectPlace={goToPlace}
             onSelectMuscle={selectMuscle}
             onSelectStructure={selectStructure}
+            onSelectPart={selectPart}
+            onFocus={() => setSheet('full')}
           />
         )}
-        {selectedStructure && links && (
-          <StructureInfo
-            structure={selectedStructure}
-            links={links}
-            onSelectMuscle={selectMuscle}
-            onSelectStructure={selectStructure}
-          />
-        )}
-        {selectedPart && <LayerPartInfo part={selectedPart} />}
-        {!selection && (
-          <p className="empty-state">
-            {showAnatomy ? 'Klikkaa kohtaa, johon sattuu.' : 'Valitse kehon osa, jota haluat tutkia.'}
-          </p>
-        )}
-        <SourcesDialog />
+        <div className="panel-body" hidden={writing}>
+          <Trail crumbs={crumbs} />
+          {pain && (
+            <>
+              <h2 className="region-name" tabIndex={-1} data-autofocus={selection?.kind === 'pain' || undefined}>
+                {REGION_NAMES[pain.region]}
+              </h2>
+              {painSources && selection?.kind === 'pain' && (
+                <PainResults
+                  sources={painSources}
+                  onSelectMuscle={selectMuscle}
+                  onSelectStructure={selectStructure}
+                  onSelectPart={selectPart}
+                  onOpenChain={openChain}
+                />
+              )}
+              {chain && selection?.kind === 'chain' && (
+                <ChainView
+                  muscleId={selection.muscleId}
+                  steps={chain.steps}
+                  links={chain.links}
+                  lit={lit}
+                  onSelectMuscle={selectMuscle}
+                  onSelectStructure={selectStructure}
+                />
+              )}
+              <Disclaimer />
+            </>
+          )}
+          {selectedMuscle && (
+            <MuscleInfo
+              muscle={selectedMuscle}
+              connected={connected}
+              structures={muscleStructures}
+              onSelectMuscle={selectMuscle}
+              onSelectStructure={selectStructure}
+            />
+          )}
+          {selectedStructure && links && (
+            <StructureInfo
+              structure={selectedStructure}
+              links={links}
+              onSelectMuscle={selectMuscle}
+              onSelectStructure={selectStructure}
+            />
+          )}
+          {selectedPart && <LayerPartInfo part={selectedPart} />}
+          {!selection && place && (
+            <>
+              <h2 className="region-name">{place.label}</h2>
+              <p className="empty-state">Napauta mallista kohtaa, johon sattuu.</p>
+            </>
+          )}
+          {!selection && !dancing && !wide && (
+            <ul className="chips" aria-label="Siirry alueelle">
+              {AREAS.map((area) => (
+                <li key={area.id}>
+                  <button type="button" aria-pressed={place?.area === area.id} onClick={() => goToArea(area.id)}>
+                    {area.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <SourcesDialog />
+        </div>
       </aside>
       <FirstVisitNotice />
     </main>

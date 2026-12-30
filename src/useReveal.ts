@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
-const STEP_MS = 150
+// Long enough to see the line on the model grow to each step (ChainPath.tsx).
+const STEP_MS = 350
 
 // How many of `total` steps are shown: one at first, one more every STEP_MS after `key`
 // changes, or all at once with reduced motion.

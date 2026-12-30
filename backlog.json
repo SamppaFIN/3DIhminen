@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-25T09:30:00Z",
+    "generated_at": "2026-12-30T22:30:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -1155,6 +1155,110 @@
           "depends_on": [
             "S15.1",
             "S15.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "title": "Käli 2030",
+      "type": "epic",
+      "status": "done",
+      "description": "Sami 2026-12-30: 2030-käli Lihastohtoriin, parempi kuin Käli 2030 -demo. Delta tulkitsi pyynnön koko käyttöliittymän uudistukseksi; data ja haun logiikka eivät muuttuneet. Periaate: keho on käyttöliittymä. Malli täyttää näytön, ja kiinteän sivupaneelin ja työkalupalkin tilalla on yksi kelluva paneeli. Muuttui aiemmista storyista: S4.3:n hakukenttä on nyt kysymyskenttä, S4.4:n takaisin-painike on polun alussa, S6.3:n kutistettu alapaneeli näyttää kahvan ja kentän (työkalut piilotettuina vain kahvan, ja ilman valintaa koko paneeli on piilossa), ja S7.5:n aluepikavalinnat ovat työpöydällä nimilappuja ja puhelimessa myös nappirivi. Hahmolle maalattiin shortsit, jotta se pysyy neutraalina. Tarkistettu Chromiumilla (1440, 1280, 1024, 844 × 390, 390 ja 360 px, vaalea ja tumma); oikealla puhelimella ja oikealla näytönohjaimella ei ole vielä testattu. Vaakasuuntaisella puhelimella alapaneeli vie yli puolet näytöstä, ja hahmo jää pieneksi.",
+      "stories": [
+        {
+          "id": "S16.1",
+          "title": "Kelluva paneeli ja valaistu näyttämö",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä mallin koko näytöllä ja kaiken tekstin yhdessä paneelissa",
+          "so_that": "keho on pääosassa eikä käyttöliittymä peitä sitä",
+          "effort": "L",
+          "status": "done",
+          "acceptance_criteria": [
+            "Malli täyttää ikkunan ja keskittyy paneelin viereen jäävään vapaaseen tilaan, myös kun paneelin koko muuttuu",
+            "Työpöydällä paneeli on sisältönsä korkuinen; puhelimessa se on vedettävä alapaneeli",
+            "Anatomian ympärillä näkyy ihon ääriviiva, josta tunnistaa kehon osan",
+            "Sivulla ei ole vaaka- eikä pystyvieritystä leveyksillä 360–1440 px"
+          ],
+          "depends_on": [
+            "S6.3"
+          ]
+        },
+        {
+          "id": "S16.2",
+          "title": "Kysymyskenttä",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "kertoa omin sanoin, mihin sattuu",
+          "so_that": "löydän kohdan tuntematta anatomian nimiä",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "\"vasemman polven takana sattuu\" kääntää mallin vasempaan polveen takaa katsottuna",
+            "Jokainen kehon alue löytyy taivutetuilla suomen sanoilla, ja puoli tunnistetaan (places.test.ts)",
+            "Samasta kentästä löytyvät lihakset ja rakenteet suomeksi ja latinaksi sekä toiminnot",
+            "Kenttä siirtää vain kameraa; kipukohta napautetaan mallista (päätös 2026-10-03)"
+          ],
+          "depends_on": [
+            "S4.3",
+            "S7.5"
+          ]
+        },
+        {
+          "id": "S16.3",
+          "title": "Nimilaput mallissa",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä rakenteiden nimet mallin vieressä kuin atlaksessa",
+          "so_that": "minun ei tarvitse yhdistää listaa ja mallia päässäni",
+          "effort": "L",
+          "status": "done",
+          "acceptance_criteria": [
+            "Hahmolla, kipuhaun tuloksella, ketjulla ja tietopaneelilla on nimilaput, joiden viivat osoittavat rakenteeseen",
+            "Laput eivät mene päällekkäin eivätkä paneelin alle, ja ne väistyvät mallin liikkuessa",
+            "Kehon takana olevaan kohtaan vie pisteviiva",
+            "Hahmon laput toimivat näppäimistöllä"
+          ],
+          "depends_on": [
+            "S16.1"
+          ]
+        },
+        {
+          "id": "S16.4",
+          "title": "Ketju valona",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä mallissa, mitä reittiä kytkös kulkee",
+          "so_that": "ymmärrän yhteyden yhdellä silmäyksellä",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Viiva kasvaa kipukohdasta lähteeseen samaa tahtia kuin paneelin vaiheet, ja vaiheilla on samat numerot",
+            "Kudosreitti seuraa ketjun rakenteita; heijastekipu piirretään katkoviivan kaarena, koska sille ei ole kuvattu kudosyhteyttä",
+            "Valopiste kulkee viivan kerran; vähennetyllä liikkeellä viiva näkyy heti ilman sitä"
+          ],
+          "depends_on": [
+            "S3.3"
+          ]
+        },
+        {
+          "id": "S16.5",
+          "title": "Syvyysliukuri ja polku",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "mennä yhdellä liikkeellä syvemmälle ja nähdä, mistä tulin",
+          "so_that": "en eksy kerroksiin enkä näkymiin",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Pystyliukuri kuorii kerrokset järjestyksessä luihin asti ja toimii näppäimistöllä",
+            "Kerrokset saa edelleen päälle ja pois erikseen, ja liukuri seuraa zoomauksella kuorintaa",
+            "Polku näyttää reitin koko kehosta nykyiseen näkymään, ja sen osat ovat painettavia"
+          ],
+          "depends_on": [
+            "S12.3",
+            "S4.4"
           ]
         }
       ]

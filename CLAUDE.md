@@ -57,8 +57,8 @@ Käytännössä: lähes kaikki riippuvuudet käyvät, mutta GPL-lisensoituja kir
 | Dev-URL | `http://localhost:5173` (Vite), ei erillistä APIa |
 | Haarat | `main`; jokainen push mainiin julkaisee sivun |
 | Deploy | GitHub Pages GitHub Actionsin kautta (`.github/workflows/pages.yml`: lint, testit, build, julkaisu). Osoite https://samppafin.github.io/3DIhminen/. Vite käyttää suhteellista `base: './'`, joten polut toimivat Pages-alipolussa. |
-| Käyttöliittymä | Kyllä: 3D-näkymä on sovelluksen ydin. Ks. `design-brief.md`. |
-| Saavutettavuus | Kipukohdan valinta mallista vaatii hiiren tai kosketuksen. Näppäimistövaihtoehtoa ei tehdä (päätös 2026-10-03). Muut toiminnot (haku, tulokset, ketju, dialogit) toimivat näppäimistöllä. |
+| Käyttöliittymä | Kyllä: 3D-näkymä on sovelluksen ydin. Malli täyttää näytön, ja sen päällä on yksi kelluva paneeli (E16). Ks. `design-brief.md`. |
+| Saavutettavuus | Kipukohdan valinta mallista vaatii hiiren tai kosketuksen. Näppäimistövaihtoehtoa ei tehdä (päätös 2026-10-03). Muut toiminnot (kysymyskenttä, tulokset, ketju, syvyysliukuri, dialogit) toimivat näppäimistöllä. |
 | MVP-rajaus | Alaraaja polvesta alaspäin (sääri, pohje, jalkaterä). Valmis 2026-10-03. |
 | Laajennus | Koko keho vaiheittain (päätös 2026-10-03): A koko alaraaja, B yläraaja ja käsi, C vartalo, D pää ja kaula, E molemmat puolet (peilaus). Mallit Open3D:stä, pää ja kaula Z-Anatomysta. Alaraajan toteutus on laatutaso jokaiselle kehon osalle: erilliset lihakset, kiinnityskohdat, lähteistetty data, alueet ja kytkökset (Sami 2026-10-04). |
 | Aloitusnäkymä | Human Fall Flat -tyylinen oma koko kehon hahmo, josta zoomataan kehon osan anatomiaan (Sami 2026-10-04). Pelin omia hahmoja tai tiedostoja ei käytetä. |
@@ -116,8 +116,9 @@ Koko tikettipuu on tiedostossa `backlog.json`. Tarkista sen `_meta`-lohko ennen 
 | E13 | Luurankotanssi | S13.1 (M, luurankotanssi), S13.2 (M, tanssityylit) |
 | E14 | Verisuonet | S14.1 (M, lähdemallien päivitys), S14.2 (L, raajojen suonet), S14.3 (M, verisuonikerros näkymään), S14.4 (L, vartalon, pään ja kaulan suonet Z-Anatomysta), S14.5 (M, suonten tietopaneeli) |
 | E15 | Hermot, nivelsiteet ja limapussit | S15.1 (M, raajojen hermot), S15.2 (M, raajojen nivelsiteet ja limapussit), S15.3 (M, tietopaneeli), S15.4 (L, vartalon, pään ja kaulan hermot ja nivelsiteet) |
+| E16 | Käli 2030 | S16.1 (L, kelluva paneeli ja näyttämö), S16.2 (M, kysymyskenttä), S16.3 (L, nimilaput mallissa), S16.4 (M, ketju valona), S16.5 (M, syvyysliukuri ja polku) |
 
-Yhteensä 15 epiciä, 59 storya. MVP (E1–E5) valmistui 2026-10-03. Laajennuksen riskialtteimmat: S7.1 (aluejärjestelmän yleistys) ja E10 (Z-Anatomyn yhteensopivuus). E12 toteutettu 2026-10-20 (kuorinta zoomaamalla katsotun pinnan kohdalla, Samin valinta); pään ja kaulan kalvojen vienti vaatii Python 3.11:n ja bpy 4.5:n, jotka on asennettu Samin koneelle.
+Yhteensä 16 epiciä, 64 storya. MVP (E1–E5) valmistui 2026-10-03. Laajennuksen riskialtteimmat: S7.1 (aluejärjestelmän yleistys) ja E10 (Z-Anatomyn yhteensopivuus). E12 toteutettu 2026-10-20 (kuorinta zoomaamalla katsotun pinnan kohdalla, Samin valinta); pään ja kaulan kalvojen vienti vaatii Python 3.11:n ja bpy 4.5:n, jotka on asennettu Samin koneelle.
 
 ---
 

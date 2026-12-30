@@ -1,7 +1,7 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, Raycaster, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { muscles } from '../data/muscles'
-import { applyLayerVisibility, nextPeel } from './layers'
+import { applyLayerVisibility, atDepth, depthOf, nextPeel } from './layers'
 
 const ALL = { superficial: true, deep: true, connective: true, vessels: false, nerves: false, ligaments: false }
 
@@ -134,5 +134,20 @@ describe('nextPeel', () => {
   it('skips layers hidden by hand', () => {
     expect(nextPeel({ ...ALL, deep: false })).toBe('superficial')
     expect(nextPeel({ superficial: false, deep: true, connective: false, vessels: false, nerves: false, ligaments: false })).toBe('deep')
+  })
+})
+
+describe('depth slider', () => {
+  const all = { superficial: true, deep: true, connective: true, vessels: true, nerves: false, ligaments: false }
+
+  it('peels from the outside in and leaves the other layers alone', () => {
+    expect(atDepth(all, 1)).toEqual({ ...all, superficial: false })
+    expect(atDepth(all, 3)).toEqual({ ...all, superficial: false, deep: false, connective: false })
+    expect(atDepth(atDepth(all, 3), 0)).toEqual(all)
+  })
+
+  it('reads the depth from the outermost layer shown', () => {
+    for (const depth of [0, 1, 2, 3]) expect(depthOf(atDepth(all, depth))).toBe(depth)
+    expect(depthOf({ ...all, deep: false })).toBe(0)
   })
 })

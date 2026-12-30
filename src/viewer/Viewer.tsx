@@ -1,11 +1,16 @@
 import { Bounds, OrbitControls, useBounds, useGLTF } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
-import { type Dispatch, type SetStateAction, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { type Dispatch, type RefObject, type SetStateAction, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Box3, Group, Mesh, MeshBasicMaterial, type Object3D, type PerspectiveCamera, Vector3 } from 'three'
+import type { Callout, CalloutTarget } from '../callouts'
 import { meshesOf, type Structure } from '../data/connections'
 import type { Muscle } from '../data/muscles'
 import type { LayerPart } from '../data/layerParts'
 import type { DistantSource, PainSources } from '../search/painSearch'
+import { CalloutAnchors, type ShownCallout } from './Callouts'
+import { CalloutLabels } from './CalloutLabels'
+import { ChainPath } from './ChainPath'
+import { referredPath, tissuePath } from './chainPath'
 import { classifyArmRegion, computeArmLandmarks, trunkRegion } from './armRegions'
 import { highlightNodes } from './highlight'
 import { connectiveInFront, setConnectiveGlow } from './glow'
@@ -14,11 +19,15 @@ import { LayerPeel, MIN_DISTANCE } from './LayerPeel'
 import type { DanceStyle } from './dances'
 import { BODY_BOUNDS, type BodyArea, DANCE_BOUNDS, type BodySide } from './body'
 import { classifyHeadRegion, computeHeadLandmarks } from './headRegions'
-import { Mannequin } from './Mannequin'
+import { Mannequin, type Part, SKIN_URL } from './Mannequin'
 import { mirrorRightSide, mirrorX, type Side, sideOfPoint } from './mirror'
 import { type Classify, PainMarker, type PainPoint, PainPicker } from './PainPicker'
 import { classifyRegion, computeLandmarks, legCentreAt } from './regions'
+import { sampleParts } from './samples'
 import { Skeleton } from './Skeleton'
+import { freeShare, type Inset } from './stage'
+import { Floor, StageLight } from './StageLight'
+import { StageOffset } from './StageOffset'
 import { computeTrunkLandmarks } from './trunkRegions'
 
 // Relative to the page (base './' in vite.config.ts), so the models load under the GitHub Pages path too.
@@ -39,17 +48,21 @@ const FIT_MARGIN = 1.1
 // Keeps some of the leg in view when focusing on a small muscle.
 const MIN_FOCUS_DISTANCE = 0.3
 
+// How much of the label columns' width is kept free of the model.
+const LABEL_ROOM = 1.3
+
 // --source-local and --source-distant from design-brief.md, in sRGB.
 const LOCAL_COLOR = '#f29000'
 const DISTANT_COLOR = '#9260da'
 
 // Fits height and width separately, so the tall, narrow leg fills a portrait phone screen.
 // (drei's Bounds fits the largest dimension to both, which leaves the leg small on phones.)
-function fitDistance(size: Vector3, camera: PerspectiveCamera): number {
+// free: the share of the canvas that the panel and controls leave free (stage.ts).
+function fitDistance(size: Vector3, camera: PerspectiveCamera, free: { x: number; y: number }): number {
   const tanHalfVertical = Math.tan((camera.fov * Math.PI) / 360)
   const depth = Math.max(size.x, size.z)
-  const forHeight = size.y / 2 / tanHalfVertical
-  const forWidth = depth / 2 / (tanHalfVertical * camera.aspect)
+  const forHeight = size.y / 2 / (tanHalfVertical * free.y)
+  const forWidth = depth / 2 / (tanHalfVertical * camera.aspect * free.x)
   return FIT_MARGIN * Math.max(forHeight, forWidth) + depth / 2
 }
 
@@ -77,6 +90,8 @@ export type Focus = {
   keepDirection?: boolean
   view?: readonly [number, number, number]
   side?: Side
+  // Also in the picture: the pain point, which referred pain's muscle can be far from.
+  include?: Vector3
 }
 
 type NodeColors = Map<string, string | null>
@@ -127,7 +142,22 @@ type ModelProps = {
   onPickPart: (name: string) => void
   // Zooming past the surface in view peels layers (LayerPeel.tsx).
   onLayersChange: Dispatch<SetStateAction<LayerVisibility>>
+  // What the panel and controls cover; read when the camera moves.
+  inset: RefObject<Inset>
+  // A new value turns the view half way round the model.
+  turnKey: number
+  painPoint: PainPoint | null
+  // The chain's steps after the pain point, and how many of them have lit up.
+  chain: { refs: string[]; lit: number; referred: boolean } | null
+  callouts: Callout[]
+  maxPerSide: number
+  labelWidth: number
+  overlay: RefObject<HTMLElement | null>
+  onPlaceCallouts: (placed: ShownCallout[]) => void
 }
+
+// The parts of three-stdlib's OrbitControls used here.
+type TurnControls = { target: Vector3; getAzimuthalAngle: () => number; setAzimuthalAngle: (angle: number) => void }
 
 function isInside(object: Object3D | null, ...ancestors: Object3D[]): boolean {
   for (let node = object; node; node = node.parent) if (ancestors.includes(node)) return true
@@ -138,7 +168,27 @@ function setVisible(object: Object3D, visible: boolean): void {
   object.visible = visible
 }
 
-function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side, onPick, onPickPart, onLayersChange }: ModelProps) {
+function Model({
+  layers,
+  resetKey,
+  showAnatomy,
+  dancing,
+  nodeColors,
+  focus,
+  side,
+  onPick,
+  onPickPart,
+  onLayersChange,
+  inset,
+  turnKey,
+  painPoint,
+  chain,
+  callouts,
+  maxPerSide,
+  labelWidth,
+  overlay,
+  onPlaceCallouts,
+}: ModelProps) {
   const { scene: lower } = useGLTF(LOWER_LIMB_URL)
   const { scene: upper } = useGLTF(UPPER_LIMB_URL)
   const { scene: trunk } = useGLTF(TRUNK_URL)
@@ -164,6 +214,8 @@ function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side
   }, [root, scenes])
   const bounds = useBounds()
   const camera = useThree((state) => state.camera) as PerspectiveCamera
+  const controls = useThree((state) => state.controls) as unknown as TurnControls | null
+  const canvas = useThree((state) => state.gl.domElement)
   const legLandmarks = useMemo(() => computeLandmarks(lower), [lower])
   const armLandmarks = useMemo(() => computeArmLandmarks(upper), [upper])
   const trunkLandmarks = useMemo(() => computeTrunkLandmarks(trunk), [trunk])
@@ -216,13 +268,13 @@ function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side
       box.set(new Vector3(...min), new Vector3(...max))
     }
     const center = box.getCenter(new Vector3())
-    const distance = fitDistance(box.getSize(new Vector3()), camera)
+    const distance = fitDistance(box.getSize(new Vector3()), camera, freeShare(inset.current, canvas))
     bounds
       .refresh(box)
       .clip()
       .moveTo(center.clone().addScaledVector(DEFAULT_DIRECTION, distance))
       .lookAt({ target: center, up: [0, 1, 0] })
-  }, [bounds, camera, root, resetKey, showAnatomy, dancing])
+  }, [bounds, camera, canvas, inset, root, resetKey, showAnatomy, dancing])
 
   // Look at the focus from the side its aim lies on relative to the bones: deep calf muscles
   // from behind, plantar foot muscles from below. Runs once per new focus.
@@ -249,6 +301,7 @@ function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side
     attachments.traverse((object) => {
       if (focus.attachmentMeshes.includes(object.userData.name)) box.expandByObject(object)
     })
+    if (focus.include) box.expandByPoint(focus.include)
     const center = box.getCenter(new Vector3())
     // The landmarks are on the right side: an aim on the left is mirrored, and so is the direction.
     const flip = side === 'left' ? -1 : 1
@@ -267,17 +320,60 @@ function Model({ layers, resetKey, showAnatomy, dancing, nodeColors, focus, side
       : !focus.keepDirection && (outward.lengthSq() > 1e-6 || inFoot)
         ? outward.normalize().add(new Vector3(0, up, 0)).normalize()
         : camera.position.clone().sub(center).normalize()
-    const distance = Math.max(fitDistance(box.getSize(new Vector3()), camera), MIN_FOCUS_DISTANCE)
+    // Room for the name labels beside a selection.
+    const share = freeShare(inset.current, canvas, focus.keepDirection ? 0 : labelWidth * LABEL_ROOM)
+    const distance = Math.max(fitDistance(box.getSize(new Vector3()), camera, share), MIN_FOCUS_DISTANCE)
     bounds
       .refresh(box)
       .clip()
       .moveTo(center.clone().addScaledVector(direction, distance))
       .lookAt({ target: center, up: [0, 1, 0] })
-  }, [focus, root, upper, trunk, head, upperL, trunkL, headL, attachments, camera, bounds, legLandmarks, armLandmarks, trunkLandmarks])
+  }, [focus, root, upper, trunk, head, upperL, trunkL, headL, attachments, camera, canvas, inset, labelWidth, bounds, legLandmarks, armLandmarks, trunkLandmarks])
+
+  // The controls' damping makes the turn smooth.
+  const turned = useRef(turnKey)
+  useEffect(() => {
+    if (!controls || turned.current === turnKey) return
+    turned.current = turnKey
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const offset = camera.position.clone().sub(controls.target)
+      camera.position.copy(controls.target).add(offset.multiply(new Vector3(-1, 1, -1)))
+    } else {
+      controls.setAzimuthalAngle(controls.getAzimuthalAngle() + Math.PI)
+    }
+  }, [controls, camera, turnKey])
+
+  // The refs are the same for every step that lights up, so the path is worked out once.
+  const chainRefs = chain?.refs
+  const referred = chain?.referred ?? false
+  const chainLines = useMemo(() => {
+    if (!painPoint || !chainRefs) return []
+    const tissues = chainRefs.map((ref) => sampleParts(root, meshesOf(ref), side).map((s) => s.point))
+    return referred ? referredPath(painPoint.point, painPoint.normal, tissues.at(-1)!) : tissuePath(painPoint.point, tissues)
+  }, [painPoint, chainRefs, referred, root, side])
+  // Each step's label points at the middle of its line; the last one at the end, in the muscle.
+  const chainPoints = useMemo(
+    () => [null, ...chainLines.map((line, i) => line[i === chainLines.length - 1 ? line.length - 1 : Math.floor(line.length / 2)] ?? null)],
+    [chainLines],
+  )
 
   return (
     <>
       <primitive object={root} />
+      {chain && chainLines.length > 0 && <ChainPath key={chain.refs.join()} lines={chainLines} shown={chain.lit} dashed={referred} />}
+      <CalloutAnchors
+        root={root}
+        attachments={attachments}
+        skinUrl={SKIN_URL}
+        callouts={callouts}
+        chainPoints={chainPoints}
+        side={side}
+        inset={inset}
+        maxPerSide={maxPerSide}
+        labelWidth={labelWidth}
+        overlay={overlay}
+        onPlace={onPlaceCallouts}
+      />
       {showAnatomy && <PainPicker root={root} classify={classify} onPick={onPick} onPickPart={onPickPart} />}
       {showAnatomy && <LayerPeel root={root} focus={focus} resetKey={resetKey} layers={layers} onChange={onLayersChange} />}
     </>
@@ -318,37 +414,59 @@ function Attachments({ nodeNames, side }: { nodeNames: string[] | null; side: Si
   )
 }
 
-type ViewerProps = Omit<ModelProps, 'nodeColors'> & {
-  painPoint: PainPoint | null
+type ViewerProps = Omit<ModelProps, 'nodeColors' | 'overlay' | 'onPlaceCallouts'> & {
   emphasis: Emphasis | null
   onSelectBodyArea: (area: BodyArea, side: BodySide) => void
+  onOpenCallout: (target: CalloutTarget) => void
+  // Hides the labels, so nothing covers the model.
+  showCallouts: boolean
   danceStyle: DanceStyle
 }
 
-export function Viewer({ painPoint, emphasis, onSelectBodyArea, danceStyle, ...modelProps }: ViewerProps) {
+export function Viewer({ emphasis, onSelectBodyArea, onOpenCallout, showCallouts, danceStyle, ...modelProps }: ViewerProps) {
+  const { painPoint, showAnatomy, dancing, callouts } = modelProps
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const nodeColors = useMemo(() => emphasisColors(emphasis), [emphasis])
   const attachmentNodes = emphasis?.kind === 'muscle' ? (emphasis.muscle.attachmentMeshes ?? null) : null
+  const overlay = useRef<HTMLDivElement>(null)
+  const [placed, setPlaced] = useState<ShownCallout[]>([])
+  const [hovered, setHovered] = useState<Part | null>(null)
 
   return (
-    <Canvas camera={{ fov: 35, position: [0, 0.3, 1.5] }}>
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[1, 2, 2]} intensity={1.5} />
-      <directionalLight position={[-1, 1, -2]} intensity={0.8} />
-      <OrbitControls makeDefault minDistance={MIN_DISTANCE} />
-      <Suspense fallback={null}>
-        <Bounds maxDuration={reducedMotion ? 0.01 : 0.4}>
-          <Model {...modelProps} nodeColors={nodeColors} />
-        </Bounds>
-        <Attachments nodeNames={attachmentNodes} side={modelProps.side} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Mannequin visible={!modelProps.showAnatomy && !modelProps.dancing} onSelect={onSelectBodyArea} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Skeleton dancing={modelProps.dancing && !modelProps.showAnatomy} style={danceStyle} />
-      </Suspense>
-      {painPoint && <PainMarker point={painPoint.point} normal={painPoint.normal} />}
-    </Canvas>
+    <>
+      <Canvas camera={{ fov: 35, position: [0, 0.3, 1.5] }}>
+        <StageLight />
+        <StageOffset inset={modelProps.inset} />
+        <OrbitControls makeDefault minDistance={MIN_DISTANCE} />
+        <Suspense fallback={null}>
+          <Bounds maxDuration={reducedMotion ? 0.01 : 0.7}>
+            <Model {...modelProps} nodeColors={nodeColors} overlay={overlay} onPlaceCallouts={setPlaced} />
+          </Bounds>
+          <Attachments nodeNames={attachmentNodes} side={modelProps.side} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <Mannequin
+            look={showAnatomy ? 'ghost' : dancing ? 'hidden' : 'solid'}
+            hovered={hovered}
+            onHover={setHovered}
+            onSelect={onSelectBodyArea}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
+          <Skeleton dancing={dancing && !showAnatomy} style={danceStyle} />
+        </Suspense>
+        {!showAnatomy && <Floor />}
+        {painPoint && <PainMarker point={painPoint.point} normal={painPoint.normal} />}
+      </Canvas>
+      <CalloutLabels
+        ref={overlay}
+        hidden={!showCallouts}
+        callouts={callouts}
+        placed={placed}
+        hovered={hovered}
+        onHoverArea={setHovered}
+        onOpen={onOpenCallout}
+      />
+    </>
   )
 }

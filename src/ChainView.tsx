@@ -37,36 +37,41 @@ type Props = {
   links: (Connection | null)[]
   // How many steps have lit up so far.
   lit: number
-  onBack: () => void
   onSelectMuscle: (id: string) => void
   // Tendons and fascia on the chain open their own info.
   onSelectStructure: (id: string) => void
 }
 
-export function ChainView({ muscleId, steps, links, lit, onBack, onSelectMuscle, onSelectStructure }: Props) {
+export function ChainView({ muscleId, steps, links, lit, onSelectMuscle, onSelectStructure }: Props) {
   return (
     <section className="chain" aria-labelledby="chain-title">
-      <button type="button" onClick={onBack}>
-        ← Takaisin tuloksiin
-      </button>
       <h3 id="chain-title" tabIndex={-1} data-autofocus>
         Kytkösketju: {refName(`muscle:${muscleId}`)}
       </h3>
+      <p className="source-hint">
+        {links[0]?.type === 'referred_pain'
+          ? 'Katkoviivan kaari mallissa: tämä on kuvattu heijastekipuna, ei jänteen tai kalvon kautta.'
+          : 'Viiva mallissa kulkee samaa reittiä kipukohdasta lihakseen.'}
+      </p>
       <ol className="chain-steps">
         {steps.map((ref, i) => (
           <li key={ref} className={i < lit ? 'lit' : undefined}>
             {i > 0 && <ChainLink connection={links[i - 1]} />}
             {ref.startsWith('structure:') ? (
-              <button type="button" className="chain-node chain-node-link" onClick={() => onSelectStructure(ref.slice('structure:'.length))}>
-                {refName(ref)}
+              <button type="button" className="chain-node" onClick={() => onSelectStructure(ref.slice('structure:'.length))}>
+                <span className="step">{i + 1}</span>
+                <span className="name">{refName(ref)}</span>
               </button>
             ) : (
-              <span className="chain-node">{i === 0 ? `${refName(ref)} (kipukohta)` : refName(ref)}</span>
+              <span className="chain-node">
+                <span className="step">{i + 1}</span>
+                <span className="name">{i === 0 ? `${refName(ref)} (kipukohta)` : refName(ref)}</span>
+              </span>
             )}
           </li>
         ))}
       </ol>
-      <button type="button" onClick={() => onSelectMuscle(muscleId)}>
+      <button type="button" className="primary" onClick={() => onSelectMuscle(muscleId)}>
         Näytä lihaksen tiedot
       </button>
     </section>
