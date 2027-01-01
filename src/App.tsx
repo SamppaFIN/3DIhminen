@@ -379,6 +379,7 @@ function App() {
             resetKey={resetKey}
             turnKey={turnKey}
             showAnatomy={showAnatomy}
+            firstModel={AREAS.find((area) => area.id === place?.area)?.model}
             onSelectBodyArea={goToArea}
             dancing={dancing}
             danceStyle={danceStyle}

@@ -1,6 +1,5 @@
-import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Box3, Group, Matrix4, Mesh, MeshStandardMaterial, type Object3D, Vector3 } from 'three'
 import { DANCE_STYLES, type DanceStyle, ease, mixPoses, type Pose } from './dances'
 
@@ -8,9 +7,6 @@ import { DANCE_STYLES, type DanceStyle, ease, mixPoses, type Pose } from './danc
 // their joints, as in a 1929 cartoon. Bones are rigid anyway, so the gaps at the joints look right.
 // Every bone is a clone that shares its geometry with the anatomy models; the right side (at -X)
 // is mirrored to the left, as in mirror.ts.
-
-const MODELS = `${import.meta.env.BASE_URL}models`
-const URLS = ['lower-limb', 'upper-limb', 'trunk', 'head-neck'].map((name) => `${MODELS}/${name}.glb`)
 
 const BONE = '#efe6d2'
 const FADE_SECONDS = 0.4
@@ -36,6 +32,7 @@ function segmentOf(name: string): Segment | null {
   if (/^(Hip bone|Sacrum|Coccyx|Lumbar)/.test(name)) return 'pelvis'
   return null
 }
+// In the order of BODY_MODELS (models.ts).
 const DEFAULT_SEGMENT: Segment[] = ['pelvis', 'torso', 'torso', 'head']
 
 const leftName = (name: string) => name.replace(/\.r(\.?)$/, '.l$1')
@@ -176,11 +173,12 @@ function setOpacity(material: MeshStandardMaterial, opacity: number): void {
   material.depthWrite = opacity > 0.99
 }
 
-type Props = { dancing: boolean; style: DanceStyle }
+// scenes: the anatomy models, in the order of BODY_MODELS.
+type Props = { scenes: Object3D[]; dancing: boolean; style: DanceStyle }
 
-export function Skeleton({ dancing, style }: Props) {
-  const [lower, upper, trunk, head] = useGLTF(URLS)
-  const rig = useMemo(() => buildRig([lower.scene, upper.scene, trunk.scene, head.scene]), [lower, upper, trunk, head])
+export function Skeleton({ scenes, dancing, style }: Props) {
+  // Built once: the loaded models stay the same.
+  const [rig] = useState(() => buildRig(scenes))
   const pelvisRest = useMemo(() => rig.pelvis.position.clone(), [rig])
   const fade = useRef(0)
   const time = useRef(0)

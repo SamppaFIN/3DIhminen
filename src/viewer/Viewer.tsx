@@ -19,8 +19,9 @@ import { LayerPeel, MIN_DISTANCE } from './LayerPeel'
 import type { DanceStyle } from './dances'
 import { BODY_BOUNDS, type BodyArea, DANCE_BOUNDS, type BodySide } from './body'
 import { classifyHeadRegion, computeHeadLandmarks } from './headRegions'
-import { Mannequin, type Part, SKIN_URL } from './Mannequin'
+import { Mannequin, type Part } from './Mannequin'
 import { mirrorRightSide, mirrorX, type Side, sideOfPoint } from './mirror'
+import { BODY_MODELS, type BodyModel, type ModelName, modelsNeeded, modelsToLoad, modelUrl } from './models'
 import { type Classify, PainMarker, type PainPoint, PainPicker } from './PainPicker'
 import { classifyRegion, computeLandmarks, legCentreAt } from './regions'
 import { sampleParts } from './samples'
@@ -30,17 +31,8 @@ import { Floor, StageLight } from './StageLight'
 import { StageOffset } from './StageOffset'
 import { computeTrunkLandmarks } from './trunkRegions'
 
-// Relative to the page (base './' in vite.config.ts), so the models load under the GitHub Pages path too.
-const MODELS = `${import.meta.env.BASE_URL}models`
-const LOWER_LIMB_URL = `${MODELS}/lower-limb.glb`
-const UPPER_LIMB_URL = `${MODELS}/upper-limb.glb`
-const TRUNK_URL = `${MODELS}/trunk.glb`
-const HEAD_NECK_URL = `${MODELS}/head-neck.glb`
-const ATTACHMENTS_URL = `${MODELS}/attachments.glb`
-// The heart and the vessels of the trunk, head and neck; both sides, so not mirrored.
-const VESSELS_URL = `${MODELS}/vessels.glb`
-// The nerves and ligaments of the trunk, head and neck; likewise both sides.
-const NERVES_LIGAMENTS_URL = `${MODELS}/nerves-ligaments.glb`
+const ATTACHMENTS_URL = modelUrl('attachments')
+const NO_CALLOUTS: Callout[] = []
 
 // Default view: from the front, slightly from the outer side of the right leg.
 const DEFAULT_DIRECTION = new Vector3(-0.35, 0.15, 1).normalize()
@@ -126,7 +118,17 @@ function emphasisColors(emphasis: Emphasis | null): NodeColors | null {
   return colors
 }
 
+// A loaded model, and its left side if that is mirrored from the right.
+type LoadedModel = { scene: Object3D; left: Object3D | null }
+type LoadedModels = Partial<Record<ModelName, LoadedModel>>
+
 type ModelProps = {
+  // Holds the models loaded so far, so picking, highlighting and layers work across them.
+  root: Object3D
+  models: LoadedModels
+  attachments: Object3D | null
+  // Every model needed is loaded.
+  complete: boolean
   layers: LayerVisibility
   // Changing this value moves the camera back to the default view.
   resetKey: number
@@ -159,9 +161,37 @@ type ModelProps = {
 // The parts of three-stdlib's OrbitControls used here.
 type TurnControls = { target: Vector3; getAzimuthalAngle: () => number; setAzimuthalAngle: (angle: number) => void }
 
-function isInside(object: Object3D | null, ...ancestors: Object3D[]): boolean {
-  for (let node = object; node; node = node.parent) if (ancestors.includes(node)) return true
+function isInside(object: Object3D | null, model: LoadedModel | undefined): boolean {
+  for (let node = object; node; node = node.parent) if (node === model?.scene || node === model?.left) return true
   return false
+}
+
+// Where the body's parts are, once all the models they are read from are loaded.
+function computeBodyLandmarks({ 'lower-limb': lower, 'upper-limb': upper, trunk, 'head-neck': head }: LoadedModels) {
+  if (!lower || !upper || !trunk || !head) return null
+  return {
+    leg: computeLandmarks(lower.scene),
+    arm: computeArmLandmarks(upper.scene),
+    trunk: computeTrunkLandmarks(trunk.scene),
+    head: computeHeadLandmarks(head.scene),
+  }
+}
+
+// Puts a model under the root, with its left side mirrored from the right (mirror.ts). In a layout
+// effect, not during render: StrictMode renders twice. The root has the model before `onLoad`, so
+// what is then rendered finds its parts.
+function ModelFile({ name, root, onLoad }: { name: ModelName; root: Object3D; onLoad: (name: ModelName, model: LoadedModel) => void }) {
+  const { scene } = useGLTF(modelUrl(name))
+  const left = useMemo(() => (BODY_MODELS.includes(name as BodyModel) ? mirrorRightSide(scene) : null), [name, scene])
+  useLayoutEffect(() => {
+    const parts = left ? [scene, left] : [scene]
+    root.add(...parts)
+    onLoad(name, { scene, left })
+    return () => {
+      root.remove(...parts)
+    }
+  }, [name, root, scene, left, onLoad])
+  return null
 }
 
 function setVisible(object: Object3D, visible: boolean): void {
@@ -169,6 +199,10 @@ function setVisible(object: Object3D, visible: boolean): void {
 }
 
 function Model({
+  root,
+  models,
+  attachments,
+  complete,
   layers,
   resetKey,
   showAnatomy,
@@ -189,55 +223,28 @@ function Model({
   overlay,
   onPlaceCallouts,
 }: ModelProps) {
-  const { scene: lower } = useGLTF(LOWER_LIMB_URL)
-  const { scene: upper } = useGLTF(UPPER_LIMB_URL)
-  const { scene: trunk } = useGLTF(TRUNK_URL)
-  const { scene: head } = useGLTF(HEAD_NECK_URL)
-  const { scene: attachments } = useGLTF(ATTACHMENTS_URL)
-  const { scene: vessels } = useGLTF(VESSELS_URL)
-  const { scene: nervesLigaments } = useGLTF(NERVES_LIGAMENTS_URL)
-  // The left side of each model, mirrored from the right (mirror.ts).
-  const [lowerL, upperL, trunkL, headL] = useMemo(() => [lower, upper, trunk, head].map(mirrorRightSide), [lower, upper, trunk, head])
-  // One root for all models, so picking, highlighting and layers work across them. The models are
-  // moved under it in a layout effect, not during render: StrictMode renders twice, and moving them
-  // in a memo left them under the root it threw away.
-  const scenes = useMemo(
-    () => [lower, upper, trunk, head, lowerL, upperL, trunkL, headL, vessels, nervesLigaments],
-    [lower, upper, trunk, head, lowerL, upperL, trunkL, headL, vessels, nervesLigaments],
-  )
-  const root = useMemo(() => new Group(), [])
-  useLayoutEffect(() => {
-    root.add(...scenes)
-    return () => {
-      root.remove(...scenes)
-    }
-  }, [root, scenes])
   const bounds = useBounds()
   const camera = useThree((state) => state.camera) as PerspectiveCamera
   const controls = useThree((state) => state.controls) as unknown as TurnControls | null
   const canvas = useThree((state) => state.gl.domElement)
-  const legLandmarks = useMemo(() => computeLandmarks(lower), [lower])
-  const armLandmarks = useMemo(() => computeArmLandmarks(upper), [upper])
-  const trunkLandmarks = useMemo(() => computeTrunkLandmarks(trunk), [trunk])
-  const headLandmarks = useMemo(() => computeHeadLandmarks(head), [head])
-  const { neckY } = trunkLandmarks
+  const landmarks = useMemo(() => computeBodyLandmarks(models), [models])
 
   // The part of the body is known from the model the hit belongs to. The classifiers work on the
   // right side, so a point on the left is mirrored first.
-  const classify = useCallback<Classify>(
-    (hitPoint, hitNormal, object) => {
+  const classify = useMemo<Classify | null>(() => {
+    if (!landmarks) return null
+    const { elbowY } = landmarks.arm
+    const { neckY } = landmarks.trunk
+    return (hitPoint, hitNormal, object) => {
       const left = sideOfPoint(hitPoint) === 'left'
       const point = left ? mirrorX(hitPoint) : hitPoint
       const normal = left ? mirrorX(hitNormal) : hitNormal
-      if (isInside(object, head, headL)) {
-        return classifyHeadRegion(point, headLandmarks, { elbowY: armLandmarks.elbowY, ...trunkLandmarks })
-      }
-      if (isInside(object, trunk, trunkL)) return trunkRegion(point, armLandmarks.elbowY, neckY)
-      if (isInside(object, upper, upperL)) return classifyArmRegion(point, normal, armLandmarks, neckY)
-      return classifyRegion(point, normal, legLandmarks)
-    },
-    [upper, trunk, head, upperL, trunkL, headL, armLandmarks, legLandmarks, trunkLandmarks, headLandmarks, neckY],
-  )
+      if (isInside(object, models['head-neck'])) return classifyHeadRegion(point, landmarks.head, { elbowY, ...landmarks.trunk })
+      if (isInside(object, models.trunk)) return trunkRegion(point, elbowY, neckY)
+      if (isInside(object, models['upper-limb'])) return classifyArmRegion(point, normal, landmarks.arm, neckY)
+      return classifyRegion(point, normal, landmarks.leg)
+    }
+  }, [landmarks, models])
 
   useEffect(() => {
     performance.mark('model-ready')
@@ -250,23 +257,23 @@ function Model({
   useEffect(() => {
     applyLayerVisibility(root, layers)
     setConnectiveGlow(root, connectiveInFront(layers))
-  }, [root, layers])
+  }, [root, models, layers])
 
   useEffect(() => {
     highlightNodes(root, nodeColors, side)
-  }, [root, nodeColors, side])
+  }, [root, models, nodeColors, side])
 
-  // Default view: the whole figure, or all the muscles (not the bones, which reach the spine).
+  const latestFocus = useRef(focus)
+  useLayoutEffect(() => {
+    latestFocus.current = focus
+  }, [focus])
+
+  // Default view: the whole body. A focus frames the anatomy itself, once its model is loaded; until
+  // then the camera stays where it is, so the focus can keep its direction.
   useEffect(() => {
-    const box = new Box3()
-    if (showAnatomy) {
-      root.traverse((object) => {
-        if (object.userData.name === 'Muscles') box.expandByObject(object)
-      })
-    } else {
-      const { min, max } = dancing ? DANCE_BOUNDS : BODY_BOUNDS
-      box.set(new Vector3(...min), new Vector3(...max))
-    }
+    if (showAnatomy && latestFocus.current) return
+    const { min, max } = dancing ? DANCE_BOUNDS : BODY_BOUNDS
+    const box = new Box3(new Vector3(...min), new Vector3(...max))
     const center = box.getCenter(new Vector3())
     const distance = fitDistance(box.getSize(new Vector3()), camera, freeShare(inset.current, canvas))
     bounds
@@ -274,13 +281,17 @@ function Model({
       .clip()
       .moveTo(center.clone().addScaledVector(DEFAULT_DIRECTION, distance))
       .lookAt({ target: center, up: [0, 1, 0] })
-  }, [bounds, camera, canvas, inset, root, resetKey, showAnatomy, dancing])
+  }, [bounds, camera, canvas, inset, resetKey, showAnatomy, dancing])
 
   // Look at the focus from the side its aim lies on relative to the bones: deep calf muscles
-  // from behind, plantar foot muscles from below. Runs once per new focus.
+  // from behind, plantar foot muscles from below. Runs once per new focus, when the models it needs are
+  // loaded: an area its own parts, other things the landmarks of the whole body and the patches too.
   const focused = useRef<Focus | null>(null)
   useEffect(() => {
     if (!focus || focused.current === focus) return
+    const missing = new Set(focus.meshes)
+    root.traverse((object) => missing.delete(object.userData.name))
+    if (missing.size > 0 || !(landmarks || focus.keepDirection) || (focus.attachmentMeshes.length > 0 && !attachments)) return
     focused.current = focus
     const box = new Box3()
     const aimBox = new Box3()
@@ -293,33 +304,35 @@ function Model({
       if (focus.meshes.includes(object.userData.name)) box.expandByObject(object)
       if (focus.aim.includes(object.userData.name)) {
         aimBox.expandByObject(object)
-        inArm ||= isInside(object, upper, upperL)
-        inTrunk ||= isInside(object, trunk, trunkL)
-        inHead ||= isInside(object, head, headL)
+        inArm ||= isInside(object, models['upper-limb'])
+        inTrunk ||= isInside(object, models.trunk)
+        inHead ||= isInside(object, models['head-neck'])
       }
     })
-    attachments.traverse((object) => {
+    attachments?.traverse((object) => {
       if (focus.attachmentMeshes.includes(object.userData.name)) box.expandByObject(object)
     })
     if (focus.include) box.expandByPoint(focus.include)
     const center = box.getCenter(new Vector3())
     // The landmarks are on the right side: an aim on the left is mirrored, and so is the direction.
     const flip = side === 'left' ? -1 : 1
-    const aim = aimBox.getCenter(new Vector3()).multiply(new Vector3(flip, 1, 1))
-    // Trunk, head and neck muscles are seen from the side they lie on relative to the spine.
-    const bones = inHead
-      ? { x: 0, z: trunkLandmarks.atlasZ }
-      : inTrunk
-        ? { x: 0, z: trunkLandmarks.spineZ }
-        : legCentreAt(aim.y, inArm ? armLandmarks.boneCentres : legLandmarks.boneCentres)
-    const outward = new Vector3((aim.x - bones.x) * flip, 0, aim.z - bones.z)
-    const inFoot = !inArm && !inTrunk && !inHead && aim.y < legLandmarks.heelTopY
-    const up = inFoot ? (aim.y < legLandmarks.footMidY ? -0.8 : 0.8) : 0.3
-    const direction = focus.view
-      ? new Vector3(focus.view[0] * flip, focus.view[1], focus.view[2]).normalize()
-      : !focus.keepDirection && (outward.lengthSq() > 1e-6 || inFoot)
-        ? outward.normalize().add(new Vector3(0, up, 0)).normalize()
-        : camera.position.clone().sub(center).normalize()
+    let direction = camera.position.clone().sub(center).normalize()
+    if (focus.view) {
+      direction = new Vector3(focus.view[0] * flip, focus.view[1], focus.view[2]).normalize()
+    } else if (!focus.keepDirection && landmarks) {
+      const { leg, arm, trunk } = landmarks
+      const aim = aimBox.getCenter(new Vector3()).multiply(new Vector3(flip, 1, 1))
+      // Trunk, head and neck muscles are seen from the side they lie on relative to the spine.
+      const bones = inHead
+        ? { x: 0, z: trunk.atlasZ }
+        : inTrunk
+          ? { x: 0, z: trunk.spineZ }
+          : legCentreAt(aim.y, inArm ? arm.boneCentres : leg.boneCentres)
+      const outward = new Vector3((aim.x - bones.x) * flip, 0, aim.z - bones.z)
+      const inFoot = !inArm && !inTrunk && !inHead && aim.y < leg.heelTopY
+      const up = inFoot ? (aim.y < leg.footMidY ? -0.8 : 0.8) : 0.3
+      if (outward.lengthSq() > 1e-6 || inFoot) direction = outward.normalize().add(new Vector3(0, up, 0)).normalize()
+    }
     // Room for the name labels beside a selection.
     const share = freeShare(inset.current, canvas, focus.keepDirection ? 0 : labelWidth * LABEL_ROOM)
     const distance = Math.max(fitDistance(box.getSize(new Vector3()), camera, share), MIN_FOCUS_DISTANCE)
@@ -328,7 +341,7 @@ function Model({
       .clip()
       .moveTo(center.clone().addScaledVector(direction, distance))
       .lookAt({ target: center, up: [0, 1, 0] })
-  }, [focus, root, upper, trunk, head, upperL, trunkL, headL, attachments, camera, canvas, inset, labelWidth, bounds, legLandmarks, armLandmarks, trunkLandmarks])
+  }, [focus, root, models, attachments, camera, canvas, inset, labelWidth, bounds, landmarks])
 
   // The controls' damping makes the turn smooth.
   const turned = useRef(turnKey)
@@ -357,6 +370,9 @@ function Model({
     [chainLines],
   )
 
+  // The labels look for their parts once all of them are there.
+  const shownCallouts = showAnatomy && !complete ? NO_CALLOUTS : callouts
+
   return (
     <>
       <primitive object={root} />
@@ -364,8 +380,8 @@ function Model({
       <CalloutAnchors
         root={root}
         attachments={attachments}
-        skinUrl={SKIN_URL}
-        callouts={callouts}
+        skinUrl={modelUrl('skin')}
+        callouts={shownCallouts}
         chainPoints={chainPoints}
         side={side}
         inset={inset}
@@ -374,7 +390,8 @@ function Model({
         overlay={overlay}
         onPlace={onPlaceCallouts}
       />
-      {showAnatomy && <PainPicker root={root} classify={classify} onPick={onPick} onPickPart={onPickPart} />}
+      {/* Only with every part there: the search looks at all that lies near the point. */}
+      {showAnatomy && complete && classify && <PainPicker root={root} classify={classify} onPick={onPick} onPickPart={onPickPart} />}
       {showAnatomy && <LayerPeel root={root} focus={focus} resetKey={resetKey} layers={layers} onChange={onLayersChange} />}
     </>
   )
@@ -386,7 +403,7 @@ function showOnly(root: Object3D, nodeNames: string[] | null): void {
 
 // Origin (red) and insertion (blue) patches of the selected muscle, drawn on top of everything:
 // the muscle itself would otherwise cover its own attachments.
-function Attachments({ nodeNames, side }: { nodeNames: string[] | null; side: Side }) {
+function Attachments({ nodeNames, side, onLoad }: { nodeNames: string[] | null; side: Side; onLoad: (scene: Object3D) => void }) {
   const { scene } = useGLTF(ATTACHMENTS_URL)
   const mirror = useMemo(() => mirrorRightSide(scene), [scene])
   const material = useMemo(() => new MeshBasicMaterial({ vertexColors: true, depthTest: false, transparent: true }), [])
@@ -402,6 +419,10 @@ function Attachments({ nodeNames, side }: { nodeNames: string[] | null; side: Si
   }, [scene, mirror, material])
 
   useEffect(() => {
+    onLoad(scene)
+  }, [scene, onLoad])
+
+  useEffect(() => {
     showOnly(scene, side === 'right' ? nodeNames : null)
     showOnly(mirror, side === 'left' ? nodeNames : null)
   }, [scene, mirror, nodeNames, side])
@@ -414,7 +435,9 @@ function Attachments({ nodeNames, side }: { nodeNames: string[] | null; side: Si
   )
 }
 
-type ViewerProps = Omit<ModelProps, 'nodeColors' | 'overlay' | 'onPlaceCallouts'> & {
+type ViewerProps = Omit<ModelProps, 'root' | 'models' | 'attachments' | 'complete' | 'nodeColors' | 'overlay' | 'onPlaceCallouts'> & {
+  // The model of the part of the body opened, which is loaded before the others.
+  firstModel?: BodyModel
   emphasis: Emphasis | null
   onSelectBodyArea: (area: BodyArea, side: BodySide) => void
   onOpenCallout: (target: CalloutTarget) => void
@@ -423,14 +446,24 @@ type ViewerProps = Omit<ModelProps, 'nodeColors' | 'overlay' | 'onPlaceCallouts'
   danceStyle: DanceStyle
 }
 
-export function Viewer({ emphasis, onSelectBodyArea, onOpenCallout, showCallouts, danceStyle, ...modelProps }: ViewerProps) {
-  const { painPoint, showAnatomy, dancing, callouts } = modelProps
+export function Viewer({ firstModel, emphasis, onSelectBodyArea, onOpenCallout, showCallouts, danceStyle, ...modelProps }: ViewerProps) {
+  const { painPoint, showAnatomy, dancing, callouts, layers } = modelProps
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const nodeColors = useMemo(() => emphasisColors(emphasis), [emphasis])
   const attachmentNodes = emphasis?.kind === 'muscle' ? (emphasis.muscle.attachmentMeshes ?? null) : null
   const overlay = useRef<HTMLDivElement>(null)
   const [placed, setPlaced] = useState<ShownCallout[]>([])
   const [hovered, setHovered] = useState<Part | null>(null)
+  const [root] = useState(() => new Group())
+  const [models, setModels] = useState<LoadedModels>({})
+  const [attachments, setAttachments] = useState<Object3D | null>(null)
+  const addModel = useCallback((name: ModelName, model: LoadedModel) => setModels((current) => ({ ...current, [name]: model })), [])
+
+  const needs = { anatomy: showAnatomy, dancing, vessels: layers.vessels, first: firstModel }
+  const loaded = Object.keys(models) as ModelName[]
+  const complete = modelsNeeded(needs).every((name) => models[name])
+  // The figure stays until there is something to see in its place.
+  const look = showAnatomy && loaded.length > 0 ? 'ghost' : dancing && complete ? 'hidden' : 'solid'
 
   return (
     <>
@@ -440,24 +473,45 @@ export function Viewer({ emphasis, onSelectBodyArea, onOpenCallout, showCallouts
         <OrbitControls makeDefault minDistance={MIN_DISTANCE} />
         <Suspense fallback={null}>
           <Bounds maxDuration={reducedMotion ? 0.01 : 0.7}>
-            <Model {...modelProps} nodeColors={nodeColors} overlay={overlay} onPlaceCallouts={setPlaced} />
+            <Model
+              {...modelProps}
+              root={root}
+              models={models}
+              attachments={attachments}
+              complete={complete}
+              nodeColors={nodeColors}
+              overlay={overlay}
+              onPlaceCallouts={setPlaced}
+            />
           </Bounds>
-          <Attachments nodeNames={attachmentNodes} side={modelProps.side} />
         </Suspense>
+        {modelsToLoad(needs, loaded).map((name) => (
+          <Suspense key={name} fallback={null}>
+            <ModelFile name={name} root={root} onLoad={addModel} />
+          </Suspense>
+        ))}
+        {(attachmentNodes || attachments) && (
+          <Suspense fallback={null}>
+            <Attachments nodeNames={attachmentNodes} side={modelProps.side} onLoad={setAttachments} />
+          </Suspense>
+        )}
         <Suspense fallback={null}>
           <Mannequin
-            look={showAnatomy ? 'ghost' : dancing ? 'hidden' : 'solid'}
+            look={look}
             hovered={hovered}
             onHover={setHovered}
             onSelect={onSelectBodyArea}
           />
         </Suspense>
-        <Suspense fallback={null}>
-          <Skeleton dancing={dancing && !showAnatomy} style={danceStyle} />
-        </Suspense>
+        {BODY_MODELS.every((name) => models[name]) && (
+          <Skeleton scenes={BODY_MODELS.map((name) => models[name]!.scene)} dancing={dancing && !showAnatomy} style={danceStyle} />
+        )}
         {!showAnatomy && <Floor />}
         {painPoint && <PainMarker point={painPoint.point} normal={painPoint.normal} />}
       </Canvas>
+      <p className="loading" role="status">
+        {(showAnatomy || dancing) && !complete ? 'Ladataan anatomiaa…' : ''}
+      </p>
       <CalloutLabels
         ref={overlay}
         hidden={!showCallouts}

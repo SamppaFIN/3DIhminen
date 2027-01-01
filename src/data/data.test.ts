@@ -141,6 +141,9 @@ describe('3D model', () => {
     const nodeNames = modelNodeNames()
     const missing = AREAS.flatMap((a) => a.meshes.filter((name) => !nodeNames.has(name)).map((name) => `${a.id}: ${name}`))
     expect(missing).toEqual([])
+    // The model loaded first for an area has the area's first part.
+    const elsewhere = AREAS.filter((a) => !glbNodeNames(`public/models/${a.model}.glb`).has(a.meshes[0])).map((a) => a.id)
+    expect(elsewhere).toEqual([])
   })
 
   // The source model has no patches for these muscles. The first ones insert into soft tissue (tendons,

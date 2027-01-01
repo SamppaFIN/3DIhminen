@@ -3,14 +3,13 @@ import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Color, type Group, Mesh, MeshStandardMaterial, type Object3D } from 'three'
 import type { BodyArea, BodySide } from './body'
+import { modelUrl } from './models'
 
 // The whole-body figure: the body surface from Z-Anatomy, in the same frame as the anatomy models
 // (metres, +Y up, +Z front, right side at -X). Every skin region carries the body area and side
 // it belongs to (userData.area and userData.side, from scripts/export-skin.py); clicking a region
 // zooms into that area's anatomy on that side. Over the anatomy the skin stays as a ghost: only its
 // outline shows, so a part of the body is seen in its place.
-
-export const SKIN_URL = `${import.meta.env.BASE_URL}models/skin.glb`
 
 const SKIN = new Color('#e3bfa6')
 const SKIN_HOVER = new Color('#f2cdb2')
@@ -94,7 +93,7 @@ type Props = {
 export function Mannequin({ look, hovered: hoveredPart, onHover, onSelect }: Props) {
   const visible = look === 'solid'
   const hovered = visible ? key(hoveredPart) : null
-  const { scene } = useGLTF(SKIN_URL)
+  const { scene } = useGLTF(modelUrl('skin'))
   const materials = useMemo(() => {
     // One value for all, so the whole skin turns into its outline together.
     const ghost = { value: 0 }

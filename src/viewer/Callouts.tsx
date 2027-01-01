@@ -80,7 +80,8 @@ function longestWrap(callouts: Callout[], width: number, font: string): number {
 
 type Props = {
   root: Object3D
-  attachments: Object3D
+  // Null until they are loaded.
+  attachments: Object3D | null
   skinUrl: string
   callouts: Callout[]
   // The points of the chain's steps, for its labels (chainPath.ts).
@@ -109,7 +110,7 @@ export function CalloutAnchors({ root, attachments, skinUrl, callouts, chainPoin
           return point ? [{ point, normal: camera.position.clone().sub(point) }] : []
         }
         if ('area' in anchor) return sampleSkin(skin, anchor.area, anchor.side, hasSide(anchor.area))
-        if ('attachment' in anchor) return sampleAttachments(attachments, anchor.meshes, anchor.attachment, side)
+        if ('attachment' in anchor) return !attachments ? [] : sampleAttachments(attachments, anchor.meshes, anchor.attachment, side)
         return sampleParts(root, anchor.meshes, side)
       }),
     [callouts, chainPoints, root, attachments, skin, side, camera],
