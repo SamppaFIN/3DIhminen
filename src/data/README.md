@@ -91,13 +91,13 @@ Raajojen rakenteet ovat raajamalleista, vartalon, pään ja kaulan rakenteet `ne
 | `type` | `shared_tissue` \| `attachment` \| `referred_pain` \| `continuous` | Yhteinen jänne tai kalvo, kiinnittyminen toiseen rakenteeseen tai yhteinen kiinnityskohta, heijastekipu, tai rakenteen jatkuminen toiseen rakenteeseen. `continuous` yhdistää vain rakenteita ja näkyy rakenteen tiedoissa, mutta kipuhaku ja lihasten kytkökset eivät kulje sen kautta: raajaa ympäröivä kalvo yhdistäisi muuten raajan jokaisen kipukohdan kaikkiin kalvoon kiinnittyviin lihaksiin. |
 | `from` | `muscle:<id>` \| `structure:<id>` | Kytköksen toinen pää |
 | `to` | `muscle:<id>` \| `structure:<id>` \| `region:<id>` | Toinen pää. Alue (`region`, ks. `src/viewer/regions.ts`) vain heijastekivussa. |
-| `evidence` | `anatomy` \| `cadaver_study` \| `contested` | Näytön taso: anatominen perustieto, ruumiinavaus- tai kudostutkimus tai tieteellisesti kiistanalainen |
+| `evidence` | `anatomy` \| `cadaver_study` \| `experimental` \| `contested` | Näytön taso: anatominen perustieto, ruumiinavaus- tai kudostutkimus, koe (terveiden koehenkilöiden lihakseen on aiheutettu kipu, yleensä suolaliuoksella, ja he ovat kertoneet, missä se tuntuu) tai tieteellisesti kiistanalainen |
 | `description` | string | Käyttäjälle näytettävä kuvaus siitä, mitä lähteet kertovat |
 | `sources` | string[], vähintään 1 | Viittaukset `sources.json`-tiedoston id:ihin |
 
 Kaikki kentät ovat pakollisia. Heijastekipu kulkee aina lihaksesta alueeseen, ja muut tyypit yhdistävät vain lihaksia ja rakenteita. Skeema tarkistaa molemmat.
 
-Kuvaus kertoo, mitä lähteet raportoivat, eikä koskaan väitä, että jokin aiheuttaa kipua. Kiistanalaisessa näytössä kiistanalaisuus sanotaan kuvauksessa ääneen, ja sen lähteeksi merkitään kriittinen arvio.
+Kuvaus kertoo, mitä lähteet raportoivat, eikä koskaan väitä, että jokin aiheuttaa kipua. Heijastekivun alue on se, jonka lähde nimeää: jos tutkimus kertoo vain, että kipu oli potilaalle tuttu, mutta ei erottele lihaksia tai paikkoja, kytköstä ei lisätä. Kokeesta sanotaan, että se kertoo kivun säteilyn suunnan, ei yksittäisen ihmisen kivun lähdettä. Kiistanalaisessa näytössä kiistanalaisuus sanotaan kuvauksessa ääneen, ja sen lähteeksi merkitään kriittinen arvio.
 
 ## Lähde (`sources.json`)
 

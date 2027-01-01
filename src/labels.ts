@@ -6,6 +6,7 @@ import { REGION_NAMES } from './viewer/regions'
 export const EVIDENCE_LABELS: Record<string, string> = {
   anatomy: 'anatominen perustieto',
   cadaver_study: 'ruumiinavaustutkimukset',
+  experimental: 'koe terveillä koehenkilöillä',
   contested: 'kiistanalainen',
 }
 

@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2026-12-30T22:30:00Z",
+    "generated_at": "2027-01-01T13:39:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -1259,6 +1259,55 @@
           "depends_on": [
             "S12.3",
             "S4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "title": "Kevyempi lataus ja heijastekipu",
+      "type": "epic",
+      "status": "done",
+      "description": "Sami 2027-01-01: alkulatausta kevennetään lataamalla vain näkyvissä oleva kehon osa ja loput pyynnöstä, ja samalla viimeistellään puuttuvat yhteydet. Lataus: mallit olivat jo pakattuja eikä niissä ole tekstuureja, vaan kaikki kahdeksan tiedostoa (16,7 Mt) ladattiin heti. Nyt alussa ladataan vain iho (1,5 Mt). Heijastekipu: 29 uutta kytköstä 16 uudesta lähteestä, yhteensä 31. Mukaan otettiin vain lihakset, joiden heijastekivun paikan lähde nimeää. Esimerkiksi leveälle kantalihakselle, reiden lihaksille (polvikipu) ja kylkiluunkannattajille ei löytynyt tiivistelmistä lihaskohtaista paikkaa, joten niillä ei ole heijastekipukytköstä. Tarkistettu Chromiumilla vanhaa versiota vasten; oikealla puhelimella ei ole kokeiltu.",
+      "stories": [
+        {
+          "id": "S17.1",
+          "title": "Mallit ladataan tarpeen mukaan",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "että sivu aukeaa ilman koko kehon anatomian latausta",
+          "so_that": "pääsen alkuun nopeasti myös puhelimella",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Alussa ladataan vain iho; kehon osan avaaminen lataa ensin sen mallin ja sitten muut",
+            "Verisuonet ladataan vasta, kun ne näytetään, ja kiinnityskohdat vasta, kun lihas avataan",
+            "Kipukohdan voi valita vasta, kun kaikki lähellä olevat rakenteet ovat ladattuina, jotta tuloksista ei puutu mitään",
+            "Latauksesta kerrotaan näkymässä ja ruudunlukijalle"
+          ],
+          "depends_on": [
+            "S8.1",
+            "S14.3",
+            "S15.1"
+          ]
+        },
+        {
+          "id": "S17.2",
+          "title": "Lisää heijastekipukytköksiä",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "nähdä tutkimuksissa kuvatut heijastekivut muuallakin kuin kantapäässä",
+          "so_that": "löydän myös lähteet, joihin ei kulje jännettä tai kalvoa",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Jokaisella kytköksellä on lähde, joka nimeää lihaksen ja kivun paikan",
+            "Terveillä koehenkilöillä tehdyt kokeet erottuvat kiistanalaisista trigger point -löydöksistä omana näyttötasonaan",
+            "Jokainen uusi kytkös tulee näkyviin ainakin yhdessä mallin kipukohdassa"
+          ],
+          "depends_on": [
+            "S2.3",
+            "S10.4"
           ]
         }
       ]

@@ -96,8 +96,16 @@ describe('findPainSources', () => {
   it('does not trace calf or knee-pit pain on to the foot muscles', () => {
     for (const region of ['popliteal', 'calf'] as const) {
       const { distant } = findPainSources(['Medial head of gastrocnemius.r'], region)
-      expect(ids(distant.map((d) => d.muscle))).toEqual([])
+      // Referred pain has its own sources and is not a chain.
+      const chains = distant.filter((d) => d.path[0].type !== 'referred_pain')
+      expect(ids(chains.map((d) => d.muscle))).toEqual([])
     }
+  })
+
+  it('lists referred pain shown in an experiment before contested findings', () => {
+    const { distant } = findPainSources([], 'shoulder')
+    expect(distant.map((d) => weakestEvidence(d.path))).toEqual(['experimental', 'experimental', 'contested'])
+    expect(ids(distant.map((d) => d.muscle))).toEqual(['infraspinatus', 'supraspinatus', 'subscapularis'])
   })
 
   it('does not continue a chain past a muscle', () => {

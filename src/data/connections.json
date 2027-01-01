@@ -952,5 +952,266 @@
     "evidence": "anatomy",
     "description": "Ranteen kämmenpuoleinen side on kyynärvarren kalvon poikittainen paksuuntuma ranteen etupuolella.",
     "sources": ["teachme-hand-fascia"]
+  },
+  {
+    "id": "infraspinatus-shoulder-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:infraspinatus",
+    "to": "region:shoulder",
+    "evidence": "experimental",
+    "description": "Kun 20 terveen koehenkilön alempaan lapalihakseen ruiskutettiin väkevää suolaliuosta tai sitä painettiin, kaikki tunsivat heijastekipua olkapään ja olkavarren etupuolella. Koe kertoo, minne lihaksen kipu voi säteillä, ei sitä, mistä yksittäisen ihmisen kipu tulee.",
+    "sources": ["domenech-garcia-2016"]
+  },
+  {
+    "id": "infraspinatus-upper-arm-front-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:infraspinatus",
+    "to": "region:upper_arm_front",
+    "evidence": "experimental",
+    "description": "Kun 20 terveen koehenkilön alempaan lapalihakseen ruiskutettiin väkevää suolaliuosta tai sitä painettiin, kaikki tunsivat heijastekipua olkapään ja olkavarren etupuolella. Koe kertoo, minne lihaksen kipu voi säteillä, ei sitä, mistä yksittäisen ihmisen kipu tulee.",
+    "sources": ["domenech-garcia-2016"]
+  },
+  {
+    "id": "infraspinatus-upper-arm-lateral-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:infraspinatus",
+    "to": "region:upper_arm_lateral",
+    "evidence": "contested",
+    "description": "Potilasasiakirjoihin perustuvassa tutkimuksessa alemman lapalihaksen trigger pointeista heijastunut kipu tuntui useimmin olkavarren etu-ulkosivulla. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["kwon-2017", "quintner-2015"]
+  },
+  {
+    "id": "infraspinatus-forearm-lateral-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:infraspinatus",
+    "to": "region:forearm_lateral",
+    "evidence": "contested",
+    "description": "Potilasasiakirjoihin perustuvassa tutkimuksessa kyynärvarren ulkosivu oli toiseksi yleisin paikka, johon alemman lapalihaksen trigger pointeista heijastui kipua. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["kwon-2017", "quintner-2015"]
+  },
+  {
+    "id": "supraspinatus-shoulder-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:supraspinatus",
+    "to": "region:shoulder",
+    "evidence": "experimental",
+    "description": "Kun yhdeksän kivuttoman koehenkilön ylempään lapalihakseen ruiskutettiin väkevää suolaliuosta, kipu tuntui useimmin hartialihaksen alueella eikä ulottunut kyynärpään ohi. Koe kertoo, minne lihaksen kipu voi säteillä, ei sitä, mistä yksittäisen ihmisen kipu tulee.",
+    "sources": ["ford-2019"]
+  },
+  {
+    "id": "subscapularis-shoulder-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:subscapularis",
+    "to": "region:shoulder",
+    "evidence": "contested",
+    "description": "Kahdentoista olkapään ahtausoireesta kärsivän potilaan tutkimuksessa 42 prosentilla oli lavanaluslihaksessa aktiivisia trigger pointeja, joiden paikallinen ja heijastunut kipu toisti olkapään oireen. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["hidalgo-lozano-2010", "quintner-2015"]
+  },
+  {
+    "id": "multifidus-thigh-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:multifidus",
+    "to": "region:thigh_back",
+    "evidence": "experimental",
+    "description": "Kun 15 terveen koehenkilön alaselän monihalkoiseen lihakseen ruiskutettiin väkevää suolaliuosta, kahdeksan heistä tunsi heijastekipua takareidessä. Koe kertoo, minne lihaksen kipu voi säteillä, ei sitä, mistä yksittäisen ihmisen kipu tulee.",
+    "sources": ["cornwall-2006"]
+  },
+  {
+    "id": "multifidus-thigh-front-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:multifidus",
+    "to": "region:thigh_front",
+    "evidence": "experimental",
+    "description": "Kun 15 terveen koehenkilön alaselän monihalkoiseen lihakseen ruiskutettiin väkevää suolaliuosta, viisi heistä tunsi heijastekipua reiden etuosassa. Koe kertoo, minne lihaksen kipu voi säteillä, ei sitä, mistä yksittäisen ihmisen kipu tulee.",
+    "sources": ["cornwall-2006"]
+  },
+  {
+    "id": "tibialis-anterior-ankle-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:tibialis_anterior",
+    "to": "region:ankle",
+    "evidence": "experimental",
+    "description": "Kun 14 terveen koehenkilön etummaiseen säärilihakseen annettiin väkevää suolaliuosta, heijastekipu tuntui nilkan etupuolella. Koe kertoo, minne lihaksen kipu voi säteillä, ei sitä, mistä yksittäisen ihmisen kipu tulee.",
+    "sources": ["graven-nielsen-1998"]
+  },
+  {
+    "id": "adductor-longus-abdomen-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:adductor_longus",
+    "to": "region:abdomen",
+    "evidence": "experimental",
+    "description": "Kun 15 terveen miehen reiden pitkän lähentäjälihaksen jänteeseen ruiskutettiin väkevää suolaliuosta, kipu tuntui useimmilla vain nivusessa, mutta kolmasosalla se säteili alavatsalle. Koe kertoo, minne lihaksen kipu voi säteillä, ei sitä, mistä yksittäisen ihmisen kipu tulee.",
+    "sources": ["drew-2017"]
+  },
+  {
+    "id": "trapezius-temple-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:trapezius",
+    "to": "region:temple",
+    "evidence": "contested",
+    "description": "Kroonista jännityspäänsärkyä sairastavilla epäkäslihaksen yläosan painaminen tuotti heijastekipua kaulan takasivulle ja useimmilla myös ohimolle. Terveillä verrokeilla kipu ei levinnyt ohimolle. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2007", "quintner-2015"]
+  },
+  {
+    "id": "rectus-capitis-posterior-major-head-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:rectus_capitis_posterior_major",
+    "to": "region:head_back",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "rectus-capitis-posterior-major-temple-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:rectus_capitis_posterior_major",
+    "to": "region:temple",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "rectus-capitis-posterior-minor-head-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:rectus_capitis_posterior_minor",
+    "to": "region:head_back",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "rectus-capitis-posterior-minor-temple-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:rectus_capitis_posterior_minor",
+    "to": "region:temple",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "obliquus-capitis-superior-head-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:obliquus_capitis_superior",
+    "to": "region:head_back",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "obliquus-capitis-superior-temple-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:obliquus_capitis_superior",
+    "to": "region:temple",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "obliquus-capitis-inferior-head-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:obliquus_capitis_inferior",
+    "to": "region:head_back",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "obliquus-capitis-inferior-temple-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:obliquus_capitis_inferior",
+    "to": "region:temple",
+    "evidence": "contested",
+    "description": "Kymmenen jännityspäänsärkypotilaan tutkimuksessa niskan pienistä syvistä lihaksista heijastunut kipu levisi pään sivulle takaraivon ja ohimoluun alueelle. Tutkimus ei erottele ryhmän neljää lihasta toisistaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-de-las-penas-2006", "quintner-2015"]
+  },
+  {
+    "id": "temporalis-face-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:temporalis",
+    "to": "region:face",
+    "evidence": "contested",
+    "description": "Leukanivelen ja puremalihasten kipua sairastavilla naisilla ohimolihaksen trigger pointeista heijastunut kipu painottui kasvojen alueelle. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["alonso-blanco-2012", "quintner-2015"]
+  },
+  {
+    "id": "pterygoideus-lateralis-face-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:pterygoideus_lateralis",
+    "to": "region:face",
+    "evidence": "contested",
+    "description": "Tutkimuksessa painettiin 230 leukanivelpotilaan pään ja kaulan rakenteita. Ulomman siipilihaksen seutu oli yleisimpiä kohtia, joista kipu heijastui kasvojen ja pään alueelle, useimmin poskeen, korvaan ja otsaan. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["wright-2000", "quintner-2015"]
+  },
+  {
+    "id": "extensor-carpi-radialis-brevis-elbow-lateral-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:extensor_carpi_radialis_brevis",
+    "to": "region:elbow_lateral",
+    "evidence": "contested",
+    "description": "Tutkimuksessa oli 20 potilasta, joilla oli kyynärpään ulkosivun kipua (tenniskyynärpää). Heistä 13:lla ranteen lyhyen värttinäpuoleisen ojentajalihaksen painaminen tuotti heijastekivun, joka muistutti heidän tavallista kipuaan kyynärpään ulkosivulla ja kyynärvarressa. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-carnero-2007", "quintner-2015"]
+  },
+  {
+    "id": "extensor-carpi-radialis-longus-elbow-lateral-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:extensor_carpi_radialis_longus",
+    "to": "region:elbow_lateral",
+    "evidence": "contested",
+    "description": "Tutkimuksessa oli 20 potilasta, joilla oli kyynärpään ulkosivun kipua (tenniskyynärpää). Heistä yli puolella ranteen pitkän värttinäpuoleisen ojentajalihaksen painaminen tuotti heijastekivun, joka muistutti heidän tavallista kipuaan kyynärpään ulkosivulla ja kyynärvarressa. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-carnero-2007", "quintner-2015"]
+  },
+  {
+    "id": "brachioradialis-elbow-lateral-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:brachioradialis",
+    "to": "region:elbow_lateral",
+    "evidence": "contested",
+    "description": "Tutkimuksessa oli 20 potilasta, joilla oli kyynärpään ulkosivun kipua (tenniskyynärpää). Heistä kymmenellä olkavärttinälihaksen painaminen tuotti heijastekivun, joka muistutti heidän tavallista kipuaan kyynärpään ulkosivulla ja kyynärvarressa. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-carnero-2007", "quintner-2015"]
+  },
+  {
+    "id": "extensor-digitorum-elbow-lateral-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:extensor_digitorum",
+    "to": "region:elbow_lateral",
+    "evidence": "contested",
+    "description": "Tutkimuksessa oli 20 potilasta, joilla oli kyynärpään ulkosivun kipua (tenniskyynärpää). Heistä viidellä sormien ojentajalihaksen painaminen tuotti heijastekivun, joka muistutti heidän tavallista kipuaan kyynärpään ulkosivulla ja kyynärvarressa. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["fernandez-carnero-2007", "quintner-2015"]
+  },
+  {
+    "id": "quadratus-lumborum-lower-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:quadratus_lumborum",
+    "to": "region:lower_back",
+    "evidence": "contested",
+    "description": "Epäspesifistä alaselkäkipua sairastavilla nelikulmaisessa lannelihaksessa oli aktiivisia trigger pointeja, joiden paikallinen ja heijastunut kipu oli heille tuttu oire. Katsauksessa niitä oli 30–55 prosentilla potilaista. Toisessa tutkimuksessa heijastekipu ei kuitenkaan erottanut potilaita terveistä luotettavasti. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["iglesias-gonzalez-2013", "monclus-diez-2025", "hua-1994", "quintner-2015"]
+  },
+  {
+    "id": "gluteus-medius-lower-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:gluteus_medius",
+    "to": "region:lower_back",
+    "evidence": "contested",
+    "description": "Epäspesifistä alaselkäkipua sairastavilla keskimmäisessä pakaralihaksessa oli aktiivisia trigger pointeja, joiden paikallinen ja heijastunut kipu oli heille tuttu oire. Katsauksessa niitä oli 34–45 prosentilla potilaista. Toisessa tutkimuksessa heijastekipu ei kuitenkaan erottanut potilaita terveistä luotettavasti. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["iglesias-gonzalez-2013", "monclus-diez-2025", "hua-1994", "quintner-2015"]
+  },
+  {
+    "id": "piriformis-lower-back-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:piriformis",
+    "to": "region:lower_back",
+    "evidence": "contested",
+    "description": "Epäspesifistä alaselkäkipua sairastavien tutkimuksessa selän ja lonkan lihasten, myös päärynänmuotoisen lihaksen, aktiivisten trigger pointien paikallinen ja heijastunut kipu oli potilaille tuttu oire. Katsauksessa niitä oli päärynänmuotoisessa lihaksessa 42 prosentilla potilaista. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["iglesias-gonzalez-2013", "monclus-diez-2025", "quintner-2015"]
+  },
+  {
+    "id": "gluteus-minimus-calf-referred-pain",
+    "type": "referred_pain",
+    "from": "muscle:gluteus_minimus",
+    "to": "region:calf",
+    "evidence": "contested",
+    "description": "Tutkimukseen valittiin 15 iskiaspotilasta, joilla pienen pakaralihaksen painaminen tuotti heijastekipua reiteen ja pohkeeseen. Kun lihasta ärsytettiin neulalla, kipu tuntui pohkeessa kertaa kohti 73–100 prosentilla heistä. Trigger point -mallin tieteellinen perusta on kiistanalainen, vaikka itse kipuilmiöt ovat todellisia.",
+    "sources": ["skorupska-2015", "quintner-2015"]
   }
 ]

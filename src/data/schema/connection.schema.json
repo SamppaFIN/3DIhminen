@@ -28,8 +28,8 @@
         "pattern": "^(muscle|structure|region):[a-z][a-z0-9_]*$"
       },
       "evidence": {
-        "description": "anatomy: textbook anatomy. cadaver_study: dissection or histology studies. contested: clinical findings whose theoretical basis is disputed.",
-        "enum": ["anatomy", "cadaver_study", "contested"]
+        "description": "anatomy: textbook anatomy. cadaver_study: dissection or histology studies. experimental: pain induced in a muscle of healthy volunteers and drawn on a body map. contested: clinical findings whose theoretical basis is disputed.",
+        "enum": ["anatomy", "cadaver_study", "experimental", "contested"]
       },
       "description": {
         "description": "Shown to the user. Describes what the sources report; never says that something causes pain.",

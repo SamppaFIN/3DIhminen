@@ -8,7 +8,7 @@ const PAIN_STEPS = 3
 const CONNECTED_STEPS = 2
 
 // Evidence levels from strongest to weakest; a chain is as strong as its weakest link.
-export const EVIDENCE_ORDER = ['anatomy', 'cadaver_study', 'contested']
+export const EVIDENCE_ORDER = ['anatomy', 'cadaver_study', 'experimental', 'contested']
 
 export function weakestEvidence(path: Connection[]): string {
   return path.map((c) => c.evidence).reduce((a, b) => (EVIDENCE_ORDER.indexOf(b) > EVIDENCE_ORDER.indexOf(a) ? b : a))

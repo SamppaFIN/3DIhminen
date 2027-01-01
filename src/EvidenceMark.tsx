@@ -1,6 +1,6 @@
-// How well a link is known, as a line: unbroken for basic anatomy, dashed for cadaver studies, dotted
-// for contested ones. Always next to the same in words.
-const DASHES: Record<string, string | undefined> = { cadaver_study: '6 3', contested: '1 4' }
+// How well a link is known, as a line: unbroken for basic anatomy, dashed for cadaver studies, dashes
+// and dots for experiments, dotted for contested ones. Always next to the same in words.
+const DASHES: Record<string, string | undefined> = { cadaver_study: '6 3', experimental: '6 3.5 0.1 3.5', contested: '1 4' }
 
 export function EvidenceMark({ evidence }: { evidence: string }) {
   return (
