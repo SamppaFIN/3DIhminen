@@ -113,7 +113,11 @@ The same Z-Anatomy file as `head-neck.glb` above (same repository, commit and ch
 1. Kept the skin regions of the head, neck, trunk and limbs (both sides) and the front of the eyes. The hair and the regions of the perineum were removed.
 2. Stored in each region the body area and side it belongs to (glTF extras), merged the objects into two groups, "Skin" and "Eyes", and aligned them to the Open3D models as for `head-neck.glb`.
 3. Removed the materials; the app gives the figure flat skin and eye colours.
-4. Simplified the geometry with meshoptimizer (error 0.1 % of each mesh's size) and encoded it with meshopt compression.
+4. Simplified the geometry with meshoptimizer (error 0.1 % of each mesh's size).
+5. Kept only the outer face of each skin region (in the source each is a thin closed slab), joined the edges of neighbouring regions, by at most 1.5 mm, and averaged their normals there (`scripts/skin-surface.mjs`). Removed the texture coordinates.
+6. Encoded the geometry with meshopt compression.
+
+Step 5 was added on 2027-01-01 and run on the `skin.glb` published until then, not on a new export.
 
 Object names are unchanged from the source.
 

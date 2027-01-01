@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react'
-import { atDepth, depthOf, type Layer, type LayerVisibility, PEEL_ORDER } from './viewer/layers'
+import { atDepth, depthOf, type Layer, type LayerVisibility, PEEL_ORDER, reveal } from './viewer/layers'
 
 // The layers of the body from the outside in. The slider peels them one after another, like zooming
 // in on the model does; each button switches one layer alone.
 
 const DEPTH_LABELS: [Layer, string][] = [
+  ['skin', 'Iho'],
   ['superficial', 'Pinnalliset lihakset'],
   ['deep', 'Syvät lihakset'],
   ['connective', 'Jänteet ja kalvot'],
@@ -14,14 +15,14 @@ const EXTRA_LABELS: [Layer, string][] = [
   ['nerves', 'Hermot'],
   ['ligaments', 'Nivelsiteet ja limapussit'],
 ]
-const DEPTH_NAMES = ['kaikki kerrokset', 'syvät lihakset päällimmäisenä', 'jänteet ja kalvot päällimmäisenä', 'vain luut']
+const DEPTH_NAMES = ['iho päällimmäisenä', 'pinnalliset lihakset päällimmäisenä', 'syvät lihakset päällimmäisenä', 'jänteet ja kalvot päällimmäisenä', 'vain luut']
 
 type Props = { layers: LayerVisibility; onChange: (layers: LayerVisibility) => void }
 
 export function DepthRail({ layers, onChange }: Props) {
   const depth = depthOf(layers)
   const toggle = ([layer, label]: [Layer, string]) => (
-    <button key={layer} type="button" data-layer={layer} aria-pressed={layers[layer]} onClick={() => onChange({ ...layers, [layer]: !layers[layer] })}>
+    <button key={layer} type="button" data-layer={layer} aria-pressed={layers[layer]} onClick={() => onChange(layers[layer] ? { ...layers, [layer]: false } : reveal(layers, layer))}>
       {label}
     </button>
   )

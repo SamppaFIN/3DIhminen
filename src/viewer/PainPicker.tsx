@@ -22,8 +22,9 @@ type PainPickerProps = {
   root: Object3D
   classify: Classify
   onPick: (pain: PainPoint) => void
-  // A tap on a shown vessel, nerve or ligament opens it (its part's name) instead of picking pain.
-  onPickPart: (name: string) => void
+  // A tap on a shown vessel, nerve or ligament opens it (its part's name) instead of picking pain. Null
+  // when the skin covers them.
+  onPickPart: ((name: string) => void) | null
 }
 
 export function PainPicker({ root, classify, onPick, onPickPart }: PainPickerProps) {
@@ -50,7 +51,7 @@ export function PainPicker({ root, classify, onPick, onPickPart }: PainPickerPro
       const start = release(event)
       if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_TOLERANCE_PX) return
       const rect = canvas.getBoundingClientRect()
-      const part = pickLayerPart(camera, root, { x: event.clientX - rect.left, y: event.clientY - rect.top }, rect)
+      const part = onPickPart && pickLayerPart(camera, root, { x: event.clientX - rect.left, y: event.clientY - rect.top }, rect)
       if (part) {
         onPickPart(part)
         return

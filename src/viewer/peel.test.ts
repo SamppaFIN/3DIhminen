@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { accumulate, peelNext, prunePeeled, restoreAll, restoreNext } from './peel'
 
-const ALL = { superficial: true, deep: true, connective: true, vessels: false, nerves: false, ligaments: false }
+const ALL = { skin: false, superficial: true, deep: true, connective: true, vessels: false, nerves: false, ligaments: false }
 
 describe('accumulate', () => {
   it('fills a step from several moves in one direction', () => {
@@ -22,13 +22,19 @@ describe('peelNext and restoreNext', () => {
     const second = peelNext(first.stack, first.layers, 0.4)!
     expect(second.layers).toEqual({ ...ALL, superficial: false, deep: false })
     const third = peelNext(second.stack, second.layers, 0.3)!
-    expect(third.layers).toEqual({ superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
+    expect(third.layers).toEqual({ skin: false, superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
     expect(peelNext(third.stack, third.layers, 0.2)).toBeNull()
 
     const back = restoreNext(third.stack, third.layers)!
     expect(back.layers).toEqual({ ...ALL, superficial: false, deep: false })
     expect(back.distance).toBe(0.3)
     expect(back.stack.map((entry) => entry.layer)).toEqual(['superficial', 'deep'])
+  })
+
+  it('peels the skin before the muscles when it is shown', () => {
+    const first = peelNext([], { ...ALL, skin: true }, 0.5)!
+    expect(first.layers).toEqual(ALL)
+    expect(peelNext(first.stack, first.layers, 0.4)!.layers).toEqual({ ...ALL, superficial: false })
   })
 
   it('forgets layers shown again by hand', () => {
@@ -58,6 +64,6 @@ describe('peelNext and restoreNext', () => {
       { layer: 'superficial' as const, distance: 0.5 },
       { layer: 'deep' as const, distance: 0.4 },
     ]
-    expect(restoreAll(stack, { superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })).toEqual({ ...ALL, connective: false })
+    expect(restoreAll(stack, { skin: false, superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })).toEqual({ ...ALL, connective: false })
   })
 })

@@ -28,7 +28,7 @@ import { type Crumb, Trail } from './Trail'
 import { useReveal } from './useReveal'
 import { useStageInset, WIDE } from './useStageInset'
 import { LayerPartInfo } from './LayerPartInfo'
-import { atDepth, type LayerVisibility, PEEL_ORDER } from './viewer/layers'
+import { atDepth, type Layer, type LayerVisibility, PEEL_ORDER, reveal } from './viewer/layers'
 import type { PainPoint } from './viewer/PainPicker'
 import type { BodyArea, BodySide } from './viewer/body'
 import { DANCE_STYLES, type DanceStyle } from './viewer/dances'
@@ -37,8 +37,9 @@ import { REGION_NAMES } from './viewer/regions'
 import { type Emphasis, type Focus, Viewer } from './viewer/Viewer'
 import { ViewerErrorBoundary } from './ViewerErrorBoundary'
 
-// The vessels, nerves and ligaments are shown only when asked for.
+// The skin, vessels, nerves and ligaments are shown only when asked for.
 const DEFAULT_LAYERS: LayerVisibility = {
+  skin: false,
   superficial: true,
   deep: true,
   connective: true,
@@ -229,12 +230,14 @@ function App() {
     setSelection(next)
   }, [])
 
+  const revealLayers = (...shown: Layer[]) => setLayers(reveal(layers, ...shown))
+
   // Show the selected muscle's layer. Other muscles are see-through when dimmed, so a deep muscle
   // is visible without hiding the superficial ones.
   const selectMuscle = (id: string) => {
     const muscle = muscles.find((m) => m.id === id)
     if (!muscle) return
-    setLayers({ ...layers, [muscle.layer]: true })
+    revealLayers(muscle.layer as Layer)
     setShowAnatomy(true)
     setDancing(false)
     if (selection && !(selection.kind === 'muscle' && selection.id === id)) setHistory([...history, selection])
@@ -244,7 +247,7 @@ function App() {
   // Shows the tendon-and-fascia layer, like selectMuscle shows the muscle's.
   const selectStructure = (id: string) => {
     if (!structures.some((s) => s.id === id)) return
-    setLayers({ ...layers, connective: true })
+    revealLayers('connective')
     setShowAnatomy(true)
     setDancing(false)
     if (selection && !(selection.kind === 'structure' && selection.id === id)) setHistory([...history, selection])
@@ -255,7 +258,7 @@ function App() {
   const selectPart = (id: string) => {
     const part = findPart(id)
     if (!part) return
-    setLayers({ ...layers, [part.layer]: true })
+    revealLayers(part.layer)
     setShowAnatomy(true)
     setDancing(false)
     if (selection && !(selection.kind === 'part' && selection.id === id)) setHistory([...history, selection])
@@ -266,12 +269,12 @@ function App() {
   const goTo = (index: number, previous: NonNullable<Selection>) => {
     if (previous.kind === 'muscle') {
       const muscle = muscles.find((m) => m.id === previous.id)
-      if (muscle) setLayers({ ...layers, [muscle.layer]: true })
+      if (muscle) revealLayers(muscle.layer as Layer)
     }
-    if (previous.kind === 'structure') setLayers({ ...layers, connective: true })
+    if (previous.kind === 'structure') revealLayers('connective')
     if (previous.kind === 'part') {
       const part = findPart(previous.id)
-      if (part) setLayers({ ...layers, [part.layer]: true })
+      if (part) revealLayers(part.layer)
     }
     setHistory(history.slice(0, index))
     select(previous)
@@ -281,14 +284,14 @@ function App() {
   const openChain = (muscleId: string) => {
     if (!pain) return
     const muscle = muscles.find((m) => m.id === muscleId)
-    setLayers({ ...layers, connective: true, ...(muscle ? { [muscle.layer]: true } : {}) })
+    revealLayers('connective', ...(muscle ? [muscle.layer as Layer] : []))
     select({ kind: 'chain', pain, muscleId })
   }
 
   // Stable, so the pick listeners are not re-attached on every render (e.g. during the chain animation).
   const handlePick = useCallback((picked: PainPoint) => {
     setHistory([])
-    // Every layer is shown, so no source hides in a hidden or peeled layer.
+    // Every layer under the skin is shown, so no source hides in a hidden or peeled layer.
     setLayers(DEFAULT_LAYERS)
     setSide(sideOfPoint(picked.point))
     select({ kind: 'pain', pain: picked })
@@ -347,11 +350,12 @@ function App() {
     setLayers(next)
   }
   const actions: Action[] = [
-    { id: 'vessels', label: 'Näytä verisuonet', words: ['verisuon', 'suonet', 'valtimo', 'laskimo'], run: () => showLayers({ ...layers, vessels: true }) },
-    { id: 'nerves', label: 'Näytä hermot', words: ['hermot', 'hermosto'], run: () => showLayers({ ...layers, nerves: true }) },
-    { id: 'ligaments', label: 'Näytä nivelsiteet ja limapussit', words: ['nivelsit', 'limapuss'], run: () => showLayers({ ...layers, ligaments: true }) },
+    { id: 'vessels', label: 'Näytä verisuonet', words: ['verisuon', 'suonet', 'valtimo', 'laskimo'], run: () => showLayers(reveal(layers, 'vessels')) },
+    { id: 'nerves', label: 'Näytä hermot', words: ['hermot', 'hermosto'], run: () => showLayers(reveal(layers, 'nerves')) },
+    { id: 'ligaments', label: 'Näytä nivelsiteet ja limapussit', words: ['nivelsit', 'limapuss'], run: () => showLayers(reveal(layers, 'ligaments')) },
     { id: 'bones', label: 'Näytä vain luut', words: ['luut', 'luusto', 'luuranko'], run: () => showLayers(atDepth(layers, PEEL_ORDER.length)) },
-    { id: 'muscles', label: 'Näytä kaikki lihakset', words: ['lihakset', 'lihaksisto'], run: () => showLayers(atDepth(layers, 0)) },
+    { id: 'muscles', label: 'Näytä kaikki lihakset', words: ['lihakset', 'lihaksisto'], run: () => showLayers(atDepth(layers, PEEL_ORDER.indexOf('superficial'))) },
+    { id: 'skin', label: 'Näytä iho', words: ['iho'], run: () => showLayers(atDepth(layers, 0)) },
     { id: 'turn', label: 'Käännä ympäri', words: ['käännä', 'kierrä'], run: turn },
     { id: 'body', label: 'Koko keho', words: ['koko', 'keho', 'alku'], run: showWholeBody },
     { id: 'dance', label: 'Luurankotanssi', words: ['tanssi', 'luurankot'], run: dance },

@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs'
 import { simplify, weld } from '@gltf-transform/functions'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { readSource, writeCompressed } from './model-utils.mjs'
+import { makeSkinSurface } from './skin-surface.mjs'
 import { fitToOpen3D, regroup } from './z-anatomy.mjs'
 
 const OUTPUT = 'public/models/skin.glb'
@@ -32,4 +33,5 @@ for (const node of doc.getRoot().listNodes()) {
 for (const material of doc.getRoot().listMaterials()) material.dispose()
 await MeshoptSimplifier.ready
 await doc.transform(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: 0.001 }))
+await makeSkinSurface(doc)
 await writeCompressed(io, doc, OUTPUT)

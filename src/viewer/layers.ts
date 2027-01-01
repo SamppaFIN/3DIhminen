@@ -1,19 +1,20 @@
 import { type Material, Mesh, type Object3D } from 'three'
 import muscles from '../data/muscles.json'
 
-// superficial and deep: the muscles, by muscles.json. connective: the tendons, aponeuroses and
-// fascia, which the models give the tendon or fascia material (scripts/model-utils.mjs) or put in
+// skin: the surface of the body (Mannequin.tsx), which is not in the models under the root; when it is
+// off, only its outline shows. superficial and deep: the muscles, by muscles.json. connective: the
+// tendons, aponeuroses and fascia, which the models give the tendon or fascia material (scripts/model-utils.mjs) or put in
 // the Fascia group; a tendon that is part of a muscle in the data follows that muscle's layer.
 // Muscles without data yet count as superficial, so peeling the muscles leaves none behind.
 // vessels, nerves and ligaments: the parts of the Vessels, Nerves and Ligaments groups (the ligaments
 // layer also holds the joint capsules, menisci, bursae and tendon sheaths).
-export type Layer = 'superficial' | 'deep' | 'connective' | 'vessels' | 'nerves' | 'ligaments'
+export type Layer = 'skin' | 'superficial' | 'deep' | 'connective' | 'vessels' | 'nerves' | 'ligaments'
 export type LayerVisibility = Record<Layer, boolean>
 
 // Outermost first: zooming in past the closest distance peels them in this order (LayerPeel.tsx).
 // The vessels, nerves and ligaments are not peeled: they run between the layers and are shown only
 // when asked for.
-export const PEEL_ORDER: Layer[] = ['superficial', 'deep', 'connective']
+export const PEEL_ORDER: Layer[] = ['skin', 'superficial', 'deep', 'connective']
 
 // Groups of the models whose parts have a layer; the bones are always shown.
 export const LAYERED_GROUPS = new Set(['Muscles', 'Fascia', 'Vessels', 'Nerves', 'Ligaments'])
@@ -84,4 +85,9 @@ export function atDepth(visibility: LayerVisibility, depth: number): LayerVisibi
     next[layer] = index >= depth
   })
   return next
+}
+
+// Shows the layers, and takes off the skin that would cover them.
+export function reveal(visibility: LayerVisibility, ...shown: Layer[]): LayerVisibility {
+  return { ...visibility, skin: false, ...Object.fromEntries(shown.map((layer) => [layer, true])) }
 }

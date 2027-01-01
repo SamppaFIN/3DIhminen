@@ -1,9 +1,9 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, Raycaster, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { muscles } from '../data/muscles'
-import { applyLayerVisibility, atDepth, depthOf, nextPeel } from './layers'
+import { applyLayerVisibility, atDepth, depthOf, nextPeel, reveal } from './layers'
 
-const ALL = { superficial: true, deep: true, connective: true, vessels: false, nerves: false, ligaments: false }
+const ALL = { skin: false, superficial: true, deep: true, connective: true, vessels: false, nerves: false, ligaments: false }
 
 function part(name: string, z: number, material = 'muscle') {
   const mesh = new Mesh(new BoxGeometry(), new MeshStandardMaterial({ name: material }))
@@ -47,7 +47,7 @@ describe('applyLayerVisibility', () => {
     applyLayerVisibility(root, { ...ALL, superficial: false, deep: false })
     expect(hitNames(root)).toEqual(['Calcaneal tendon.r', 'Crural fascia.r'])
 
-    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
+    applyLayerVisibility(root, { skin: false, superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
     expect(hitNames(root)).toEqual([])
   })
 
@@ -113,7 +113,7 @@ describe('applyLayerVisibility', () => {
 
   it('showing a layer again restores it', () => {
     const { root } = createScene()
-    applyLayerVisibility(root, { superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
+    applyLayerVisibility(root, { skin: false, superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })
     applyLayerVisibility(root, ALL)
     expect(hitNames(root)).toEqual(['Soleus muscle.r', 'Tibialis posterior muscle.r', 'Calcaneal tendon.r', 'Crural fascia.r'])
   })
@@ -124,30 +124,46 @@ describe('nextPeel', () => {
     expect(nextPeel(ALL)).toBe('superficial')
     expect(nextPeel({ ...ALL, superficial: false })).toBe('deep')
     expect(nextPeel({ ...ALL, superficial: false, deep: false })).toBe('connective')
-    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })).toBeNull()
+    expect(nextPeel({ skin: false, superficial: false, deep: false, connective: false, vessels: false, nerves: false, ligaments: false })).toBeNull()
+  })
+
+  it('peels the skin first when it is shown', () => {
+    expect(nextPeel({ ...ALL, skin: true })).toBe('skin')
   })
 
   it('never peels the vessels', () => {
-    expect(nextPeel({ superficial: false, deep: false, connective: false, vessels: true, nerves: false, ligaments: false })).toBeNull()
+    expect(nextPeel({ skin: false, superficial: false, deep: false, connective: false, vessels: true, nerves: false, ligaments: false })).toBeNull()
   })
 
   it('skips layers hidden by hand', () => {
     expect(nextPeel({ ...ALL, deep: false })).toBe('superficial')
-    expect(nextPeel({ superficial: false, deep: true, connective: false, vessels: false, nerves: false, ligaments: false })).toBe('deep')
+    expect(nextPeel({ skin: false, superficial: false, deep: true, connective: false, vessels: false, nerves: false, ligaments: false })).toBe('deep')
+  })
+})
+
+describe('reveal', () => {
+  it('takes the skin off what it shows', () => {
+    expect(reveal({ ...ALL, skin: true }, 'vessels')).toEqual({ ...ALL, vessels: true })
+    expect(reveal({ ...ALL, deep: false, connective: false }, 'deep', 'connective')).toEqual(ALL)
+  })
+
+  it('shows the skin itself', () => {
+    expect(reveal(ALL, 'skin')).toEqual({ ...ALL, skin: true })
   })
 })
 
 describe('depth slider', () => {
-  const all = { superficial: true, deep: true, connective: true, vessels: true, nerves: false, ligaments: false }
+  const all = { skin: true, superficial: true, deep: true, connective: true, vessels: true, nerves: false, ligaments: false }
 
   it('peels from the outside in and leaves the other layers alone', () => {
-    expect(atDepth(all, 1)).toEqual({ ...all, superficial: false })
-    expect(atDepth(all, 3)).toEqual({ ...all, superficial: false, deep: false, connective: false })
-    expect(atDepth(atDepth(all, 3), 0)).toEqual(all)
+    expect(atDepth(all, 1)).toEqual({ ...all, skin: false })
+    expect(atDepth(all, 2)).toEqual({ ...all, skin: false, superficial: false })
+    expect(atDepth(all, 4)).toEqual({ ...all, skin: false, superficial: false, deep: false, connective: false })
+    expect(atDepth(atDepth(all, 4), 0)).toEqual(all)
   })
 
   it('reads the depth from the outermost layer shown', () => {
-    for (const depth of [0, 1, 2, 3]) expect(depthOf(atDepth(all, depth))).toBe(depth)
+    for (const depth of [0, 1, 2, 3, 4]) expect(depthOf(atDepth(all, depth))).toBe(depth)
     expect(depthOf({ ...all, deep: false })).toBe(0)
   })
 })

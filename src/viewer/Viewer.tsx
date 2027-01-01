@@ -391,7 +391,7 @@ function Model({
         onPlace={onPlaceCallouts}
       />
       {/* Only with every part there: the search looks at all that lies near the point. */}
-      {showAnatomy && complete && classify && <PainPicker root={root} classify={classify} onPick={onPick} onPickPart={onPickPart} />}
+      {showAnatomy && complete && classify && <PainPicker root={root} classify={classify} onPick={onPick} onPickPart={layers.skin ? null : onPickPart} />}
       {showAnatomy && <LayerPeel root={root} focus={focus} resetKey={resetKey} layers={layers} onChange={onLayersChange} />}
     </>
   )
@@ -459,11 +459,13 @@ export function Viewer({ firstModel, emphasis, onSelectBodyArea, onOpenCallout, 
   const [attachments, setAttachments] = useState<Object3D | null>(null)
   const addModel = useCallback((name: ModelName, model: LoadedModel) => setModels((current) => ({ ...current, [name]: model })), [])
 
+  const coverAnatomy = useCallback((covered: boolean) => setVisible(root, !covered), [root])
+
   const needs = { anatomy: showAnatomy, dancing, vessels: layers.vessels, first: firstModel }
   const loaded = Object.keys(models) as ModelName[]
   const complete = modelsNeeded(needs).every((name) => models[name])
   // The figure stays until there is something to see in its place.
-  const look = showAnatomy && loaded.length > 0 ? 'ghost' : dancing && complete ? 'hidden' : 'solid'
+  const look = showAnatomy && loaded.length > 0 ? (layers.skin ? 'skin' : 'ghost') : dancing && complete ? 'hidden' : 'solid'
 
   return (
     <>
@@ -498,6 +500,7 @@ export function Viewer({ firstModel, emphasis, onSelectBodyArea, onOpenCallout, 
         <Suspense fallback={null}>
           <Mannequin
             look={look}
+            onCover={coverAnatomy}
             hovered={hovered}
             onHover={setHovered}
             onSelect={onSelectBodyArea}

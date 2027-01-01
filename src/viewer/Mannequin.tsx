@@ -1,9 +1,10 @@
 import { useGLTF } from '@react-three/drei'
 import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { Color, type Group, Mesh, MeshStandardMaterial, type Object3D } from 'three'
+import { Color, DoubleSide, type Group, Mesh, MeshStandardMaterial, type Object3D } from 'three'
 import type { BodyArea, BodySide } from './body'
 import { modelUrl } from './models'
+import { withSkin } from './skinShader'
 
 // The whole-body figure: the body surface from Z-Anatomy, in the same frame as the anatomy models
 // (metres, +Y up, +Z front, right side at -X). Every skin region carries the body area and side
@@ -15,6 +16,7 @@ const SKIN = new Color('#e3bfa6')
 const SKIN_HOVER = new Color('#f2cdb2')
 const EYE_WHITE = new Color('#f4f1ec')
 const IRIS = new Color('#4a5560')
+const PUPIL = new Color('#0b0f14')
 // Plain shorts, painted on the skin between these heights (metres), keep the figure neutral.
 const SHORTS = new Color('#5b7186')
 const SHORTS_HOVER = new Color('#6f879d')
@@ -38,23 +40,25 @@ function partOf(object: Object3D | null): Part | null {
 
 const key = (part: Part | null) => (part ? `${part.area}|${part.side}` : null)
 
-// Turns a skin material into its outline as `ghost` goes from 0 to 1. shorts: the colour of the shorts
-// on the areas that have them.
-function withGhost(material: MeshStandardMaterial, ghost: { value: number }, shorts?: Color): MeshStandardMaterial {
+// Turns a material into its outline as `ghost` goes from 0 to 1. surface: whether it is skin
+// (skinShader.ts) or an eye. shorts: the colour of the shorts on the areas that have them.
+function withGhost(material: MeshStandardMaterial, ghost: { value: number }, surface: 'skin' | 'eye', shorts?: Color): MeshStandardMaterial {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.ghost = ghost
+    shader.vertexShader = `varying vec3 bodyPoint;\n${shader.vertexShader}`.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\nbodyPoint = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+    )
+    shader.fragmentShader = `varying vec3 bodyPoint;\n${surface === 'skin' ? withSkin(shader.fragmentShader) : shader.fragmentShader}`
     if (shorts) {
       shader.uniforms.shorts = { value: shorts }
-      shader.vertexShader = `varying vec3 bodyPoint;\n${shader.vertexShader}`.replace(
-        '#include <begin_vertex>',
-        '#include <begin_vertex>\nbodyPoint = (modelMatrix * vec4(transformed, 1.0)).xyz;',
-      )
-      shader.fragmentShader = `uniform vec3 shorts;\nvarying vec3 bodyPoint;\n${shader.fragmentShader}`.replace(
+      shader.fragmentShader = `uniform vec3 shorts;\n${shader.fragmentShader}`.replace(
         '#include <color_fragment>',
         `#include <color_fragment>
 float inShorts = step(${SHORTS_HEM}, bodyPoint.y) * step(bodyPoint.y, ${SHORTS_TOP});
 float edge = min(bodyPoint.y - ${SHORTS_HEM}, ${SHORTS_TOP} - bodyPoint.y);
-diffuseColor.rgb = mix(diffuseColor.rgb, shorts * (edge < 0.012 ? 0.75 : 1.0), inShorts);`,
+diffuseColor.rgb = mix(diffuseColor.rgb, shorts * (edge < 0.012 ? 0.75 : 1.0), inShorts);
+skinAmount = 1.0 - inShorts;`,
       ).replace(
         '#include <opaque_fragment>',
         // One even shade at the crotch, where cloth would hide the shapes under it.
@@ -71,7 +75,7 @@ outgoingLight = mix(outgoingLight, ${GHOST_COLOR}, ghost);
 #include <opaque_fragment>`,
     )
   }
-  material.customProgramCacheKey = () => (shorts ? 'skin-shorts' : 'skin-ghost')
+  material.customProgramCacheKey = () => (shorts ? 'skin-shorts' : surface)
   return material
 }
 
@@ -80,32 +84,48 @@ outgoingLight = mix(outgoingLight, ${GHOST_COLOR}, ghost);
 // ellipsoid closes it, set back a little from the skin around it.
 const CROTCH = { position: [0, 0.848, -0.024] as const, scale: [0.042, 0.092, 0.09] as const }
 const CROTCH_PART: Part = { area: 'pelvis', side: 'centre' }
+// The irises are rings: a dark disc behind each is the pupil.
+const PUPILS: { position: [number, number, number]; part: Part }[] = [
+  { position: [-0.0306, 1.5909, 0.0698], part: { area: 'head', side: 'right' } },
+  { position: [0.0306, 1.5909, 0.0698], part: { area: 'head', side: 'left' } },
+]
+const PUPIL_RADIUS = 0.004
 
 type Props = {
-  // solid: the whole-body figure. ghost: its outline over the anatomy.
-  look: 'solid' | 'ghost' | 'hidden'
+  // solid: the whole-body figure, whose parts can be chosen. skin: the skin layer over the anatomy.
+  // ghost: its outline over the anatomy.
+  look: 'solid' | 'skin' | 'ghost' | 'hidden'
+  // Called on every frame over the anatomy: whether the skin hides it all, so it need not be drawn.
+  onCover: (covered: boolean) => void
   // The area under the pointer, here or on its label.
   hovered: Part | null
   onHover: (part: Part | null) => void
   onSelect: (area: BodyArea, side: BodySide) => void
 }
 
-export function Mannequin({ look, hovered: hoveredPart, onHover, onSelect }: Props) {
+export function Mannequin({ look, onCover, hovered: hoveredPart, onHover, onSelect }: Props) {
   const visible = look === 'solid'
   const hovered = visible ? key(hoveredPart) : null
   const { scene } = useGLTF(modelUrl('skin'))
   const materials = useMemo(() => {
     // One value for all, so the whole skin turns into its outline together.
     const ghost = { value: 0 }
-    const material = (color: Color, roughness: number, shorts?: Color) =>
-      withGhost(new MeshStandardMaterial({ color, roughness, transparent: true }), ghost, shorts)
+    const material = (surface: 'skin' | 'eye', color: Color, shorts?: Color) =>
+      withGhost(
+        // Both sides, so a hair's breadth between two regions shows skin and not the background.
+        new MeshStandardMaterial({ color, roughness: surface === 'skin' ? 0.55 : 0.3, transparent: true, side: DoubleSide, forceSinglePass: true }),
+        ghost,
+        surface,
+        shorts,
+      )
     return {
-      skin: material(SKIN, 0.75),
-      hover: material(SKIN_HOVER, 0.75),
-      dressed: material(SKIN, 0.75, SHORTS),
-      dressedHover: material(SKIN_HOVER, 0.75, SHORTS_HOVER),
-      white: material(EYE_WHITE, 0.3),
-      iris: material(IRIS, 0.3),
+      skin: material('skin', SKIN),
+      hover: material('skin', SKIN_HOVER),
+      dressed: material('skin', SKIN, SHORTS),
+      dressedHover: material('skin', SKIN_HOVER, SHORTS_HOVER),
+      white: material('eye', EYE_WHITE),
+      iris: material('eye', IRIS),
+      pupil: material('eye', PUPIL),
       ghost,
     }
   }, [])
@@ -144,6 +164,7 @@ export function Mannequin({ look, hovered: hoveredPart, onHover, onSelect }: Pro
       material.depthWrite = fade.current > 0.99 && ghostliness.current === 0
     }
     if (group.current) group.current.visible = fade.current > 0
+    if (look === 'skin' || look === 'ghost') onCover(look === 'skin' && ghostliness.current === 0)
   })
 
   const over = (event: ThreeEvent<PointerEvent>) => {
@@ -170,6 +191,11 @@ export function Mannequin({ look, hovered: hoveredPart, onHover, onSelect }: Pro
       >
         <sphereGeometry args={[1, 32, 24]} />
       </mesh>
+      {PUPILS.map(({ position, part }) => (
+        <mesh key={part.side} position={position} userData={part} material={materials.pupil}>
+          <circleGeometry args={[PUPIL_RADIUS, 24]} />
+        </mesh>
+      ))}
     </group>
   )
 }

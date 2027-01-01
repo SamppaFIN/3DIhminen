@@ -42,7 +42,7 @@ Mobiili                         Työpöytä
 - Työpöytä (≥ 64rem): kelluva oikea paneeli, joka on vain sisältönsä korkuinen.
 - Yläkulman nappi (▢) piilottaa työkalut, jolloin malli saa koko näytön.
 - **Nimilaput** ovat kuin anatomian atlaksessa: kahdessa sarakkeessa mallin sivuilla, viiva osoittaa rakenteeseen. Ne väistyvät, kun malli liikkuu, ja asettuvat uudelleen, kun se pysähtyy. Pisteviiva tarkoittaa, että kohta on kehon takana. Hahmon laput ovat navigaatiota; anatomiassa ne toistavat paneelin listan, joten ruudunlukija käyttää paneelia.
-- **Syvyysliukuri** kuorii kerrokset järjestyksessä: pinnalliset lihakset, syvät lihakset, jänteet ja kalvot, luut. Yksittäiset kerrokset saa päälle ja pois myös erikseen.
+- **Syvyysliukuri** kuorii kerrokset järjestyksessä: iho, pinnalliset lihakset, syvät lihakset, jänteet ja kalvot, luut. Iho on aluksi pois, ja siitä näkyy vain ääriviiva. Yksittäiset kerrokset saa päälle ja pois myös erikseen; alemman kerroksen tai rakenteen avaaminen ottaa ihon pois sen päältä.
 - **Polku** (Koko keho › Kantapää › Kytkösketju) näyttää, missä ollaan ja mistä tultiin.
 - Teksti tasataan vasemmalle. Rivinpituus paneeleissa enintään ~60 merkkiä.
 

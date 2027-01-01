@@ -2,7 +2,7 @@
   "_meta": {
     "schema_version": "1.0",
     "project": "Lihastohtori",
-    "generated_at": "2027-01-01T13:39:00Z",
+    "generated_at": "2027-01-01T14:30:00Z",
     "language": "fi",
     "git_commit": null,
     "generated_by": "Delta",
@@ -1308,6 +1308,52 @@
           "depends_on": [
             "S2.3",
             "S10.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "title": "Iho",
+      "type": "epic",
+      "status": "done",
+      "description": "Sami 2027-01-01: iho on kerros, joka tekee hahmosta aidon, kunhan se ei näytä muovilta. Iho on nyt syvyysliukurin uloin kerros. Se on oletuksena pois, jolloin kehon osan avaaminen näyttää lihakset kuten ennen ja ihosta vain ääriviivan. Valon kulku ihossa on jäljitelty varjostimessa (punainen valo ulottuu varjon reunan yli pisimmälle); oikeaa subsurface scattering -laskentaa ei tehdä, koska se on raskas puhelimille. Pinnan vaihtelu lasketaan, joten tekstuureja ei ladata. Lähdemallissa jokainen ihoalue on ohut umpinainen levy: niistä pidettiin vain ulkopinnat ja niiden reunat liitettiin, joten aluerajojen viivat hävisivät ja skin.glb pieneni 1,5 megasta 0,7 megaan. Mallin viimeinen vaihe ajettiin julkaistulle skin.glb:lle, koska Z-Anatomyn lähdetiedosto ja Blender ovat Samin koneella. Tarkistettu Chromiumilla; oikealla puhelimella ei ole kokeiltu.",
+      "stories": [
+        {
+          "id": "S18.1",
+          "title": "Iho syvyysliukurin uloimmaksi kerrokseksi",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "kuoria kehoa iholta luihin asti",
+          "so_that": "näen, missä kohtaa ihoa lihas on",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Liukurin ylin asento ja Iho-nappi näyttävät ihon, ja zoomaaminen kuorii sen ensimmäisenä",
+            "Napautus ihon läpi valitsee kipukohdan kuten lihaksesta",
+            "Lihaksen, jänteen, suonen, hermon tai ketjun avaaminen ottaa ihon pois sen päältä"
+          ],
+          "depends_on": [
+            "S12.3",
+            "S16.5"
+          ]
+        },
+        {
+          "id": "S18.2",
+          "title": "Iho näyttää iholta",
+          "type": "story",
+          "as_a": "käyttäjä",
+          "i_want": "että iho näyttää elävältä eikä muovilta",
+          "so_that": "hahmo tuntuu ihmiseltä",
+          "effort": "M",
+          "status": "done",
+          "acceptance_criteria": [
+            "Varjon reuna on pehmeä ja punertava, ja ihon sävy vaihtelee",
+            "Ihoalueiden rajat eivät näy viivoina läheltäkään",
+            "Alkulataus ei kasva"
+          ],
+          "depends_on": [
+            "S18.1"
           ]
         }
       ]

@@ -1,14 +1,16 @@
+import { useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { type Dispatch, type SetStateAction, useEffect, useRef } from 'react'
 import { type Object3D, Raycaster, type Vector3 } from 'three'
 import type { LayerVisibility } from './layers'
+import { modelUrl } from './models'
 import { accumulate, type Peeled, peelNext, prunePeeled, restoreAll, restoreNext } from './peel'
 import { inSeeThroughGroup } from './picking'
 
 // Peeling layers by zooming. The camera stops NEAR_SURFACE in front of the first surface it looks
-// at; zooming in further there peels the outermost layer shown (the muscles first, then the tendons
-// and fascia; the bones stay), and the camera may then come closer to what was under it. Zooming
-// out puts the peeled layers back, last peeled first, moving the camera back to where each was
+// at; zooming in further there peels the outermost layer shown (the skin if it is on, the muscles,
+// then the tendons and fascia; the bones stay), and the camera may then come closer to what was under
+// it. Zooming out puts the peeled layers back, last peeled first, moving the camera back to where each was
 // peeled, before it moves further away. A zoom gesture that runs into the surface does not peel:
 // a wheel peels after a pause, a pinch only if it started at the surface. Leaving the view
 // (another focus, a reset, the whole-body figure) puts every peeled layer back and moves the
@@ -32,7 +34,7 @@ const LINE_PX = 16
 
 type Controls = { target: Vector3; minDistance: number }
 type Props = {
-  // The anatomy models: what the camera stops in front of.
+  // The anatomy models: what the camera stops in front of, besides the skin.
   root: Object3D
   // A new focus or reset puts the peeled layers back.
   focus: unknown
@@ -46,6 +48,7 @@ export function LayerPeel({ root, focus, resetKey, layers, onChange }: Props) {
   const camera = useThree((state) => state.camera)
   const controls = useThree((state) => state.controls) as unknown as Controls | null
   const canvas = useThree((state) => state.gl.domElement)
+  const { scene: skin } = useGLTF(modelUrl('skin'))
   // Layers hidden by peeling, in the order they were peeled.
   const peeled = useRef<Peeled[]>([])
   // Layers changed here and not yet rendered, so a second step in the same frame sees them.
@@ -105,7 +108,8 @@ export function LayerPeel({ root, focus, resetKey, layers, onChange }: Props) {
       if (surface.current && now - surface.current.at < SURFACE_CACHE_MS) return toTarget - surface.current.fromTarget
       const direction = controls.target.clone().sub(camera.position).normalize()
       raycaster.current.set(camera.position, direction)
-      const hit = raycaster.current.intersectObject(root, true).find((h) => !inSeeThroughGroup(h.object))
+      const surfaces = current().skin ? [skin, root] : [root]
+      const hit = raycaster.current.intersectObjects(surfaces, true).find((h) => !inSeeThroughGroup(h.object))
       const distance = hit ? hit.distance : Infinity
       surface.current = { at: now, fromTarget: toTarget - distance }
       return distance
@@ -222,7 +226,7 @@ export function LayerPeel({ root, focus, resetKey, layers, onChange }: Props) {
       canvas.removeEventListener('pointerup', onPointerEnd)
       canvas.removeEventListener('pointercancel', onPointerEnd)
     }
-  }, [camera, controls, canvas, root, layers, onChange])
+  }, [camera, controls, canvas, root, skin, layers, onChange])
 
   return null
 }
